@@ -154,6 +154,11 @@ export default function Metrics() {
 
   return (
     <div>
+      {dashboard?.missing_rates?.length > 0 && (
+        <div role="alert" className="mb-4 px-4 py-2.5 rounded-lg bg-yellow-500/10 border border-yellow-500/30 text-yellow-200 text-xs">
+          Falta la tasa de cambio de {dashboard.missing_rates.join(', ')}: los tratos en esa moneda no se suman al USD. Agrégala en Configuración → Tipos de cambio.
+        </div>
+      )}
       <div className="flex items-center justify-between mb-6">
         <h1 className="font-headline text-xl font-semibold">Métricas</h1>
         <div className="flex flex-wrap items-center gap-2">
