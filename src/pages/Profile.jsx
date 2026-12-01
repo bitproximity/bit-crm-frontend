@@ -94,6 +94,15 @@ export default function Profile() {
     window.location.href = url;
   };
 
+  const makePrimary = async (email) => {
+    try {
+      await api.post(`/api/gmail/primary/${encodeURIComponent(email)}`);
+    } catch (e) {
+      window.alert?.(e?.message || 'No se pudo cambiar la cuenta principal.');
+    }
+    load();
+  };
+
   const disconnect = async (email) => {
     await api.delete(`/api/gmail/disconnect/${encodeURIComponent(email)}`);
     load();
@@ -209,6 +218,11 @@ export default function Profile() {
                       <span className="text-[10px] px-2 py-1 rounded-full bg-brand-violet/15 text-brand-ice font-tech uppercase" title="Se usa para Google Calendar (tareas/actividades) — con varias cuentas, solo la principal sincroniza el calendario.">
                         principal
                       </span>
+                    )}
+                    {i > 0 && (
+                      <button onClick={() => makePrimary(c.email)} className="text-xs text-brand-muted hover:text-brand-ice transition" title="Pasa a ser la cuenta que sincroniza tu Google Calendar">
+                        Hacer principal
+                      </button>
                     )}
                     <button onClick={() => disconnect(c.email)} className="flex items-center gap-1 text-xs text-brand-muted hover:text-red-400 transition">
                       <Unplug size={13} /> Desconectar
