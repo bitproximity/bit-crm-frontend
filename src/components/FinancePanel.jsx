@@ -105,8 +105,8 @@ function Slowest({ title, rows }) {
   );
 }
 
-export default function FinancePanel({ refreshSignal = 0 }) {
-  const { data: f, error, forbidden, refreshNow } = useFinance({ refreshSignal });
+export default function FinancePanel({ refreshSignal = 0, line = null }) {
+  const { data: f, error, forbidden, refreshNow } = useFinance({ refreshSignal, line });
   if (forbidden) return null;
   if (error && !f) return <Unavailable error={error} onRetry={refreshNow} />;
   if (!f) return <div className="mb-8 h-40 rounded-xl bg-brand-panel border border-brand-border animate-pulse" aria-label="Cargando finanzas" />;
@@ -115,10 +115,16 @@ export default function FinancePanel({ refreshSignal = 0 }) {
   return (
     <section aria-label="Finanzas del CEO" className="mb-8">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-        <h2 className="font-headline text-lg font-semibold flex items-center gap-2"><Wallet size={16} className="text-brand-ice" /> Finanzas y cobranza <span className="text-xs font-normal text-brand-muted">USD · {f.year}</span></h2>
+        <h2 className="font-headline text-lg font-semibold flex items-center gap-2 flex-wrap"><Wallet size={16} className="text-brand-ice" /> Finanzas y cobranza <span className="text-xs font-normal text-brand-muted">USD · {f.year}</span>
+          {f.filter?.line && <span className="text-[11px] font-manrope font-medium px-2 py-0.5 rounded-full bg-brand-violet/20 border border-brand-violet/40 text-brand-ice">{f.filter.line}</span>}
+        </h2>
         <WeeklyDigestButton />
       </div>
-      <p className="text-xs text-brand-muted mb-4">Ventas, facturación y cobranza en un solo lugar, siempre en USD y al día.</p>
+      <p className="text-xs text-brand-muted mb-4">
+        {f.filter?.line
+          ? <>Solo {f.filter.line}: tratos de su pipeline y facturas de esos tratos (o, sin trato, por el producto facturado).{f.filter.invoices_without_line_ytd > 0 && <span className="text-yellow-300"> {f.filter.invoices_without_line_ytd} facturas del año no se pudieron asignar a una línea y no aparecen aquí — vincúlalas a su trato en Facturación.</span>}</>
+          : 'Ventas, facturación y cobranza de todo el negocio, siempre en USD y al día.'}
+      </p>
       <Cards f={f} />
       <p className="text-[11px] text-brand-muted mt-2">Los «cobros del mes» y los días de cobro cuentan solo pagos registrados con fecha. Desde ahora, marcar una factura como pagada registra el pago con su fecha; lo anterior no tiene fecha de cobro.</p>
 
@@ -143,12 +149,14 @@ export default function FinancePanel({ refreshSignal = 0 }) {
           {f.data_gaps?.country_unassigned_usd > 0 && <div className="text-[11px] text-yellow-300 mt-3">{fmtUsd(f.data_gaps.country_unassigned_usd)} no tienen país (la empresa no lo trae y el embudo no es de un solo país). Complétalo en las empresas para ver el ranking real.</div>}
         </Box>
         <Box title="Producto más vendido" icon={Package}><Bars rows={f.by_product.slice(0, 6)} valueKey="won_usd" empty="Sin ventas este año." /></Box>
-        <Box title="Embudo que más vende" icon={Workflow}><Bars rows={f.by_pipeline.slice(0, 6)} valueKey="won_usd" empty="Sin ventas este año." /></Box>
+        {f.filter?.line
+          ? <Box title="Facturado vs cobrado (año)" icon={Receipt}><Bars rows={[{ name: 'Facturado', v: f.billing.facturado_ytd_usd }, { name: 'Cobrado', v: f.collections.cobrado_ytd_usd, color: 'from-green-400 to-green-500' }, { name: 'Por cobrar', v: f.collections.por_cobrar_usd, color: 'from-yellow-400 to-yellow-500' }]} valueKey="v" empty="Sin facturas este año." /></Box>
+          : <Box title="Línea que más vende" icon={Workflow}><Bars rows={f.by_pipeline.slice(0, 6)} valueKey="won_usd" empty="Sin ventas este año." /></Box>}
       </div>
 
       <Box title={`Quién se demora más en cerrar${cs.avg_days != null ? ` · promedio ${cs.avg_days} días` : ''}`} icon={Gauge} className="mt-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <Slowest title="Por embudo" rows={cs.slowest_pipelines} />
+          {!f.filter?.line && <Slowest title="Por línea" rows={cs.slowest_pipelines} />}
           <Slowest title="Por país" rows={cs.slowest_countries} />
           <Slowest title="Por producto" rows={cs.slowest_products} />
         </div>

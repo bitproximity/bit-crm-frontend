@@ -97,11 +97,12 @@ export default function Metrics() {
     api.get('/api/metrics/products').then((d) => { if (current) setProductMetrics(d); }).catch(onErr('Productos'));
     api.get('/api/pipelines').then((list) => {
       if (!current) return;
-      setPipelines(list);
+      // Solo los pipelines visibles (las cinco líneas); los viejos por país y WiFi Marketing están ocultos.
+      const visible = (list || []).filter((p) => !p.is_hidden);
+      setPipelines(visible);
       const stored = localStorage.getItem('bitcrm_metrics_pipeline_id');
-      if (stored === 'all') setPipelineId(null);
-      else if (stored && list.some((p) => p.id === stored)) setPipelineId(stored);
-      else if (list.length) setPipelineId(list[0].id);
+      if (stored && visible.some((p) => p.id === stored)) setPipelineId(stored);
+      else setPipelineId(null); // por defecto, todo el negocio
       setPipelinesLoaded(true);
     }).catch(onErr('Pipelines'));
     return () => { current = false; };
@@ -164,18 +165,23 @@ export default function Metrics() {
         <h1 className="font-headline text-xl font-semibold">Métricas</h1>
         <div className="flex flex-wrap items-center gap-2">
           <LiveStatus lastUpdated={lastUpdated} onRefresh={refreshMetricsNow} refreshing={refreshing} />
-          <select
-            value={pipelineId || ''}
-            onChange={(e) => setPipelineIdPersist(e.target.value || null)}
-            className="px-3 py-1.5 rounded-lg bg-brand-panel border border-brand-border text-sm font-tech"
-          >
-            <option value="">Todos los pipelines</option>
-            {pipelines.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-          </select>
         </div>
       </div>
 
-      <FinancePanel refreshSignal={financeSignal} />
+      {/* Filtro por línea: cambia TODO lo de abajo (finanzas, tratos, embudo y velocidad) */}
+      <div role="tablist" aria-label="Línea de negocio" className="flex flex-wrap gap-1.5 mb-6 p-1 rounded-xl bg-brand-panel border border-brand-border w-fit">
+        {[{ id: null, name: 'Todo el negocio' }, ...pipelines].map((p) => {
+          const active = (pipelineId || null) === p.id;
+          return (
+            <button key={p.id || 'all'} role="tab" aria-selected={active} type="button" onClick={() => setPipelineIdPersist(p.id)}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-manrope font-medium transition ${active ? 'bg-gradient-to-r from-brand-violet to-brand-magenta text-white shadow' : 'text-brand-muted hover:text-brand-white hover:bg-brand-bg'}`}>
+              {p.name}
+            </button>
+          );
+        })}
+      </div>
+
+      <FinancePanel refreshSignal={financeSignal} line={pipelines.find((p) => p.id === pipelineId)?.name || null} />
 
       {dashboard && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
