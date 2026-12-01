@@ -7,6 +7,7 @@ import Money from '../components/Money';
 import { useAutoRefresh } from '../hooks/useAutoRefresh';
 import AddDealModal from '../components/AddDealModal';
 import PipelineSelector from '../components/PipelineSelector';
+import { COUNTRY_OPTIONS } from '../components/B2bRecordModal';
 import { csvToDeals } from '../lib/csv';
 import {
   LayoutGrid, List, DollarSign, Archive, Plus, Search,
@@ -52,6 +53,10 @@ export default function Deals() {
   // Desde el Dashboard: ?sin_actividad=1&owner_id=… abre el Pipeline filtrado por vendedor
   const [onlyNoActivity, setOnlyNoActivity] = useState(() => searchParams.get('sin_actividad') === '1');
   const [ownerFilter, setOwnerFilter] = useState(() => searchParams.get('owner_id') || '');
+  // Vista por país: el país es un dato del trato (de su empresa), no un pipeline. Se recuerda por navegador.
+  const [countryFilter, setCountryFilterRaw] = useState(() => searchParams.get('country') || (() => { try { return localStorage.getItem('bitcrm_country_filter') || ''; } catch { return ''; } })());
+  const setCountryFilter = (c) => { setCountryFilterRaw(c); try { if (c) localStorage.setItem('bitcrm_country_filter', c); else localStorage.removeItem('bitcrm_country_filter'); } catch { /* sin almacenamiento */ } };
+  const countryQs = countryFilter ? `&country=${encodeURIComponent(countryFilter)}` : '';
   const [scheduleFor, setScheduleFor] = useState(null); // trato al que se le agenda actividad desde la tarjeta
   const [scheduledNotice, setScheduledNotice] = useState('');
   const [visibleCount, setVisibleCount] = useState({}); // { [stageId]: n } — cuántas tarjetas renderizar por columna
@@ -85,13 +90,13 @@ export default function Deals() {
 
   const loadDeals = async (pid) => {
     if (!pid) return;
-    const dealsData = await api.get(`/api/deals?pipeline_id=${pid}&status=abierto${ownerFilter ? `&owner_id=${ownerFilter}` : ''}`);
+    const dealsData = await api.get(`/api/deals?pipeline_id=${pid}&status=abierto${ownerFilter ? `&owner_id=${ownerFilter}` : ''}${countryQs}`);
     setDeals(dealsData);
   };
 
   const loadArchived = async (pid) => {
     if (!pid) return;
-    const data = await api.get(`/api/deals?pipeline_id=${pid}&status=ganado,perdido`);
+    const data = await api.get(`/api/deals?pipeline_id=${pid}&status=ganado,perdido${countryQs}`);
     setArchivedDeals(data);
   };
 
@@ -114,11 +119,11 @@ export default function Deals() {
     loadDeals(pipelineId).catch(console.error);
     setVisibleCount({});
     setFlatVisibleCount(100);
-  }, [pipelineId, ownerFilter]);
+  }, [pipelineId, ownerFilter, countryFilter]);
 
   useEffect(() => {
     if (view === 'archive' && pipelineId) loadArchived(pipelineId).catch(console.error);
-  }, [view, pipelineId]);
+  }, [view, pipelineId, countryFilter]);
 
   // Al volver a la pestaña o a la ventana, el tablero se pone al día solo (sin reloj: aquí se arrastran tarjetas y no conviene que cambie de golpe).
   useAutoRefresh(() => loadDeals(pipelineId), { intervalMs: 0, enabled: !!pipelineId });
@@ -221,6 +226,16 @@ export default function Deals() {
           <Info size={15} className="text-brand-muted" />
         </div>
         <div className="flex items-center gap-2 md:gap-3 flex-wrap">
+          <select
+            aria-label="Filtrar por país"
+            value={countryFilter}
+            onChange={(e) => setCountryFilter(e.target.value)}
+            className={`px-3 py-2 rounded-full text-xs font-manrope border bg-brand-panel ${countryFilter ? 'border-brand-violet/50 text-brand-ice' : 'border-brand-border text-brand-muted'}`}
+          >
+            <option value="">Todos los países</option>
+            {COUNTRY_OPTIONS.map((c) => <option key={c} value={c}>{c}</option>)}
+            <option value="Sin especificar">Sin especificar</option>
+          </select>
           {ownerFilter && (
             <button
               onClick={() => setOwnerFilter('')}

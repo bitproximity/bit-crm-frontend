@@ -210,6 +210,12 @@ export default function AddDealModal({ open, onClose, pipelines, pipelineId, onC
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!title.trim() || !pipeline || !stageId) return;
+    // País y producto obligatorios: el país es de la empresa (o el del contacto si la empresa no lo tiene)
+    // y en los pipelines de varios productos (Bit Proximity) hay que elegir cuál. Sin esto, el trato no
+    // aparece bien en el tablero por línea y país.
+    const dealCountry = (selectedCompany?.country || '').trim() || contactCountry;
+    if (!dealCountry) { setError('Falta el país: elígelo en «País» del contacto (se guarda también en la empresa).'); return; }
+    if (isGenericPipeline(pipeline?.name) && !productLine) { setError('Falta el producto: en este pipeline hay que elegir cuál se vende.'); return; }
     if (suspiciousUsdValue(value, currency) && !window.confirm(suspiciousMessage(value))) return;
     setSaving(true);
     setError('');
@@ -242,9 +248,10 @@ export default function AddDealModal({ open, onClose, pipelines, pipelineId, onC
       // 2. Organización
       let companyId = selectedCompany?.id || null;
       if (companyId) {
-        if (industry !== (selectedCompany.industry || '')) {
-          await api.patch(`/api/companies/${companyId}`, { industry: industry || null });
-        }
+        const companyPatch = {};
+        if (industry !== (selectedCompany.industry || '')) companyPatch.industry = industry || null;
+        if (!(selectedCompany.country || '').trim() && contactCountry) companyPatch.country = contactCountry;
+        if (Object.keys(companyPatch).length) await api.patch(`/api/companies/${companyId}`, companyPatch);
       } else if (companyQuery.trim()) {
         // Si ya sabemos el país del contacto, se lo pasamos a la empresa nueva de una —
         // mejor que dejarlo en blanco cuando el dato ya está ahí mismo en el formulario.

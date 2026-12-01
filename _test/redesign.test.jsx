@@ -69,6 +69,7 @@ describe('AddDealModal en un embudo por país', () => {
     await waitFor(() => expect(screen.queryByText('Producto')).toBeTruthy());
   };
   const productSelect = () => screen.getByText('Producto').parentElement.querySelector('select');
+  const paisSelect = () => screen.getAllByText('País').map((l) => l.parentElement.querySelector('select')).find(Boolean);
   it('«Producto» ofrece el catálogo del CRM (no la lista fija) y cada opción existe una sola vez', async () => {
     await open();
     const opts = [...productSelect().querySelectorAll('option')].map((o) => o.textContent).filter((t) => t !== 'Sin especificar');
@@ -101,10 +102,31 @@ describe('AddDealModal en un embudo por país', () => {
     fireEvent.change(screen.getByPlaceholderText(/Suscripción anual/), { target: { value: 'Trato de prueba' } });
     fireEvent.change(productSelect(), { target: { value: 'Bit WiFi' } });
     fireEvent.change(screen.getByText('Tipo de hardware').parentElement.querySelector('select'), { target: { value: 'Meraki' } });
+    fireEvent.change(paisSelect(), { target: { value: 'Ecuador' } });
     fireEvent.click(screen.getByRole('button', { name: /^Guardar$/ }));
     await waitFor(() => expect(store.posts.find(([p]) => p === '/api/deals')).toBeTruthy());
     const body = store.posts.find(([p]) => p === '/api/deals')[1];
     expect(body.product_line).toBe('Bit WiFi'); expect(body.hardware_type).toBe('Meraki');
+  });
+  it('sin país no se crea el trato y avisa', async () => {
+    store.posts = [];
+    await open();
+    await waitFor(() => expect(productSelect().querySelectorAll('option').length).toBeGreaterThan(5));
+    fireEvent.change(screen.getByPlaceholderText(/Suscripción anual/), { target: { value: 'Sin país' } });
+    fireEvent.change(productSelect(), { target: { value: 'Email Marketing' } });
+    fireEvent.click(screen.getByRole('button', { name: /^Guardar$/ }));
+    await waitFor(() => expect(screen.getByText(/Falta el país/)).toBeTruthy());
+    expect(store.posts.some(([p]) => p === '/api/deals')).toBe(false);
+  });
+  it('en un pipeline de varios productos (Bit Proximity) sin producto no se crea y avisa', async () => {
+    store.posts = [];
+    await open();
+    await waitFor(() => expect(productSelect().querySelectorAll('option').length).toBeGreaterThan(5));
+    fireEvent.change(screen.getByPlaceholderText(/Suscripción anual/), { target: { value: 'Sin producto' } });
+    fireEvent.change(paisSelect(), { target: { value: 'Colombia' } });
+    fireEvent.click(screen.getByRole('button', { name: /^Guardar$/ }));
+    await waitFor(() => expect(screen.getByText(/Falta el producto/)).toBeTruthy());
+    expect(store.posts.some(([p]) => p === '/api/deals')).toBe(false);
   });
 });
 

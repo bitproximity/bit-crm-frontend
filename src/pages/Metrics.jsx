@@ -2,6 +2,7 @@ import { SkeletonPage } from '../components/Skeleton';
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import FinancePanel from '../components/FinancePanel';
 import RevenueBreakdownPanel from '../components/RevenueBreakdownPanel';
+import LinesByCountryPanel from '../components/LinesByCountryPanel';
 import LiveStatus from '../components/LiveStatus';
 import { useAutoRefresh } from '../hooks/useAutoRefresh';
 import { useNavigate } from 'react-router-dom';
@@ -453,6 +454,7 @@ export default function Metrics() {
         </div>
       )}
 
+      <LinesByCountryPanel year={dashboard?.year} />
       <RevenueBreakdownPanel />
 
       {/* MRR / ARR — normalizado por frecuencia de facturación de cada producto (mensual
