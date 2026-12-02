@@ -107,7 +107,7 @@ export default function Companies() {
       <div className="flex items-end justify-between gap-4 mb-5 flex-wrap">
         <div>
           <h1 className="font-headline text-2xl font-semibold flex items-center gap-2.5">
-            <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-violet to-brand-magenta flex items-center justify-center"><Building2 size={18} /></span>
+            <span className="w-9 h-9 rounded-xl bg-brand-panel border border-white/10 text-brand-ice flex items-center justify-center"><Building2 size={18} /></span>
             Empresas
           </h1>
           <p className="text-brand-muted text-sm mt-1.5">

@@ -36,7 +36,7 @@ export default function Login() {
       <div className="absolute inset-0 pointer-events-none" style={{
         background: 'radial-gradient(ellipse 800px 600px at 50% 0%, rgba(133,0,255,0.15), transparent), radial-gradient(ellipse 600px 500px at 100% 100%, rgba(224,0,255,0.1), transparent)'
       }} />
-      <div className="relative z-10 w-full max-w-sm bg-brand-panel border border-brand-border rounded-xl p-8 shadow-2xl shadow-brand-violet/10 flex flex-col items-center text-center">
+      <div className="relative z-10 w-full max-w-sm bg-brand-panel border border-brand-border rounded-xl p-8 flex flex-col items-center text-center">
         <img src="/brand/logo.png" alt="Bit Proximity" className="h-7 mb-6" />
         <h1 className="font-headline text-xl font-semibold mb-1">Bit CRM</h1>
         <p className="text-brand-muted text-xs mb-1">Herramienta interna de Bit Proximity para gestionar contactos, empresas y oportunidades de venta.</p>

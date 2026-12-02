@@ -313,7 +313,7 @@ export default function Prospecting() {
             </div>
             <div className="md:col-span-4 flex gap-2">
               <button onClick={() => runSearch(1)} disabled={searching}
-                className="flex-1 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-violet to-brand-magenta text-sm font-semibold shadow-lg shadow-brand-violet/20 hover:brightness-110 disabled:opacity-60 transition">
+                className="flex-1 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-violet to-brand-magenta text-sm font-semibold hover:brightness-110 disabled:opacity-60 transition">
                 {searching && page === 1 && !candidates ? <Loader2 size={15} className="animate-spin" /> : <Search size={15} />} Buscar
               </button>
               <button onClick={() => setShowFilters((v) => !v)} aria-expanded={showFilters}
@@ -522,7 +522,7 @@ export default function Prospecting() {
               )}
               </div>
               <button onClick={importSelected} disabled={importing}
-                className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-violet text-sm font-semibold hover:brightness-110 disabled:opacity-50 transition shadow-lg shadow-brand-violet/30 whitespace-nowrap">
+                className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-violet text-sm font-semibold hover:brightness-110 disabled:opacity-50 transition whitespace-nowrap">
                 {importing ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />} {importing ? 'Importando...' : `Importar seleccionados (${selectedCount})`}
               </button>
             </div>

@@ -56,7 +56,7 @@ export default function Layout() {
   const navLinkClass = ({ isActive }) =>
     `group flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-manrope transition-all duration-200 ${
       isActive
-        ? 'bg-brand-violet/15 text-brand-white font-medium border border-transparent shadow-[inset_3px_0_0_0_#8500FF]'
+        ? 'bg-white/[0.06] text-brand-white font-medium border border-transparent'
         : 'text-brand-muted hover:bg-brand-panel hover:text-brand-white hover:translate-x-0.5'
     }`;
 

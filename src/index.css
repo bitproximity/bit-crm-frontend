@@ -152,10 +152,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .row-hover {
   transition: background-color 0.2s cubic-bezier(0.4,0,0.2,1), box-shadow 0.2s cubic-bezier(0.4,0,0.2,1);
 }
-.row-hover:hover {
-  background: linear-gradient(90deg, rgba(133,0,255,0.07), rgba(224,0,255,0.03));
-  box-shadow: inset 3px 0 0 0 #8500FF;
-}
+.row-hover:hover { background: rgba(255,255,255,0.03); }
 
 /* Glow puntual para íconos/avatares de acento */
 .glow-dot {
@@ -164,11 +161,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* Brillo consistente en TODOS los botones con el gradiente de marca, sin tocar cada archivo */
 .bg-gradient-to-r.from-brand-violet.to-brand-magenta:not(.bg-clip-text) {
-  box-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 0 0 1px rgba(133,0,255,0.15);
+  box-shadow: none;
   transition: box-shadow 0.25s cubic-bezier(0.4,0,0.2,1), transform 0.15s ease, opacity 0.15s ease;
 }
 .bg-gradient-to-r.from-brand-violet.to-brand-magenta:not(.bg-clip-text):hover {
-  box-shadow: 0 4px 18px -4px rgba(133,0,255,0.55), 0 0 0 1px rgba(224,0,255,0.3);
+  box-shadow: none;
+  filter: brightness(1.08);
 }
 .bg-gradient-to-r.from-brand-violet.to-brand-magenta:not(.bg-clip-text):active {
   transform: scale(0.98);
@@ -184,7 +182,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
    cambiaba el color del borde, ahora también brilla levemente como el resto de los
    elementos "vivos" de la app. */
 input:focus, select:focus, textarea:focus {
-  box-shadow: 0 0 0 3px rgba(133,0,255,0.15);
+  box-shadow: 0 0 0 2px rgba(133,0,255,0.18);
   transition: box-shadow 0.2s cubic-bezier(0.4,0,0.2,1), border-color 0.2s ease;
 }
 
@@ -288,11 +286,7 @@ input:focus, select:focus, textarea:focus {
    tablas y formularios consistentes. */
 
 /* Fondo: resplandor muy tenue de marca arriba, para dar profundidad al negro plano */
-main {
-  background:
-    radial-gradient(900px 420px at 85% -80px, rgba(133,0,255,0.10), transparent 70%),
-    radial-gradient(700px 360px at 0% 0%, rgba(224,0,255,0.05), transparent 70%);
-}
+main { background: transparent; }
 
 /* Títulos: más compactos y firmes */
 h1, h2 { letter-spacing: -0.02em; }
@@ -304,9 +298,9 @@ h1 { font-weight: 600; }
   border-radius: 14px;
 }
 .bg-brand-panel.border:not(.row-hover):not(button):not(input):not(select) {
-  box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset, 0 6px 20px -12px rgba(0,0,0,0.6);
+  box-shadow: none;
 }
-.panel-depth { box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset, 0 6px 20px -12px rgba(0,0,0,0.6); }
+.panel-depth { box-shadow: none; }
 
 /* Etiquetas técnicas en mayúsculas (Space Mono) → texto normal legible */
 .font-tech.uppercase, .uppercase.font-tech {
@@ -327,7 +321,7 @@ thead th {
   background: rgba(16,14,28,0.9);
 }
 tbody tr { transition: background-color .15s ease; }
-tbody tr:hover { background: rgba(133,0,255,0.06); }
+tbody tr:hover { background: rgba(255,255,255,0.025); }
 tbody td { border-bottom: 1px solid rgba(255,255,255,0.04); }
 tbody tr:last-child td { border-bottom: 0; }
 
@@ -344,14 +338,14 @@ input:not([type=checkbox]):not([type=radio]):focus, select:focus, textarea:focus
 .bg-gradient-to-r.from-brand-violet.to-brand-magenta:not(.bg-clip-text):is(button, a) {
   border-radius: 10px;
   font-weight: 600;
-  box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 6px 16px -8px rgba(133,0,255,0.7);
+  box-shadow: none;
 }
 
 /* El «levantamiento» de botones secundarios al hover causaba saltos: lo quitamos */
 .hover\:border-brand-violet:hover { transform: none; }
 
 /* Menú lateral: cristal sutil y activo con barra de acento */
-aside.border-r { background: linear-gradient(180deg, rgba(16,14,28,0.7), rgba(8,7,18,0.9)); }
+aside.border-r { background: #0A0914; }
 
 /* ══ Segunda pasada: dashboard y módulos más premium ═════════════════════ */
 
@@ -361,16 +355,13 @@ main h1 + p, main h1 + div > p { color: #8B87A3; }
 
 /* Indicadores (KPI) del dashboard y de los módulos: cristal con brillo de marca */
 .card-elevated {
-  border-radius: 16px;
-  background:
-    radial-gradient(220px 120px at 100% 0%, rgba(133,0,255,0.08), transparent 70%),
-    linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0) 60%),
-    #100E1C;
-  box-shadow: 0 1px 0 rgba(255,255,255,0.05) inset, 0 10px 30px -18px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.06);
+  border-radius: 14px;
+  background: #100E1C;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
 }
 .card-elevated:hover {
-  box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 12px 28px -18px rgba(133,0,255,0.35), 0 0 0 1px rgba(133,0,255,0.3);
-  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.14);
+  transform: none;
 }
 .card-elevated .font-headline { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 
@@ -388,11 +379,11 @@ main h1 + p, main h1 + div > p { color: #8B87A3; }
 .rounded-full.text-xs, .rounded-full.text-\[10px\], .rounded-full.text-\[11px\] { font-weight: 500; }
 
 /* Modales y paneles flotantes: cristal oscuro con borde fino */
-.modal-in { border-radius: 18px; box-shadow: 0 30px 80px -20px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.07); }
+.modal-in { border-radius: 18px; box-shadow: 0 24px 60px -24px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.07); }
 .overlay-in { backdrop-filter: blur(6px); }
 
 /* Pestañas: subrayado con degradado de marca */
-button.border-b-2.border-brand-violet { border-image: linear-gradient(90deg, #8500FF, #E000FF) 1; }
+
 
 /* Enlaces de acción pequeños («+ Nueva factura», etc.): más claros al pasar el mouse */
 button.text-brand-ice.hover\:underline:hover, a.text-brand-ice.hover\:underline:hover { text-decoration: none; filter: brightness(1.2); }

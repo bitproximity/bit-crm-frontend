@@ -53,7 +53,7 @@ export default function GmailMessageRow({ message, index = 0, animate = true, co
 
   return (
     <div
-      className={`group relative bg-brand-panel/60 border border-brand-border rounded-2xl overflow-hidden transition-all duration-200 ${animate ? 'stagger-item' : ''} ${expanded ? 'border-brand-violet/40 shadow-lg shadow-brand-violet/5' : ''} ${hasBody ? 'hover:border-brand-violet/40 hover:bg-brand-panel cursor-pointer' : ''}`}
+      className={`group relative bg-brand-panel/60 border border-brand-border rounded-2xl overflow-hidden transition-all duration-200 ${animate ? 'stagger-item' : ''} ${expanded ? 'border-brand-violet/40' : ''} ${hasBody ? 'hover:border-brand-violet/40 hover:bg-brand-panel cursor-pointer' : ''}`}
       style={animate ? { animationDelay: `${Math.min(index, 15) * 25}ms` } : undefined}
       onClick={() => hasBody && setExpanded((v) => !v)}
     >

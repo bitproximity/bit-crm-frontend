@@ -26,7 +26,7 @@ export default function Settings() {
   return (
     <div>
       <h1 className="font-headline text-2xl font-semibold mb-5 flex items-center gap-2.5">
-        <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-violet to-brand-magenta flex items-center justify-center"><SettingsIcon size={18} /></span>
+        <span className="w-9 h-9 rounded-xl bg-brand-panel border border-white/10 text-brand-ice flex items-center justify-center"><SettingsIcon size={18} /></span>
         Configuración
       </h1>
       <div className="grid grid-cols-1 md:grid-cols-[230px_1fr] gap-5 items-start">

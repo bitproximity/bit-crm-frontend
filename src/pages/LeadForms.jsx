@@ -357,7 +357,7 @@ function FormCard({ f, idx, formFields, copiedId, editingFields, onToggleFields,
         </div>
 
         <div className="mt-3 flex items-center gap-2 flex-wrap">
-          <button type="button" onClick={onResponses} className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium text-white bg-gradient-to-r from-brand-violet to-brand-magenta hover:opacity-90 transition shadow-lg shadow-brand-violet/20">
+          <button type="button" onClick={onResponses} className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium text-white bg-gradient-to-r from-brand-violet to-brand-magenta hover:opacity-90 transition">
             <BarChart3 size={14} /> Respuestas y métricas
           </button>
           <button type="button" onClick={onDealLink} className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs bg-brand-bg border border-brand-border hover:border-brand-violet transition">
@@ -470,7 +470,7 @@ export default function LeadForms() {
       <div className="flex items-end justify-between gap-4 mb-5 flex-wrap">
         <div>
           <h1 className="font-headline text-2xl font-semibold flex items-center gap-2.5">
-            <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-violet to-brand-magenta flex items-center justify-center"><ClipboardList size={18} className="text-white" /></span>
+            <span className="w-9 h-9 rounded-xl bg-brand-panel border border-white/10 text-brand-ice flex items-center justify-center"><ClipboardList size={18} className="text-white" /></span>
             Formularios de captura
           </h1>
           <p className="text-brand-muted text-sm mt-1.5 max-w-2xl">Cada envío crea (o reutiliza) contacto y empresa, y cae directo a un trato en el pipeline y etapa que elijas. Agrega tus propias preguntas para llevar mejor data.</p>

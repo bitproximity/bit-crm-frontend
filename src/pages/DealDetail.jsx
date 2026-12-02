@@ -927,7 +927,7 @@ export default function DealDetail() {
                 title={deal.status === 'abierto' ? `Mover a «${s.name}»` : undefined}
                 className={`flex-1 min-w-[96px] py-2 px-2 text-xs font-medium text-center transition rounded-lg disabled:cursor-default ${
                   isCurrent
-                    ? 'bg-gradient-to-r from-brand-violet to-brand-magenta text-white shadow-lg shadow-brand-violet/30'
+                    ? 'bg-gradient-to-r from-brand-violet to-brand-magenta text-white'
                     : isPast
                       ? 'bg-brand-violet/25 text-brand-ice'
                       : 'bg-brand-bg text-brand-muted hover:text-brand-white'
@@ -972,7 +972,7 @@ export default function DealDetail() {
       <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-0">
         {/* ── Sidebar izquierda ── */}
         <div className="border-r border-brand-border p-5 space-y-6">
-          <div className="rounded-2xl border border-brand-border bg-gradient-to-b from-brand-panel/70 to-brand-panel/30 p-5 shadow-lg shadow-black/20">
+          <div className="rounded-2xl border border-brand-border bg-gradient-to-b from-brand-panel/70 to-brand-panel/30 p-5">
             <div className="text-sm font-manrope font-semibold mb-4">Resumen</div>
             <div className="text-sm">
               <div className={valueEditing ? 'space-y-2' : 'flex items-end justify-between gap-2 pb-4'}>
