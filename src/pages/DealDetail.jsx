@@ -68,7 +68,7 @@ function computeStageDays(deal) {
 function FieldRow({ label, value, onClick, title, empty = false, children }) {
   return (
     <button type="button" onClick={onClick} title={title} className="group w-full flex items-center justify-between gap-3 rounded-lg px-2.5 py-1.5 -mx-2.5 text-left hover:bg-brand-bg/80 transition">
-      <span className="text-[11px] font-tech uppercase tracking-wide text-brand-muted flex-shrink-0">{label}</span>
+      <span className="text-xs text-brand-muted flex-shrink-0">{label}</span>
       <span className={`relative flex items-center justify-end gap-2 text-sm min-w-0 ${empty ? 'text-brand-muted' : 'text-brand-white'}`}>
         <Pencil size={11} className="absolute -left-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-60 transition" />
         {children ? children : <span className="truncate">{value}</span>}
@@ -972,8 +972,8 @@ export default function DealDetail() {
       <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-0">
         {/* ── Sidebar izquierda ── */}
         <div className="border-r border-brand-border p-5 space-y-6">
-          <div className="rounded-2xl border border-brand-border bg-brand-panel/40 p-4">
-            <div className="text-xs font-tech uppercase tracking-wide text-brand-muted mb-3">Resumen</div>
+          <div className="rounded-2xl border border-brand-border bg-gradient-to-b from-brand-panel/70 to-brand-panel/30 p-5 shadow-lg shadow-black/20">
+            <div className="text-sm font-manrope font-semibold mb-4">Resumen</div>
             <div className="space-y-2 text-sm">
               <div className={valueEditing ? 'space-y-2' : 'flex items-center justify-between'}>
                 {valueEditing ? (
@@ -992,7 +992,7 @@ export default function DealDetail() {
                 ) : (
                   <button
                     onClick={() => { setValueEditing(true); setValueEdit(Number(deal.value) || 0); setCurrencyEdit(deal.currency); }}
-                    className="text-brand-ice font-tech font-semibold text-xl hover:underline"
+                    className="text-brand-white font-headline font-semibold text-2xl tracking-tight hover:text-brand-ice transition"
                   >
                     {deal.currency} {Number(deal.value).toLocaleString()}
                   </button>
@@ -1011,7 +1011,7 @@ export default function DealDetail() {
               ) : (
                 <FieldRow label="Probabilidad" onClick={() => setProbEditing(true)}>
                   <span className="font-tech">{deal.probability || 0}%</span>
-                  <span className="hidden xl:block w-14 h-1.5 rounded-full bg-brand-bg overflow-hidden"><span className="block h-full rounded-full bg-gradient-to-r from-brand-violet to-brand-magenta" style={{ width: `${Math.min(100, Math.max(0, Number(deal.probability) || 0))}%` }} /></span>
+                  <span className="hidden xl:block w-20 h-2 rounded-full bg-brand-bg overflow-hidden"><span className="block h-full rounded-full bg-gradient-to-r from-brand-violet to-brand-magenta" style={{ width: `${Math.min(100, Math.max(0, Number(deal.probability) || 0))}%` }} /></span>
                 </FieldRow>
               )}
 
@@ -1289,7 +1289,7 @@ export default function DealDetail() {
         {/* ── Columna principal ── */}
         <div className="p-5">
           {/* Tabs */}
-          <div className="flex flex-wrap gap-1 mb-4 border-b border-brand-border pb-0">
+          <div className="flex flex-wrap gap-1 mb-5 border-b border-brand-border pb-0">
             {[
               { key: 'notas', label: 'Notas', count: activities.filter((a) => a.type === 'nota').length },
               ...(formResponses?.length ? [{ key: 'respuestas', label: 'Respuestas', count: formResponses.length }] : []),
@@ -1303,7 +1303,7 @@ export default function DealDetail() {
               <button
                 key={t.key}
                 onClick={() => setTab(t.key)}
-                className={`px-3 py-2 text-sm border-b-2 transition ${tab === t.key ? 'border-brand-violet text-brand-white' : 'border-transparent text-brand-muted hover:text-brand-white'}`}
+                className={`px-3.5 py-2.5 text-sm -mb-px border-b-2 transition ${tab === t.key ? 'border-brand-violet text-brand-white font-medium' : 'border-transparent text-brand-muted hover:text-brand-white'}`}
               >
                 {t.label}{t.count > 0 && <span className="ml-1.5 text-[10px] font-tech px-1.5 py-0.5 rounded-full bg-brand-bg text-brand-muted">{t.count}</span>}
               </button>
@@ -1453,14 +1453,34 @@ export default function DealDetail() {
                 <div className="text-sm text-brand-muted">Este trato no tiene un contacto con correo electrónico asociado.</div>
               ) : (
                 <>
-                  <button onClick={syncGmail} disabled={gmailSyncing} className="mb-4 px-3 py-2 rounded-lg bg-brand-panel border border-brand-border text-xs hover:border-brand-violet transition disabled:opacity-50">
-                    {gmailSyncing ? 'Sincronizando...' : 'Sincronizar correos con ' + deal.contacts.email}
-                  </button>
-                  <div className="space-y-2">
-                    {gmailMessages.map((m, i) => <GmailMessageRow key={m.id} message={m} index={i} />)}
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-8 h-8 rounded-full bg-brand-violet/15 text-brand-ice flex items-center justify-center flex-shrink-0"><Mail size={15} /></span>
+                      <div className="min-w-0">
+                        <div className="text-sm font-manrope font-semibold leading-tight">
+                          {gmailMessages.length} correo{gmailMessages.length !== 1 ? 's' : ''}
+                        </div>
+                        <div className="text-xs text-brand-muted truncate">con {deal.contacts.email}</div>
+                      </div>
+                    </div>
+                    <button
+                      onClick={syncGmail}
+                      disabled={gmailSyncing}
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-brand-panel border border-brand-border text-xs font-medium hover:border-brand-violet hover:text-brand-ice active:scale-[0.97] transition disabled:opacity-60"
+                    >
+                      <RefreshCcw size={13} className={gmailSyncing ? 'animate-spin' : ''} />
+                      {gmailSyncing ? 'Sincronizando…' : 'Sincronizar'}
+                    </button>
+                  </div>
+                  <div className="space-y-3">
+                    {gmailMessages.map((m, i) => <GmailMessageRow key={m.id} message={m} index={i} contactEmail={deal.contacts.email} />)}
                     {gmailMessages.length === 0 && (
-                      <div className="flex flex-col items-center gap-2 text-brand-muted text-sm py-8 text-center border border-dashed border-brand-border rounded-xl">
-                        Sin correos sincronizados todavía.
+                      <div className="flex flex-col items-center gap-3 text-brand-muted text-sm py-12 text-center border border-dashed border-brand-border rounded-2xl">
+                        <Mail size={22} className="text-brand-violet/60" />
+                        <div>
+                          <div className="text-brand-white font-medium">Aún no hay correos con este contacto</div>
+                          <div className="text-xs mt-1">Pulsa «Sincronizar» para traer el historial de Gmail.</div>
+                        </div>
                       </div>
                     )}
                   </div>

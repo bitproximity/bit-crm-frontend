@@ -54,9 +54,9 @@ export default function Layout() {
     : canAccessPath(role, location.pathname, profile?.blocked_pages);
 
   const navLinkClass = ({ isActive }) =>
-    `group flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-manrope transition-all duration-200 ${
+    `group flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-manrope transition-all duration-200 ${
       isActive
-        ? 'bg-gradient-to-r from-brand-violet/20 to-brand-magenta/20 text-brand-ice border border-brand-violet/40 shadow-[0_0_16px_-4px_rgba(133,0,255,0.5)]'
+        ? 'bg-brand-violet/15 text-brand-white font-medium border border-transparent shadow-[inset_3px_0_0_0_#8500FF]'
         : 'text-brand-muted hover:bg-brand-panel hover:text-brand-white hover:translate-x-0.5'
     }`;
 
@@ -100,7 +100,7 @@ export default function Layout() {
         </div>
         <div className="min-w-0 flex-1">
           <div className="text-brand-white font-manrope text-sm truncate">{profile?.full_name}</div>
-          <div className="text-brand-muted text-xs font-tech uppercase truncate">{profile?.role}</div>
+          <div className="text-brand-muted text-xs capitalize truncate">{profile?.role}</div>
         </div>
         <button onClick={signOut} className="text-brand-muted hover:text-red-400 flex-shrink-0" title="Cerrar sesión">
           <LogOut size={15} />
