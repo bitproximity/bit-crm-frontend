@@ -1,3 +1,5 @@
+import PageTitle from '../components/PageTitle';
+import { Users as TitleIcon } from 'lucide-react';
 import { useEffect, useState, useRef } from 'react';
 import { api } from '../lib/api';
 import { todayLocal } from '../lib/dateOnly';
@@ -153,7 +155,7 @@ export default function Contacts() {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-1">
-        <h1 className="font-headline text-xl font-semibold">Contactos</h1>
+        <PageTitle icon={TitleIcon}>Contactos</PageTitle>
         <div className="flex flex-wrap gap-2 [&_button]:whitespace-nowrap">
           <input
             ref={fileInputRef}

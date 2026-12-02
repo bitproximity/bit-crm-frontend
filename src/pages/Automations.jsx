@@ -1,3 +1,5 @@
+import PageTitle from '../components/PageTitle';
+import { Zap as TitleIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api';
 import { useAuth } from '../hooks/useAuth';
@@ -95,7 +97,7 @@ export default function Automations() {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-1">
-        <h1 className="font-headline text-xl font-semibold flex items-center gap-2"><Zap size={20} /> Automatizaciones</h1>
+        <PageTitle icon={TitleIcon}>Automatizaciones</PageTitle>
         {canManage && (
           <button onClick={() => setShowForm(!showForm)} className="whitespace-nowrap px-4 py-2 bg-gradient-to-r from-brand-violet to-brand-magenta rounded-lg text-sm font-medium flex items-center gap-1.5">
             <Plus size={14} /> Nueva regla

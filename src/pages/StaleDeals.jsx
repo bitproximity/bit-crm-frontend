@@ -1,5 +1,7 @@
 // Tratos estáticos: abiertos y sin movimiento real (actividad o cambio de etapa) en N días, ordenados por dinero en juego.
 // El objetivo es reactivarlos: se seleccionan y se crea un recordatorio «Reactivar: …» para cada responsable.
+import PageTitle from '../components/PageTitle';
+import { PauseCircle as TitleIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PauseCircle, BellPlus, Search, CheckCircle2, AlertTriangle, ListChecks, UserPlus, XCircle } from 'lucide-react';
@@ -134,7 +136,7 @@ export default function StaleDeals() {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-1">
-        <h1 className="font-headline text-xl font-semibold flex items-center gap-2"><PauseCircle size={18} className="text-brand-ice" /> Tratos estáticos</h1>
+        <PageTitle icon={TitleIcon}>Tratos estáticos</PageTitle>
         <LiveStatus lastUpdated={lastUpdated} onRefresh={refreshNow} refreshing={refreshing} />
       </div>
       <p className="text-brand-muted text-sm mb-5">Tratos abiertos sin una actividad ni un cambio de etapa en los últimos {days} días, ordenados por el dinero que tienen en juego (USD). Reactívalos antes de que se enfríen.</p>

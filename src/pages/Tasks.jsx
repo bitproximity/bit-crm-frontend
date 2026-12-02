@@ -1,3 +1,5 @@
+import PageTitle from '../components/PageTitle';
+import { CheckSquare as TitleIcon } from 'lucide-react';
 import { useEffect, useState, useRef } from 'react';
 import { useOutsideClick } from '../hooks/useOutsideClick';
 import { Link } from 'react-router-dom';
@@ -189,7 +191,7 @@ export default function Tasks() {
   return (
     <div>
       <div className="flex items-center justify-between mb-1">
-        <h1 className="font-headline text-xl font-semibold">Tareas</h1>
+        <PageTitle icon={TitleIcon}>Tareas</PageTitle>
       </div>
       <p className="text-brand-muted text-sm mb-6">{tasks.filter((t) => t.status !== 'completada').length} tareas pendientes, agrupadas por proyecto</p>
 

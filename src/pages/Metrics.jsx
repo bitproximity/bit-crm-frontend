@@ -1,3 +1,5 @@
+import PageTitle from '../components/PageTitle';
+import { BarChart3 as TitleIcon } from 'lucide-react';
 import { SkeletonPage } from '../components/Skeleton';
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import FinancePanel from '../components/FinancePanel';
@@ -162,7 +164,7 @@ export default function Metrics() {
         </div>
       )}
       <div className="flex items-center justify-between mb-6">
-        <h1 className="font-headline text-xl font-semibold">Métricas</h1>
+        <PageTitle icon={TitleIcon}>Métricas</PageTitle>
         <div className="flex flex-wrap items-center gap-2">
           <LiveStatus lastUpdated={lastUpdated} onRefresh={refreshMetricsNow} refreshing={refreshing} />
         </div>

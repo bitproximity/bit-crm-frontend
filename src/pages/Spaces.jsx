@@ -1,3 +1,5 @@
+import PageTitle from '../components/PageTitle';
+import { LayoutGrid as TitleIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../lib/api';
@@ -100,7 +102,7 @@ export default function Spaces() {
   return (
     <div>
       <div className="flex items-center justify-between mb-1">
-        <h1 className="font-headline text-xl font-semibold">Espacios</h1>
+        <PageTitle icon={TitleIcon}>Espacios</PageTitle>
         <button
           onClick={() => setShowNewSpace(!showNewSpace)}
           className="px-4 py-2 bg-gradient-to-r from-brand-violet to-brand-magenta hover:opacity-90 rounded-lg text-sm font-medium flex items-center gap-1.5"

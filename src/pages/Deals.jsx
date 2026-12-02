@@ -1,3 +1,5 @@
+import PageTitle from '../components/PageTitle';
+import { Kanban as TitleIcon } from 'lucide-react';
 import { SkeletonPage } from '../components/Skeleton';
 import { useEffect, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
@@ -222,7 +224,7 @@ export default function Deals() {
       {/* Header superior: título + búsqueda + nuevo */}
       <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
         <div className="flex items-center gap-2">
-          <h1 className="font-headline text-xl font-semibold">Pipeline</h1>
+          <PageTitle icon={TitleIcon}>Pipeline</PageTitle>
           <Info size={15} className="text-brand-muted" />
         </div>
         <div className="flex items-center gap-2 md:gap-3 flex-wrap">

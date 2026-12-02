@@ -163,14 +163,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 /* Brillo consistente en TODOS los botones con el gradiente de marca, sin tocar cada archivo */
-.bg-gradient-to-r.from-brand-violet.to-brand-magenta {
+.bg-gradient-to-r.from-brand-violet.to-brand-magenta:not(.bg-clip-text) {
   box-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 0 0 1px rgba(133,0,255,0.15);
   transition: box-shadow 0.25s cubic-bezier(0.4,0,0.2,1), transform 0.15s ease, opacity 0.15s ease;
 }
-.bg-gradient-to-r.from-brand-violet.to-brand-magenta:hover {
+.bg-gradient-to-r.from-brand-violet.to-brand-magenta:not(.bg-clip-text):hover {
   box-shadow: 0 4px 18px -4px rgba(133,0,255,0.55), 0 0 0 1px rgba(224,0,255,0.3);
 }
-.bg-gradient-to-r.from-brand-violet.to-brand-magenta:active {
+.bg-gradient-to-r.from-brand-violet.to-brand-magenta:not(.bg-clip-text):active {
   transform: scale(0.98);
 }
 /* Sombra sutil de reposo para paneles informativos (sin hover, no son clicables) */
@@ -341,7 +341,7 @@ input:not([type=checkbox]):not([type=radio]):focus, select:focus, textarea:focus
 }
 
 /* Botón con degradado de marca: pastilla y brillo más pulido */
-.bg-gradient-to-r.from-brand-violet.to-brand-magenta {
+.bg-gradient-to-r.from-brand-violet.to-brand-magenta:not(.bg-clip-text):is(button, a) {
   border-radius: 10px;
   font-weight: 600;
   box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 6px 16px -8px rgba(133,0,255,0.7);
@@ -363,13 +363,13 @@ main h1 + p, main h1 + div > p { color: #8B87A3; }
 .card-elevated {
   border-radius: 16px;
   background:
-    radial-gradient(220px 120px at 100% 0%, rgba(133,0,255,0.14), transparent 70%),
+    radial-gradient(220px 120px at 100% 0%, rgba(133,0,255,0.08), transparent 70%),
     linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0) 60%),
     #100E1C;
   box-shadow: 0 1px 0 rgba(255,255,255,0.05) inset, 0 10px 30px -18px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.06);
 }
 .card-elevated:hover {
-  box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 18px 40px -20px rgba(133,0,255,0.55), 0 0 0 1px rgba(133,0,255,0.4);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 12px 28px -18px rgba(133,0,255,0.35), 0 0 0 1px rgba(133,0,255,0.3);
   transform: translateY(-2px);
 }
 .card-elevated .font-headline { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
@@ -396,3 +396,6 @@ button.border-b-2.border-brand-violet { border-image: linear-gradient(90deg, #85
 
 /* Enlaces de acción pequeños («+ Nueva factura», etc.): más claros al pasar el mouse */
 button.text-brand-ice.hover\:underline:hover, a.text-brand-ice.hover\:underline:hover { text-decoration: none; filter: brightness(1.2); }
+
+/* Encabezado de página: el tamaño lo da PageTitle; esto lo hace ganar a las clases sueltas de cada pantalla */
+main h1.font-headline { letter-spacing: -0.02em; }

@@ -1,3 +1,5 @@
+import PageTitle from '../components/PageTitle';
+import { Copy as TitleIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api';
 import { useConfirm } from '../components/ConfirmModal';
@@ -46,7 +48,7 @@ export default function Duplicates() {
   return (
     <div>
       <div className="flex items-center justify-between mb-1">
-        <h1 className="font-headline text-xl font-semibold flex items-center gap-2"><Copy size={20} /> Duplicados</h1>
+        <PageTitle icon={TitleIcon}>Duplicados</PageTitle>
         <button onClick={load} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-panel border border-brand-border text-sm hover:border-brand-violet transition">
           <RefreshCw size={13} /> Revisar de nuevo
         </button>

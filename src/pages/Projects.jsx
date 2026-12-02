@@ -1,3 +1,5 @@
+import PageTitle from '../components/PageTitle';
+import { FolderKanban as TitleIcon } from 'lucide-react';
 import { useEffect, useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../lib/api';
@@ -221,7 +223,7 @@ export default function Projects() {
   return (
     <div>
       <div className="flex items-center justify-between mb-1">
-        <h1 className="font-headline text-xl font-semibold">Proyectos</h1>
+        <PageTitle icon={TitleIcon}>Proyectos</PageTitle>
         <div className="flex items-center gap-2">
           <button onClick={() => setShowTemplates(true)} className="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-brand-border text-sm text-brand-muted hover:text-brand-white hover:border-brand-violet transition">
             <ClipboardList size={14} /> Plantillas

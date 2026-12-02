@@ -1,3 +1,5 @@
+import PageTitle from '../components/PageTitle';
+import { CalendarDays as TitleIcon } from 'lucide-react';
 import { useEffect, useState, useRef } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import { isPageBlocked } from '../lib/permissions';
@@ -175,7 +177,7 @@ export default function Activities() {
     <div>
       <div className="flex items-center justify-between mb-1">
         <div className="flex items-center gap-3">
-          <h1 className="font-headline text-xl font-semibold">Actividades</h1>
+          <PageTitle icon={TitleIcon}>Actividades</PageTitle>
           {!teamAgendaBlocked && (
             <div className="flex bg-brand-panel border border-brand-border rounded-lg p-0.5 text-xs">
               {[['mias', 'Mías'], ['equipo', 'Equipo']].map(([k, label]) => (

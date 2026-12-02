@@ -1,3 +1,5 @@
+import PageTitle from '../components/PageTitle';
+import { Receipt as TitleIcon } from 'lucide-react';
 import { useEffect, useState, useRef } from 'react';
 import { api } from '../lib/api';
 import { formatDay, parseDay, todayLocal } from '../lib/dateOnly';
@@ -180,7 +182,7 @@ export default function Invoicing() {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-1">
-        <h1 className="font-headline text-xl font-semibold">Facturación</h1>
+        <PageTitle icon={TitleIcon}>Facturación</PageTitle>
         <div className="flex flex-wrap items-center gap-2 [&_button]:whitespace-nowrap">
           <button onClick={() => setShowImport(true)} className="px-3.5 py-2 rounded-xl bg-brand-panel border border-brand-border text-sm hover:border-brand-violet transition flex items-center gap-1.5">
             <FileUp size={14} /> Importar facturas

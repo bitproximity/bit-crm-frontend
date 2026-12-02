@@ -1,3 +1,5 @@
+import PageTitle from '../components/PageTitle';
+import { ListChecks as TitleIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { List, Users, ChevronLeft, Plus, X, Sparkles, MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
 import { api } from '../lib/api';
@@ -172,7 +174,7 @@ export default function Lists() {
   return (
     <div>
       <div className="flex items-center justify-between mb-1">
-        <h1 className="font-headline text-xl font-semibold">Listas</h1>
+        <PageTitle icon={TitleIcon}>Listas</PageTitle>
         <button onClick={openCreateModal} className="px-4 py-2 bg-gradient-to-r from-brand-violet to-brand-magenta hover:opacity-90 transition rounded-lg text-sm font-medium flex items-center gap-1.5 whitespace-nowrap">
           <Plus size={14} /> Nueva lista
         </button>
