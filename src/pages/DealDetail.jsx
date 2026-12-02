@@ -974,8 +974,8 @@ export default function DealDetail() {
         <div className="border-r border-brand-border p-5 space-y-6">
           <div className="rounded-2xl border border-brand-border bg-gradient-to-b from-brand-panel/70 to-brand-panel/30 p-5 shadow-lg shadow-black/20">
             <div className="text-sm font-manrope font-semibold mb-4">Resumen</div>
-            <div className="space-y-2 text-sm">
-              <div className={valueEditing ? 'space-y-2' : 'flex items-center justify-between'}>
+            <div className="text-sm">
+              <div className={valueEditing ? 'space-y-2' : 'flex items-end justify-between gap-2 pb-4'}>
                 {valueEditing ? (
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <input
@@ -1009,12 +1009,16 @@ export default function DealDetail() {
                   <button onClick={saveProbability} className="text-xs text-brand-ice hover:underline">Guardar</button>
                 </div>
               ) : (
-                <FieldRow label="Probabilidad" onClick={() => setProbEditing(true)}>
-                  <span className="font-tech">{deal.probability || 0}%</span>
-                  <span className="hidden xl:block w-20 h-2 rounded-full bg-brand-bg overflow-hidden"><span className="block h-full rounded-full bg-gradient-to-r from-brand-violet to-brand-magenta" style={{ width: `${Math.min(100, Math.max(0, Number(deal.probability) || 0))}%` }} /></span>
-                </FieldRow>
+                <button type="button" onClick={() => setProbEditing(true)} className="group block w-full text-left rounded-xl bg-brand-bg/60 border border-white/5 px-3.5 py-3 mb-4 hover:border-brand-violet/40 transition">
+                  <span className="flex items-center justify-between text-xs text-brand-muted mb-2">
+                    <span>Probabilidad</span>
+                    <span className="text-sm font-semibold text-brand-white tabular-nums">{deal.probability || 0}%</span>
+                  </span>
+                  <span className="block w-full h-1.5 rounded-full bg-brand-border overflow-hidden"><span className="block h-full rounded-full bg-gradient-to-r from-brand-violet to-brand-magenta transition-all duration-500" style={{ width: `${Math.min(100, Math.max(0, Number(deal.probability) || 0))}%` }} /></span>
+                </button>
               )}
 
+              <div className="divide-y divide-white/5 border-t border-white/5 pt-1 mb-4 [&>button]:py-2.5">
               {facturacionEditing ? (
                 <select
                   value={facturacionValue}
@@ -1080,10 +1084,14 @@ export default function DealDetail() {
                   <FieldRow label="Hardware" value={deal.hardware_type || 'Sin especificar'} empty={!deal.hardware_type} onClick={() => { setHardwareValue(deal.hardware_type || ''); setHardwareEditing(true); }} />
                 )
               )}
+              </div>
+
+              <div className="border-t border-white/5 pt-4 mb-4 space-y-3.5">
+              <div className="text-xs text-brand-muted">Cliente</div>
 
               <div className="relative" ref={companyBoxRef}>
                 <div className="flex items-center gap-2 text-brand-muted">
-                  <Building2 size={14} className="flex-shrink-0" />
+                  <span className="w-7 h-7 rounded-lg bg-brand-violet/10 text-brand-ice flex items-center justify-center flex-shrink-0"><Building2 size={14} /></span>
                   {companyEditing ? (
                     <input
                       autoFocus value={companyQuery}
@@ -1094,8 +1102,8 @@ export default function DealDetail() {
                     />
                   ) : deal.companies ? (
                     <>
-                      <Link to={`/companies/${deal.company_id}`} className="text-brand-ice hover:underline">{deal.companies.name}</Link>
-                      <button onClick={() => { setCompanyEditing(true); setCompanyQuery(deal.companies.name); }} className="text-brand-muted hover:text-brand-ice text-xs">editar</button>
+                      <Link to={`/companies/${deal.company_id}`} className="text-brand-white font-medium hover:text-brand-ice hover:underline">{deal.companies.name}</Link>
+                      <button onClick={() => { setCompanyEditing(true); setCompanyQuery(deal.companies.name); }} className="ml-auto text-brand-muted hover:text-brand-ice text-xs opacity-60 hover:opacity-100 transition">editar</button>
                     </>
                   ) : (
                     <button onClick={() => { setCompanyEditing(true); setCompanyQuery(''); }} className="text-xs text-brand-ice hover:underline">+ Añadir organización</button>
@@ -1111,7 +1119,7 @@ export default function DealDetail() {
                   </div>
                 )}
                 {companyEditing && (
-                  <div className="flex gap-2 mt-1 ml-6">
+                  <div className="flex gap-2 mt-1 ml-9">
                     <button onClick={() => saveCompanyEdit()} className="text-xs text-brand-ice hover:underline">Guardar</button>
                     <button onClick={() => setCompanyEditing(false)} className="text-xs text-brand-muted hover:underline">Cancelar</button>
                   </div>
@@ -1120,7 +1128,7 @@ export default function DealDetail() {
 
               <div className="relative" ref={contactBoxRef}>
                 <div className="flex items-center gap-2 text-brand-muted">
-                  <User size={14} className="flex-shrink-0" />
+                  <span className="w-7 h-7 rounded-lg bg-brand-violet/10 text-brand-ice flex items-center justify-center flex-shrink-0"><User size={14} /></span>
                   {contactEditing ? (
                     <input
                       autoFocus value={contactQuery}
@@ -1134,7 +1142,7 @@ export default function DealDetail() {
                       <button onClick={() => setViewingContactId(deal.contacts.id)} className="text-brand-white hover:text-brand-ice hover:underline transition text-left">
                         {contactName}
                       </button>
-                      <button onClick={() => { setContactEditing(true); setContactQuery(contactName); }} className="text-brand-muted hover:text-brand-ice text-xs">editar</button>
+                      <button onClick={() => { setContactEditing(true); setContactQuery(contactName); }} className="ml-auto text-brand-muted hover:text-brand-ice text-xs opacity-60 hover:opacity-100 transition">editar</button>
                     </>
                   ) : (
                     <button onClick={() => { setContactEditing(true); setContactQuery(''); }} className="text-xs text-brand-ice hover:underline">+ Añadir contacto</button>
@@ -1150,7 +1158,7 @@ export default function DealDetail() {
                   </div>
                 )}
                 {contactEditing && (
-                  <div className="flex gap-2 mt-1 ml-6">
+                  <div className="flex gap-2 mt-1 ml-9">
                     <button onClick={() => saveContactEdit()} className="text-xs text-brand-ice hover:underline">Guardar</button>
                     <button onClick={() => setContactEditing(false)} className="text-xs text-brand-muted hover:underline">Cancelar</button>
                   </div>
@@ -1159,7 +1167,7 @@ export default function DealDetail() {
                 {/* Personas adicionales del trato, además del contacto principal — para
                     cuando hay varios interlocutores del lado del cliente. */}
                 {extraContacts.map((ec) => (
-                  <div key={ec.id} className="flex items-center gap-2 text-brand-muted ml-6 mt-1.5">
+                  <div key={ec.id} className="flex items-center gap-2 text-brand-muted ml-9 mt-2">
                     <button onClick={() => setViewingContactId(ec.contacts.id)} className="text-brand-white hover:text-brand-ice hover:underline transition text-left text-sm">
                       {ec.contacts.first_name} {ec.contacts.last_name}
                     </button>
@@ -1167,7 +1175,7 @@ export default function DealDetail() {
                   </div>
                 ))}
                 {addingContact ? (
-                  <div className="relative ml-6 mt-1.5" ref={extraContactBoxRef}>
+                  <div className="relative ml-9 mt-2" ref={extraContactBoxRef}>
                     <input
                       autoFocus value={extraContactQuery}
                       onChange={(e) => setExtraContactQuery(e.target.value)}
@@ -1187,13 +1195,15 @@ export default function DealDetail() {
                     <button onClick={() => setAddingContact(false)} className="ml-2 text-xs text-brand-muted hover:underline">Cancelar</button>
                   </div>
                 ) : (
-                  <button onClick={() => setAddingContact(true)} className="text-xs text-brand-ice hover:underline ml-6 mt-1.5 block">+ Añadir otra persona</button>
+                  <button onClick={() => setAddingContact(true)} className="text-xs text-brand-ice hover:underline ml-9 mt-2 block">+ Añadir otra persona</button>
                 )}
               </div>
 
-              <div className="relative">
+              </div>
+
+              <div className="relative border-t border-white/5 pt-4 mb-4">
+                <div className="text-xs text-brand-muted mb-2.5">Etiquetas</div>
                 <div className="flex items-start gap-2 text-brand-muted">
-                  <TagIcon size={14} className="flex-shrink-0 mt-1" />
                   <div className="flex-1 flex flex-wrap gap-1.5">
                     {(deal.tags || []).map((t) => (
                       <span key={t.id} className="group flex items-center gap-1 pl-2 pr-1 py-1 rounded-full bg-brand-violet/15 border border-brand-violet/20 text-brand-ice text-xs">
@@ -1240,7 +1250,8 @@ export default function DealDetail() {
                 )}
               </div>
 
-              <div className="flex items-center gap-2 text-brand-muted">
+              <div className="border-t border-white/5 pt-4">
+                <div className="text-xs text-brand-muted mb-2.5">Fecha de cierre</div>
                 <DateTimePicker
                   value={deal.expected_close_date ? new Date(deal.expected_close_date).toISOString() : ''}
                   onChange={(v) => saveExpectedDate(v ? v.slice(0, 10) : '')}
