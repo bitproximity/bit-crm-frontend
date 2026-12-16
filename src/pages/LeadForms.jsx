@@ -134,7 +134,7 @@ function QuestionsEditor({ allFields, selectedIds, onChange, onFieldCreated }) {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="text-sm truncate">{f.label}</div>
-                  <div className="text-[10px] text-brand-muted font-tech uppercase">{TYPE_META[f.field_type]?.label}</div>
+                  <div className="text-[10px] text-brand-muted font-manrope uppercase">{TYPE_META[f.field_type]?.label}</div>
                 </div>
                 <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition flex-shrink-0">
                   <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="p-1 text-brand-muted hover:text-brand-white disabled:opacity-20"><ChevronUp size={13} /></button>
@@ -216,7 +216,7 @@ function QuestionsEditor({ allFields, selectedIds, onChange, onFieldCreated }) {
 
 function StatTile({ icon: Icon, label, value, tone = 'text-brand-ice' }) {
   return (
-    <div className="bg-brand-panel border border-brand-border rounded-2xl px-4 py-3.5 panel-depth flex items-center gap-3">
+    <div className="bg-brand-panel border border-brand-border rounded-2xl px-4 py-3.5 flex items-center gap-3">
       <div className="w-9 h-9 rounded-xl bg-brand-violet/15 flex items-center justify-center flex-shrink-0"><Icon size={16} className="text-brand-ice" /></div>
       <div>
         <div className={`font-headline text-xl font-semibold leading-none ${tone}`}>{value}</div>
@@ -260,7 +260,7 @@ function ActionsMenu({ items }) {
         <MoreHorizontal size={17} />
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 mt-1.5 w-56 bg-brand-panel border border-brand-border rounded-xl shadow-2xl shadow-black/40 z-30 py-1.5 overlay-in">
+        <div role="menu" className="absolute right-0 mt-1.5 w-56 bg-brand-panel border border-brand-border rounded-2xl shadow-2xl shadow-black/40 z-30 py-1.5 overlay-in">
           {items.filter(Boolean).map((it) => (it === '-' ? <div key={Math.random()} className="my-1.5 h-px bg-brand-border" /> : (
             <button key={it.label} role="menuitem" type="button" onClick={() => { setOpen(false); it.onClick(); }} className={`w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-left transition ${it.danger ? 'text-red-300 hover:bg-red-500/10' : 'text-brand-white hover:bg-white/5'}`}>
               <it.icon size={14} className={it.danger ? '' : 'text-brand-muted'} /> {it.label}
@@ -282,7 +282,7 @@ function FormCard({ f, idx, formFields, copiedId, editingFields, onToggleFields,
   const embed = () => onCopy(f.settings?.theme?.logo_url || f.settings?.title ? iframeSnippet(publicUrl, f.settings?.title || f.name) : embedSnippet(f.id, formFields), `embed-${f.id}`);
   return (
     <article
-      className={`group relative bg-brand-panel border border-brand-border rounded-2xl panel-depth stagger-item transition hover:border-brand-violet/40 ${f.active ? '' : 'opacity-75 hover:opacity-100'}`}
+      className={`group relative bg-brand-panel border border-brand-border rounded-2xl stagger-item transition hover:border-brand-violet/40 ${f.active ? '' : 'opacity-75 hover:opacity-100'}`}
       style={{ animationDelay: `${Math.min(idx, 8) * 40}ms` }}
       aria-label={f.name}
     >
@@ -302,7 +302,7 @@ function FormCard({ f, idx, formFields, copiedId, editingFields, onToggleFields,
                   <span className="flex items-center gap-1.5 whitespace-nowrap"><Target size={12} /> {f.pipelines?.name || 'Sin pipeline'} <ArrowRight size={10} className="opacity-50" /> {f.pipeline_stages?.name || 'Sin etapa'}</span>
                   <span className="hidden sm:inline-block w-1 h-1 rounded-full bg-brand-border" aria-hidden="true" />
                   <span className="flex items-center gap-1.5 whitespace-nowrap">
-                    {ownerName ? <span className="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-tech font-bold text-white" style={{ background: colorForName(ownerName) }}>{initials(ownerName)}</span> : <Users2 size={12} />}
+                    {ownerName ? <span className="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-manrope font-bold text-white" style={{ background: colorForName(ownerName) }}>{initials(ownerName)}</span> : <Users2 size={12} />}
                     {ownerName || 'Sin dueño'}
                   </span>
                   <span className="hidden sm:inline-block w-1 h-1 rounded-full bg-brand-border" aria-hidden="true" />
@@ -349,7 +349,7 @@ function FormCard({ f, idx, formFields, copiedId, editingFields, onToggleFields,
 
           <div className="flex items-center gap-2 min-w-0 rounded-xl bg-brand-bg border border-brand-border pl-3.5 pr-1.5 py-1.5">
             <Link2 size={14} className="text-brand-muted flex-shrink-0" />
-            <a href={publicUrl} target="_blank" rel="noopener noreferrer" className="flex-1 min-w-0 truncate text-xs font-tech text-brand-white/90 hover:text-brand-ice" title={publicUrl}>{shortUrl}</a>
+            <a href={publicUrl} target="_blank" rel="noopener noreferrer" className="flex-1 min-w-0 truncate text-xs font-manrope text-brand-white/90 hover:text-brand-ice" title={publicUrl}>{shortUrl}</a>
             <button type="button" onClick={() => onCopy(publicUrl, `link-${f.id}`)} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition flex-shrink-0 ${linkCopied ? 'bg-green-500/15 text-green-300' : 'bg-white/5 text-brand-white hover:bg-white/10'}`}>
               {linkCopied ? <Check size={13} /> : <Copy size={13} />} {linkCopied ? 'Copiado' : 'Copiar link'}
             </button>
@@ -493,7 +493,7 @@ export default function LeadForms() {
           <button key={k} type="button" role="tab" aria-selected={view === k} onClick={() => setView(k)}
             className={`flex items-center gap-2 px-4 py-2.5 text-sm border-b-2 -mb-px transition ${view === k ? 'border-brand-magenta text-white' : 'border-transparent text-brand-muted hover:text-white'}`}>
             <Icon size={15} /> {label}
-            {k === 'respuestas' && pendingCount > 0 && <span className="text-[10px] font-tech px-1.5 py-0.5 rounded-full bg-yellow-500/20 text-yellow-300" title="Por asignar">{pendingCount}</span>}
+            {k === 'respuestas' && pendingCount > 0 && <span className="text-[10px] font-manrope px-1.5 py-0.5 rounded-full bg-yellow-500/20 text-yellow-300" title="Por asignar">{pendingCount}</span>}
           </button>
         ))}
       </div>
@@ -568,7 +568,7 @@ export default function LeadForms() {
             </Field>
 
             <div>
-              <div className="text-[11px] font-tech uppercase tracking-wide text-brand-muted mb-2.5">¿A dónde llegan los envíos?</div>
+              <div className="text-[11px] font-manrope uppercase tracking-wide text-brand-muted mb-2.5">¿A dónde llegan los envíos?</div>
               <div className="space-y-3 rounded-2xl border border-brand-border bg-brand-bg/40 p-3.5">
                 <Field label="1 · Pipeline">
                   <select required value={newForm.pipeline_id} onChange={(e) => setNewForm({ ...newForm, pipeline_id: e.target.value, stage_id: '' })} className={selectCls} style={{ colorScheme: 'dark' }}>
@@ -592,7 +592,7 @@ export default function LeadForms() {
             </div>
 
             <div>
-              <div className="flex items-center gap-1.5 text-[11px] font-tech uppercase tracking-wide text-brand-muted mb-2.5"><Sparkles size={12} /> Preguntas de este formulario</div>
+              <div className="flex items-center gap-1.5 text-[11px] font-manrope uppercase tracking-wide text-brand-muted mb-2.5"><Sparkles size={12} /> Preguntas de este formulario</div>
               <QuestionsEditor allFields={dealFields} selectedIds={newForm.field_ids} onChange={(ids) => setNewForm({ ...newForm, field_ids: ids })} onFieldCreated={onFieldCreated} />
             </div>
             <button type="submit" className="hidden" aria-hidden="true" tabIndex={-1} />

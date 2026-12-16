@@ -90,7 +90,7 @@ export default function CreateCompanyModal({ onClose, onCreated }) {
           {/* Vista previa: exactamente la tarjeta que va a aparecer en la grilla al crearla */}
           <div>
             <label className={labelClass}>Así se va a ver</label>
-            <div className="card-elevated rounded-xl p-4 pointer-events-none">
+            <div className="card-elevated rounded-2xl p-4 pointer-events-none">
               <div className="flex items-start gap-3">
                 <div
                   className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 font-headline font-semibold text-sm text-white ${hasName ? '' : 'bg-brand-bg border border-dashed border-brand-border text-brand-muted'}`}
@@ -100,7 +100,7 @@ export default function CreateCompanyModal({ onClose, onCreated }) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="font-manrope font-medium truncate">{hasName ? form.name : 'Nombre de la empresa'}</div>
-                  <span className="inline-block mt-1 px-2 py-0.5 rounded-full text-xs font-tech bg-brand-violet/15 text-brand-ice">
+                  <span className="inline-block mt-1 px-2 py-0.5 rounded-full text-xs font-manrope bg-brand-violet/15 text-brand-ice">
                     {form.industry || 'Sin especificar'}
                   </span>
                 </div>

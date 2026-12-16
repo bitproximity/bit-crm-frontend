@@ -272,7 +272,7 @@ export default function Contacts() {
         )}
       </div>
 
-      <div className="bg-brand-panel border border-brand-border rounded-xl overflow-x-auto">
+      <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-brand-panel/80 text-brand-muted text-left">
             <tr>

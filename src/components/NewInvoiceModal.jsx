@@ -92,7 +92,7 @@ export default function NewInvoiceModal({ onClose, onCreated, defaultSource = ''
         <>
           <button type="button" onClick={submit} disabled={saving} className={primaryBtn}>{saving ? 'Guardando…' : 'Crear factura'}</button>
           <button type="button" onClick={onClose} className={ghostBtn}>Cancelar</button>
-          <span className="ml-auto text-sm text-brand-muted">Total <span className="text-brand-ice font-tech text-base">{form.currency} {total.toLocaleString()}</span></span>
+          <span className="ml-auto text-sm text-brand-muted">Total <span className="text-brand-ice font-manrope text-base">{form.currency} {total.toLocaleString()}</span></span>
           {error && <span className="basis-full text-xs text-red-300">{error}</span>}
         </>
       )}
@@ -137,11 +137,11 @@ export default function NewInvoiceModal({ onClose, onCreated, defaultSource = ''
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <Field label="N.º de factura"><input aria-label="N.º de factura" value={form.invoice_number} onChange={(e) => set('invoice_number', e.target.value)} placeholder="Opcional" className={`${inputCls} font-tech`} /></Field>
-          <Field label="Fecha de emisión"><input aria-label="Fecha de emisión" type="date" value={form.issue_date} onChange={(e) => set('issue_date', e.target.value)} className={`${inputCls} font-tech`} style={{ colorScheme: 'dark' }} /></Field>
-          <Field label="Vence el pago"><input aria-label="Vence el pago" type="date" value={form.due_date} onChange={(e) => set('due_date', e.target.value)} className={`${inputCls} font-tech`} style={{ colorScheme: 'dark' }} /></Field>
+          <Field label="N.º de factura"><input aria-label="N.º de factura" value={form.invoice_number} onChange={(e) => set('invoice_number', e.target.value)} placeholder="Opcional" className={`${inputCls} font-manrope`} /></Field>
+          <Field label="Fecha de emisión"><input aria-label="Fecha de emisión" type="date" value={form.issue_date} onChange={(e) => set('issue_date', e.target.value)} className={`${inputCls} font-manrope`} style={{ colorScheme: 'dark' }} /></Field>
+          <Field label="Vence el pago"><input aria-label="Vence el pago" type="date" value={form.due_date} onChange={(e) => set('due_date', e.target.value)} className={`${inputCls} font-manrope`} style={{ colorScheme: 'dark' }} /></Field>
           <Field label="Moneda">
-            <select aria-label="Moneda" value={form.currency} onChange={(e) => set('currency', e.target.value)} className={`${selectCls} font-tech`} style={{ colorScheme: 'dark' }}>
+            <select aria-label="Moneda" value={form.currency} onChange={(e) => set('currency', e.target.value)} className={`${selectCls} font-manrope`} style={{ colorScheme: 'dark' }}>
               {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </Field>
@@ -157,8 +157,8 @@ export default function NewInvoiceModal({ onClose, onCreated, defaultSource = ''
                   {products.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
                 </select>
                 <input aria-label={`Descripción de la línea ${i + 1}`} placeholder="Descripción" value={l.description} onChange={(e) => setLine(i, { description: e.target.value })} className={`${inputCls} col-span-12 md:col-span-5`} />
-                <input aria-label={`Cantidad de la línea ${i + 1}`} type="number" min="0" step="any" placeholder="Cant." value={l.quantity} onChange={(e) => setLine(i, { quantity: e.target.value })} className={`${inputCls} col-span-4 md:col-span-1 font-tech`} />
-                <input aria-label={`Precio de la línea ${i + 1}`} type="number" min="0" step="any" placeholder="Precio" value={l.unit_price} onChange={(e) => setLine(i, { unit_price: e.target.value })} className={`${inputCls} col-span-5 md:col-span-2 font-tech`} />
+                <input aria-label={`Cantidad de la línea ${i + 1}`} type="number" min="0" step="any" placeholder="Cant." value={l.quantity} onChange={(e) => setLine(i, { quantity: e.target.value })} className={`${inputCls} col-span-4 md:col-span-1 font-manrope`} />
+                <input aria-label={`Precio de la línea ${i + 1}`} type="number" min="0" step="any" placeholder="Precio" value={l.unit_price} onChange={(e) => setLine(i, { unit_price: e.target.value })} className={`${inputCls} col-span-5 md:col-span-2 font-manrope`} />
                 <button type="button" aria-label={`Quitar línea ${i + 1}`} disabled={lines.length === 1} onClick={() => setLines((p) => p.filter((_, idx) => idx !== i))} className="col-span-3 md:col-span-1 icon-btn p-2 rounded-lg text-brand-muted hover:text-red-400 disabled:opacity-30"><Trash2 size={15} /></button>
               </div>
             ))}
@@ -174,8 +174,8 @@ export default function NewInvoiceModal({ onClose, onCreated, defaultSource = ''
             <span><span className="block text-sm">Ya está cobrada</span><span className="block text-[11px] text-brand-muted">{form.cobrada ? 'Se crea como pagada por el total.' : 'Se crea como pendiente.'}</span></span>
           </button>
           <div className="flex items-center gap-5 text-sm">
-            <span className="text-brand-muted">Subtotal <span className="text-brand-white font-tech">{subtotal.toLocaleString()}</span></span>
-            <label className="flex items-center gap-2 text-brand-muted">Impuesto <input aria-label="Impuesto" type="number" min="0" step="any" value={form.tax} onChange={(e) => set('tax', e.target.value)} className={`${inputCls} w-24 font-tech py-1.5`} /></label>
+            <span className="text-brand-muted">Subtotal <span className="text-brand-white font-manrope">{subtotal.toLocaleString()}</span></span>
+            <label className="flex items-center gap-2 text-brand-muted">Impuesto <input aria-label="Impuesto" type="number" min="0" step="any" value={form.tax} onChange={(e) => set('tax', e.target.value)} className={`${inputCls} w-24 font-manrope py-1.5`} /></label>
           </div>
         </div>
 

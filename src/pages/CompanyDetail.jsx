@@ -27,7 +27,7 @@ const money = (n) => `$${Math.round(n).toLocaleString()}`;
 
 function Kpi({ icon: Icon, label, value, sub, tone = 'text-brand-ice' }) {
   return (
-    <div className="bg-brand-panel border border-brand-border rounded-2xl p-4 panel-depth">
+    <div className="bg-brand-panel border border-brand-border rounded-2xl p-4">
       <div className="flex items-center gap-2 text-brand-muted text-xs mb-2"><Icon size={14} />{label}</div>
       <div className={`font-headline text-2xl font-semibold ${tone}`}>{value}</div>
       {sub && <div className="text-[11px] text-brand-muted mt-0.5">{sub}</div>}
@@ -37,12 +37,12 @@ function Kpi({ icon: Icon, label, value, sub, tone = 'text-brand-ice' }) {
 
 function Card({ icon: Icon, title, count, action, children, className = '' }) {
   return (
-    <section className={`bg-brand-panel border border-brand-border rounded-2xl p-5 panel-depth ${className}`}>
+    <section className={`bg-brand-panel border border-brand-border rounded-2xl p-5 ${className}`}>
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <Icon size={15} className="text-brand-muted" />
           <h2 className="font-manrope font-semibold text-sm">{title}</h2>
-          {count != null && <span className="font-tech text-[11px] text-brand-muted bg-brand-bg px-2 py-0.5 rounded-full">{count}</span>}
+          {count != null && <span className="font-manrope text-[11px] text-brand-muted bg-brand-bg px-2 py-0.5 rounded-full">{count}</span>}
         </div>
         {action}
       </div>
@@ -60,7 +60,7 @@ function InfoRow({ icon: Icon, label, children }) {
     <div className="flex items-start gap-3 py-2.5 border-b border-brand-border/60 last:border-0">
       <Icon size={14} className="text-brand-muted mt-0.5 flex-shrink-0" />
       <div className="min-w-0 flex-1">
-        <div className="text-[10px] font-tech uppercase tracking-wide text-brand-muted">{label}</div>
+        <div className="text-[10px] font-manrope uppercase tracking-wide text-brand-muted">{label}</div>
         <div className="text-sm mt-0.5 break-words">{children}</div>
       </div>
     </div>
@@ -179,7 +179,7 @@ export default function CompanyDetail() {
       </Link>
 
       {/* Cabecera */}
-      <div className="relative bg-brand-panel border border-brand-border rounded-2xl overflow-hidden panel-depth mb-4">
+      <div className="relative bg-brand-panel border border-brand-border rounded-2xl overflow-hidden mb-4">
         <div className="h-1.5" style={{ background: `linear-gradient(90deg, ${accent}, #E000FF)` }} />
         <div className="p-5 flex items-start justify-between gap-4 flex-wrap">
           <div className="flex items-center gap-4 min-w-0">
@@ -187,7 +187,7 @@ export default function CompanyDetail() {
             <div className="min-w-0">
               <h1 className="font-headline text-2xl font-semibold truncate">{company.name}</h1>
               <div className="flex items-center gap-2 mt-1.5 flex-wrap text-xs">
-                <span className="px-2.5 py-1 rounded-full bg-brand-violet/15 text-brand-ice font-tech">{company.industry || 'Sin industria'}</span>
+                <span className="px-2.5 py-1 rounded-full bg-brand-violet/15 text-brand-ice font-manrope">{company.industry || 'Sin industria'}</span>
                 {company.country && <span className="flex items-center gap-1 text-brand-muted"><MapPin size={12} />{company.country}</span>}
                 {openValue > 0 && <span className="flex items-center gap-1 text-green-300"><DollarSign size={12} />{money(openValue)} en tratos abiertos</span>}
               </div>
@@ -237,8 +237,8 @@ export default function CompanyDetail() {
                       {d.product_line && <span className="px-1.5 py-0.5 rounded bg-brand-violet/10 text-brand-ice">{d.product_line}</span>}
                     </div>
                   </div>
-                  <span className={`text-[10px] font-tech uppercase px-2 py-0.5 rounded-full ${STATUS_STYLE[d.status || 'abierto'] || STATUS_STYLE.abierto}`}>{d.status || 'abierto'}</span>
-                  <span className="text-brand-ice font-tech text-sm flex-shrink-0 text-right min-w-[84px]"><Money value={d.value || 0} currency={d.currency} locale="en-US" stack /></span>
+                  <span className={`text-[10px] font-manrope uppercase px-2 py-0.5 rounded-full ${STATUS_STYLE[d.status || 'abierto'] || STATUS_STYLE.abierto}`}>{d.status || 'abierto'}</span>
+                  <span className="text-brand-ice font-manrope text-sm flex-shrink-0 text-right min-w-[84px]"><Money value={d.value || 0} currency={d.currency} locale="en-US" stack /></span>
                 </div>
               ))}
               {deals.length === 0 && <Empty>Sin tratos todavía. Crea el primero con el botón +.</Empty>}
@@ -262,7 +262,7 @@ export default function CompanyDetail() {
                     className="group flex items-center gap-3 bg-brand-bg rounded-xl px-3.5 py-3 cursor-pointer row-hover stagger-item"
                     style={{ animationDelay: `${Math.min(i, 15) * 25}ms` }}
                   >
-                    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-brand-violet to-brand-magenta flex items-center justify-center text-[11px] font-tech font-semibold flex-shrink-0">{ini || '?'}</div>
+                    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-brand-violet to-brand-magenta flex items-center justify-center text-[11px] font-manrope font-semibold flex-shrink-0">{ini || '?'}</div>
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-medium truncate">{fullName || 'Sin nombre'}</div>
                       {(c.position || c.email) && <div className="text-xs text-brand-muted truncate">{c.position || c.email}</div>}
@@ -297,7 +297,7 @@ export default function CompanyDetail() {
             )}
             {company.description && <p className="text-brand-muted text-xs mt-3 leading-relaxed">{company.description}</p>}
             {company.enriched_at && (
-              <p className="text-[11px] text-brand-muted font-tech mt-3 flex items-center gap-1.5">
+              <p className="text-[11px] text-brand-muted font-manrope mt-3 flex items-center gap-1.5">
                 <TrendingUp size={11} /> Enriquecida vía {company.enrichment_source === 'lusha' ? 'Lusha' : 'Apollo'} · {new Date(company.enriched_at).toLocaleDateString('es-CO')}
               </p>
             )}
@@ -405,13 +405,13 @@ function CompanyDocuments({ docs, onCreate }) {
         <div className="space-y-4">
           {groups.map((g) => (
             <div key={g.key}>
-              <div className="text-[10px] font-tech uppercase tracking-wide text-brand-muted mb-1.5">{g.label}</div>
+              <div className="text-[10px] font-manrope uppercase tracking-wide text-brand-muted mb-1.5">{g.label}</div>
               <div className="space-y-1.5">
                 {g.docs.map((d) => (
                   <Link key={d.id} to={`/documents?open=${d.id}`} className="flex items-center gap-2 bg-brand-bg border border-brand-border rounded-xl px-3 py-2.5 text-sm hover:border-brand-violet/40 transition min-w-0">
                     <FileText size={14} className="text-brand-muted flex-shrink-0" />
                     <span className="truncate flex-1">{d.title || 'Sin título'}</span>
-                    {childCount(d.id) > 0 && <span className="text-[10px] font-tech text-brand-muted">+{childCount(d.id)}</span>}
+                    {childCount(d.id) > 0 && <span className="text-[10px] font-manrope text-brand-muted">+{childCount(d.id)}</span>}
                   </Link>
                 ))}
               </div>

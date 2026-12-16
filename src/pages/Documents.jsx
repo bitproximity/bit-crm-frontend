@@ -277,7 +277,7 @@ export default function Documents() {
                 {uploadingFile ? <span className="text-[9px]">...</span> : <Paperclip size={15} />}
                 <input type="file" className="hidden" disabled={uploadingFile} onChange={handleFileUpload} />
               </label>
-              <div className="ml-auto flex items-center gap-1.5 text-xs text-brand-muted font-tech">
+              <div className="ml-auto flex items-center gap-1.5 text-xs text-brand-muted font-manrope">
                 {saveState === 'saving' && (
                   <><span className="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse" /> Guardando...</>
                 )}
@@ -348,7 +348,7 @@ export default function Documents() {
                           <span className="truncate">{f.file_name}</span>
                         </a>
                         <div className="flex items-center gap-3 flex-shrink-0">
-                          <span className="text-xs text-brand-muted font-tech">{(f.file_size / 1024).toFixed(0)} KB</span>
+                          <span className="text-xs text-brand-muted font-manrope">{(f.file_size / 1024).toFixed(0)} KB</span>
                           <button onClick={() => removeFile(f.id)} className="icon-btn text-brand-muted hover:text-red-400"><X size={13} /></button>
                         </div>
                       </div>
@@ -400,7 +400,7 @@ function DocumentsOverview({ grouped, recent, total, onOpen, onCreate }) {
 
       {grouped.companies.length > 0 && (
         <>
-          <div className="text-[10px] font-tech uppercase tracking-wider text-brand-muted mb-2">Por empresa</div>
+          <div className="text-[10px] font-manrope uppercase tracking-wider text-brand-muted mb-2">Por empresa</div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
             {grouped.companies.map((c) => {
               const first = c.general[0] || c.projects[0]?.docs[0] || c.deals[0]?.docs[0];
@@ -408,7 +408,7 @@ function DocumentsOverview({ grouped, recent, total, onOpen, onCreate }) {
                 <button
                   key={c.id}
                   onClick={() => first && onOpen(first.id)}
-                  className="text-left bg-brand-panel border border-brand-border rounded-xl p-4 hover:border-brand-violet/40 transition panel-depth"
+                  className="text-left bg-brand-panel border border-brand-border rounded-2xl p-4 hover:border-brand-violet/40 transition"
                 >
                   <div className="flex items-center gap-2 mb-2">
                     <Building2 size={14} className="text-brand-ice flex-shrink-0" />
@@ -427,8 +427,8 @@ function DocumentsOverview({ grouped, recent, total, onOpen, onCreate }) {
 
       {recent.length > 0 && (
         <>
-          <div className="text-[10px] font-tech uppercase tracking-wider text-brand-muted mb-2">Editados recientemente</div>
-          <div className="bg-brand-panel border border-brand-border rounded-xl divide-y divide-brand-border/60">
+          <div className="text-[10px] font-manrope uppercase tracking-wider text-brand-muted mb-2">Editados recientemente</div>
+          <div className="bg-brand-panel border border-brand-border rounded-2xl divide-y divide-brand-border/60">
             {recent.map((d) => (
               <button key={d.id} onClick={() => onOpen(d.id)} className="w-full flex items-center gap-3 px-4 py-2.5 text-left text-sm hover:bg-brand-bg/60 transition">
                 <FileText size={14} className="text-brand-muted flex-shrink-0" />

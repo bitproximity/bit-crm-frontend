@@ -390,3 +390,8 @@ button.text-brand-ice.hover\:underline:hover, a.text-brand-ice.hover\:underline:
 
 /* Encabezado de página: el tamaño lo da PageTitle; esto lo hace ganar a las clases sueltas de cada pantalla */
 main h1.font-headline { letter-spacing: -0.02em; }
+
+
+/* Cierre visual: etiquetas en texto normal en todo el CRM (sin mayúsculas forzadas) */
+.uppercase { text-transform: none; }
+.tracking-wide, .tracking-wider, .tracking-widest { letter-spacing: 0; }

@@ -362,19 +362,19 @@ export default function B2bMeetings() {
           ) : (
             <>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth">
+                <div className="bg-brand-panel border border-brand-border rounded-2xl p-4">
                   <div className="flex items-center gap-1.5 text-brand-muted text-xs mb-1"><Users size={12} /> Contactados (total)</div>
                   <div className="text-2xl font-headline font-semibold">{leaderboard.total_contacted}</div>
                 </div>
-                <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth">
+                <div className="bg-brand-panel border border-brand-border rounded-2xl p-4">
                   <div className="flex items-center gap-1.5 text-brand-ice text-xs mb-1"><CalendarCheck size={12} /> Reuniones (total)</div>
                   <div className="text-2xl font-headline font-semibold text-brand-ice">{leaderboard.total_meetings}</div>
                 </div>
-                <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth">
+                <div className="bg-brand-panel border border-brand-border rounded-2xl p-4">
                   <div className="flex items-center gap-1.5 text-green-300 text-xs mb-1"><Percent size={12} /> Conversión general</div>
                   <div className="text-2xl font-headline font-semibold text-green-300">{leaderboard.conversion_rate}%</div>
                 </div>
-                <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth">
+                <div className="bg-brand-panel border border-brand-border rounded-2xl p-4">
                   <div className="flex items-center gap-1.5 text-yellow-300 text-xs mb-1"><TrendingUp size={12} /> Este mes</div>
                   <div className="text-2xl font-headline font-semibold text-yellow-300">{leaderboard.meetings_this_month}</div>
                 </div>
@@ -382,7 +382,7 @@ export default function B2bMeetings() {
 
               <MeetingGoalsPanel isAdmin={isAdmin} />
 
-              <div className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden">
+              <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
                 <div className="px-5 py-4 border-b border-brand-border flex items-center gap-2">
                   <Users size={15} className="text-brand-ice" />
                   <div className="text-sm font-manrope font-medium">Ranking del equipo — todos los clientes</div>
@@ -412,9 +412,9 @@ export default function B2bMeetings() {
                               {i === 0 && p.meetings > 0 && <span className="text-yellow-400">🏆</span>}
                               {p.name}
                             </td>
-                            <td className="px-5 py-2.5 text-brand-muted font-tech">{p.contacted}</td>
-                            <td className="px-5 py-2.5 text-brand-ice font-tech">{p.meetings}</td>
-                            <td className="px-5 py-2.5 text-green-300 font-tech">{p.conversion}%</td>
+                            <td className="px-5 py-2.5 text-brand-muted font-manrope">{p.contacted}</td>
+                            <td className="px-5 py-2.5 text-brand-ice font-manrope">{p.meetings}</td>
+                            <td className="px-5 py-2.5 text-green-300 font-manrope">{p.conversion}%</td>
                             <td className="px-5 py-2.5 text-brand-muted text-xs">{isOpen ? '▲' : '▼'} por cliente</td>
                           </tr>
                           {isOpen && detail && (
@@ -451,7 +451,7 @@ export default function B2bMeetings() {
         <div className="relative">
           <button
             onClick={(e) => { e.stopPropagation(); setClientMenuOpen((v) => !v); }}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg bg-brand-panel border border-brand-border text-sm font-tech min-w-[200px] hover:border-brand-violet transition"
+            className="flex items-center gap-2 px-3 py-2 rounded-lg bg-brand-panel border border-brand-border text-sm font-manrope min-w-[200px] hover:border-brand-violet transition"
           >
             <Building2 size={14} className="text-brand-muted flex-shrink-0" />
             <span className="flex-1 text-left truncate">{client?.name || 'Elige una marca'}</span>
@@ -510,7 +510,7 @@ export default function B2bMeetings() {
       )}
 
       {showAddClient && (
-        <div className="relative mb-6 bg-brand-panel border border-brand-border rounded-xl p-4 max-w-md" ref={companyBoxRef}>
+        <div className="relative mb-6 bg-brand-panel border border-brand-border rounded-2xl p-4 max-w-md" ref={companyBoxRef}>
           <label className="block text-xs text-brand-muted mb-1.5">Buscar empresa existente en tu CRM</label>
           <div className="relative">
             <Building2 size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted" />
@@ -638,25 +638,25 @@ export default function B2bMeetings() {
           {dashboard && (
             <>
               <div className="grid grid-cols-2 md:grid-cols-6 gap-3 sm:gap-4 mb-6">
-                <div className="bg-brand-panel border border-brand-border rounded-xl p-3 sm:p-4 panel-depth min-w-0">
+                <div className="bg-brand-panel border border-brand-border rounded-2xl p-3 sm:p-4 min-w-0">
                   <div className="flex items-center gap-1.5 text-brand-muted text-xs mb-1"><Users size={12} /> Contactados</div>
                   <div className="text-xl sm:text-2xl font-headline font-semibold truncate">{dashboard.total_contacted}</div>
                 </div>
-                <div className="bg-brand-panel border border-brand-border rounded-xl p-3 sm:p-4 panel-depth min-w-0">
+                <div className="bg-brand-panel border border-brand-border rounded-2xl p-3 sm:p-4 min-w-0">
                   <div className="flex items-center gap-1.5 text-brand-ice text-xs mb-1"><CalendarClock size={12} /> Programadas</div>
                   <div className="text-xl sm:text-2xl font-headline font-semibold text-brand-ice truncate">{dashboard.total_scheduled}</div>
                 </div>
-                <div className="bg-brand-panel border border-brand-border rounded-xl p-3 sm:p-4 panel-depth min-w-0">
+                <div className="bg-brand-panel border border-brand-border rounded-2xl p-3 sm:p-4 min-w-0">
                   <div className="flex items-center gap-1.5 text-green-300 text-xs mb-1"><CalendarCheck size={12} /> Realizadas</div>
                   <div className="text-xl sm:text-2xl font-headline font-semibold text-green-300 truncate">{dashboard.total_realized}</div>
                 </div>
-                <div className="bg-brand-panel border border-brand-border rounded-xl p-3 sm:p-4 panel-depth min-w-0">
+                <div className="bg-brand-panel border border-brand-border rounded-2xl p-3 sm:p-4 min-w-0">
                   <div className="flex items-center gap-1.5 text-orange-300 text-xs mb-1"><RefreshCcw size={12} /> Reactivadas</div>
                   <div className="text-xl sm:text-2xl font-headline font-semibold text-orange-300 truncate">{dashboard.total_reactivations}</div>
                 </div>
                 <div
                   onClick={() => document.getElementById('reuniones-por-mes')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
-                  className="bg-brand-panel border border-brand-border rounded-xl p-3 sm:p-4 panel-depth min-w-0 cursor-pointer hover:border-brand-violet/50 transition"
+                  className="bg-brand-panel border border-brand-border rounded-2xl p-3 sm:p-4 min-w-0 cursor-pointer hover:border-brand-violet/50 transition"
                   title="Ver el detalle completo"
                 >
                   <div className="flex items-center gap-1.5 text-brand-muted text-xs mb-1"><History size={12} /> Histórico</div>
@@ -672,7 +672,7 @@ export default function B2bMeetings() {
                           if (prev === 0) return null;
                           const diff = Math.round(((last - prev) / prev) * 100);
                           return (
-                            <span className={`text-[10px] font-tech flex-shrink-0 ${diff >= 0 ? 'text-green-300' : 'text-red-300'}`}>
+                            <span className={`text-[10px] font-manrope flex-shrink-0 ${diff >= 0 ? 'text-green-300' : 'text-red-300'}`}>
                               {diff >= 0 ? '▲' : '▼'} {Math.abs(diff)}%
                             </span>
                           );
@@ -689,77 +689,77 @@ export default function B2bMeetings() {
                     <div className="text-xl sm:text-2xl font-headline font-semibold text-brand-muted">—</div>
                   )}
                 </div>
-                <div className="bg-brand-panel border border-brand-border rounded-xl p-3 sm:p-4 panel-depth min-w-0">
+                <div className="bg-brand-panel border border-brand-border rounded-2xl p-3 sm:p-4 min-w-0">
                   <div className="flex items-center gap-1.5 text-yellow-300 text-xs mb-1"><TrendingUp size={12} /> Este mes</div>
                   <div className="text-xl sm:text-2xl font-headline font-semibold text-yellow-300 truncate">{dashboard.meetings_this_month}</div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 mb-4">
-                <div className="bg-brand-panel border border-brand-border rounded-xl p-5 min-w-0">
+                <div className="bg-brand-panel border border-brand-border rounded-2xl p-5 min-w-0">
                   <div className="text-sm font-manrope font-medium mb-4">Reuniones por industria</div>
                   <div className="space-y-2">
                     {(dashboard.by_industry || []).map((row, i) => (
                       <div key={row.name} className="flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
                         <span className="text-xs text-brand-muted flex-1 truncate">{row.name}</span>
-                        <span className="text-xs font-tech">{row.count}</span>
+                        <span className="text-xs font-manrope">{row.count}</span>
                       </div>
                     ))}
                     {(dashboard.by_industry || []).length === 0 && <div className="text-brand-muted text-xs">Sin datos todavía.</div>}
                   </div>
                 </div>
 
-                <div className="bg-brand-panel border border-brand-border rounded-xl p-5 min-w-0">
+                <div className="bg-brand-panel border border-brand-border rounded-2xl p-5 min-w-0">
                   <div className="text-sm font-manrope font-medium mb-4">Reuniones por país</div>
                   <div className="space-y-2">
                     {(dashboard.by_country || []).map((row, i) => (
                       <div key={row.name} className="flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
                         <span className="text-xs text-brand-muted flex-1 truncate">{row.name}</span>
-                        <span className="text-xs font-tech">{row.count}</span>
+                        <span className="text-xs font-manrope">{row.count}</span>
                       </div>
                     ))}
                     {(dashboard.by_country || []).length === 0 && <div className="text-brand-muted text-xs">Sin datos todavía.</div>}
                   </div>
                 </div>
 
-                <div className="bg-brand-panel border border-brand-border rounded-xl p-5 min-w-0">
+                <div className="bg-brand-panel border border-brand-border rounded-2xl p-5 min-w-0">
                   <div className="text-sm font-manrope font-medium mb-4">Reuniones por ciudad</div>
                   <div className="space-y-2">
                     {(dashboard.by_city || []).map((row, i) => (
                       <div key={row.name} className="flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
                         <span className="text-xs text-brand-muted flex-1 truncate">{row.name}</span>
-                        <span className="text-xs font-tech">{row.count}</span>
+                        <span className="text-xs font-manrope">{row.count}</span>
                       </div>
                     ))}
                     {(dashboard.by_city || []).length === 0 && <div className="text-brand-muted text-xs">Sin datos todavía.</div>}
                   </div>
                 </div>
 
-                <div className="bg-brand-panel border border-brand-border rounded-xl p-5 min-w-0">
+                <div className="bg-brand-panel border border-brand-border rounded-2xl p-5 min-w-0">
                   <div className="text-sm font-manrope font-medium mb-4">Reuniones por cargo</div>
                   <div className="space-y-2">
                     {(dashboard.by_position || []).map((row, i) => (
                       <div key={row.name} className="flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
                         <span className="text-xs text-brand-muted flex-1 truncate">{row.name}</span>
-                        <span className="text-xs font-tech">{row.count}</span>
+                        <span className="text-xs font-manrope">{row.count}</span>
                       </div>
                     ))}
                     {(dashboard.by_position || []).length === 0 && <div className="text-brand-muted text-xs">Sin datos todavía.</div>}
                   </div>
                 </div>
 
-                <div className="bg-brand-panel border border-brand-border rounded-xl p-5 min-w-0">
+                <div className="bg-brand-panel border border-brand-border rounded-2xl p-5 min-w-0">
                   <div className="text-sm font-manrope font-medium mb-4">Reuniones por comercial</div>
                   <div className="space-y-2">
                     {(dashboard.by_commercial || []).map((row, i) => (
                       <div key={row.name} className="flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
                         <span className="text-xs text-brand-muted flex-1 truncate">{row.name}</span>
-                        <span className="text-xs font-tech">{row.count}</span>
+                        <span className="text-xs font-manrope">{row.count}</span>
                       </div>
                     ))}
                     {(dashboard.by_commercial || []).length === 0 && <div className="text-brand-muted text-xs">Sin datos todavía.</div>}
@@ -769,7 +769,7 @@ export default function B2bMeetings() {
 
               {/* Meta mensual de reuniones — se mide contra "Realizadas" (el resultado real,
                   no la agenda) porque es la métrica de la que de verdad importa el avance. */}
-              <div className="relative bg-gradient-to-br from-brand-panel to-brand-bg border border-brand-border rounded-2xl p-6 mb-6 panel-depth overflow-hidden">
+              <div className="relative bg-gradient-to-br from-brand-panel to-brand-bg border border-brand-border rounded-2xl p-6 mb-6 overflow-hidden">
                 <div className="flex items-center justify-between gap-4 flex-wrap mb-1 relative">
                   <div className="flex items-center gap-2 text-sm font-manrope font-semibold tracking-wide uppercase text-brand-muted">
                     <Target size={15} className="text-brand-magenta" /> Meta mensual de reuniones
@@ -784,7 +784,7 @@ export default function B2bMeetings() {
                         onChange={(e) => setTargetValue(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && saveTarget(targetValue)}
                         placeholder="Sin definir"
-                        className="w-24 px-2 py-1 rounded-lg bg-brand-bg border border-brand-border text-sm font-tech text-right"
+                        className="w-24 px-2 py-1 rounded-lg bg-brand-bg border border-brand-border text-sm font-manrope text-right"
                       />
                       <button onClick={() => saveTarget(targetValue)} className="text-xs text-brand-ice hover:underline">Guardar</button>
                       <button onClick={() => setTargetEditing(false)} className="text-xs text-brand-muted hover:underline">Cancelar</button>
@@ -848,7 +848,7 @@ export default function B2bMeetings() {
                           <span className="font-headline text-3xl font-bold leading-none bg-gradient-to-br from-white to-brand-muted bg-clip-text text-transparent">
                             {Math.round(pct)}%
                           </span>
-                          <span className="text-[11px] text-brand-muted font-tech mt-1 tracking-wide">{done} / {goal}</span>
+                          <span className="text-[11px] text-brand-muted font-manrope mt-1 tracking-wide">{done} / {goal}</span>
                         </div>
                         {reached && (
                           <div className="absolute -top-1 -right-1 text-lg drop-shadow-[0_0_6px_rgba(74,222,128,0.6)]">🏆</div>
@@ -879,7 +879,7 @@ export default function B2bMeetings() {
               </div>
 
               {dashboard.by_person && (dashboard.by_person || []).length > 0 && (
-                <div className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden mb-6">
+                <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden mb-6">
                   <div className="px-5 py-4 border-b border-brand-border flex items-center gap-2">
                     <Users size={15} className="text-brand-ice" />
                     <div className="text-sm font-manrope font-medium">Rendimiento por persona</div>
@@ -897,9 +897,9 @@ export default function B2bMeetings() {
                       {(dashboard.by_person || []).map((p, i) => (
                         <tr key={i} className="border-t border-brand-border">
                           <td className="px-5 py-2.5">{p.name}</td>
-                          <td className="px-5 py-2.5 text-brand-muted font-tech">{p.contacted}</td>
-                          <td className="px-5 py-2.5 text-brand-ice font-tech">{p.meetings}</td>
-                          <td className="px-5 py-2.5 text-green-300 font-tech">{p.conversion}%</td>
+                          <td className="px-5 py-2.5 text-brand-muted font-manrope">{p.contacted}</td>
+                          <td className="px-5 py-2.5 text-brand-ice font-manrope">{p.meetings}</td>
+                          <td className="px-5 py-2.5 text-green-300 font-manrope">{p.conversion}%</td>
                         </tr>
                       ))}
                     </tbody>
@@ -909,7 +909,7 @@ export default function B2bMeetings() {
             </>
           )}
 
-          <div className="flex flex-wrap items-end gap-2 mb-3 bg-brand-panel border border-brand-border rounded-xl p-3">
+          <div className="flex flex-wrap items-end gap-2 mb-3 bg-brand-panel border border-brand-border rounded-2xl p-3">
             <div>
               <label className="block text-[10px] text-brand-muted mb-1">Buscar</label>
               <input
@@ -969,7 +969,7 @@ export default function B2bMeetings() {
             <div className="text-xs text-brand-muted pb-1.5 ml-auto">{filteredRecords.length} de {records.length}</div>
           </div>
 
-          <div className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden">
+          <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
             <table className="w-full text-sm">
               <thead className="bg-brand-panel/80 text-brand-muted text-left">
                 <tr>
@@ -993,13 +993,13 @@ export default function B2bMeetings() {
                     <td className="px-4 py-3 text-brand-muted">{r.target_contact || '—'}</td>
                     <td className="px-4 py-3 text-brand-muted">{r.executive || '—'}</td>
                     <td className="px-4 py-3 text-brand-muted">{r.commercial || '—'}</td>
-                    <td className="px-4 py-3 text-orange-300 font-tech text-xs">{r.reactivated_date ? new Date(r.reactivated_date).toLocaleDateString() : '—'}</td>
+                    <td className="px-4 py-3 text-orange-300 font-manrope text-xs">{r.reactivated_date ? new Date(r.reactivated_date).toLocaleDateString() : '—'}</td>
                     <td className="px-4 py-3 text-brand-muted">{r.industry || '—'}</td>
                     <td className="px-4 py-3 text-brand-muted">{r.country || '—'}</td>
                     <td className="px-4 py-3 text-brand-muted">{r.city || '—'}</td>
-                    <td className="px-4 py-3 text-brand-muted font-tech text-xs">{formatDay(r.meeting_date)}</td>
+                    <td className="px-4 py-3 text-brand-muted font-manrope text-xs">{formatDay(r.meeting_date)}</td>
                     <td className="px-4 py-3">
-                      <span className={`px-2 py-0.5 rounded-full text-xs font-tech ${STATUS_STYLE[r.status] || 'bg-brand-bg text-brand-muted'}`}>
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-manrope ${STATUS_STYLE[r.status] || 'bg-brand-bg text-brand-muted'}`}>
                         {STATUS_LABEL[r.status] || r.status}
                       </span>
                     </td>

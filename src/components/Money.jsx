@@ -29,7 +29,7 @@ export default function Money({ value, currency = 'USD', locale = 'es-CO', stack
   return (
     <span className={className}>
       {native}
-      {rate > 0 && n > 0 && <span className={stack ? 'block text-[10px] text-brand-muted font-tech' : 'ml-1.5 text-[10px] text-brand-muted font-tech'}>≈ USD {Math.round(n * rate).toLocaleString('en-US')}</span>}
+      {rate > 0 && n > 0 && <span className={stack ? 'block text-[10px] text-brand-muted font-manrope' : 'ml-1.5 text-[10px] text-brand-muted font-manrope'}>≈ USD {Math.round(n * rate).toLocaleString('en-US')}</span>}
       {cur !== 'USD' && rates && !(rate > 0) && <span className={stack ? 'block text-[10px] text-yellow-300' : 'ml-1.5 text-[10px] text-yellow-300'}>sin tasa</span>}
     </span>
   );

@@ -20,7 +20,7 @@ const PRIORITIES = [
 
 function Dot({ name }) {
   return (
-    <span className="w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-tech font-bold text-white flex-shrink-0" style={{ background: colorForName(name) }}>
+    <span className="w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-manrope font-bold text-white flex-shrink-0" style={{ background: colorForName(name) }}>
       {initials(name)}
     </span>
   );
@@ -145,7 +145,7 @@ export default function NewTaskModal({ projects = [], team = [], presetProjectId
               return (
                 <button key={q.key} type="button" onClick={() => { setQuickKey(q.key); setDueDate(q.date.toISOString()); }}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs transition ${active ? 'bg-brand-violet/20 border-brand-violet text-brand-white' : 'border-brand-border text-brand-muted hover:border-brand-muted hover:text-brand-white'}`}>
-                  <Icon size={12} /> {q.label} <span className="font-tech text-[10px] opacity-70">{q.hint}</span>
+                  <Icon size={12} /> {q.label} <span className="font-manrope text-[10px] opacity-70">{q.hint}</span>
                 </button>
               );
             })}

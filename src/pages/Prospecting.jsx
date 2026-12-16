@@ -19,7 +19,7 @@ const PRESETS = [
   { label: 'Operaciones · Ecuador', title: 'Director de Operaciones, COO', country: 'Ecuador' },
 ];
 const inputCls = 'w-full px-3.5 py-2.5 rounded-xl bg-brand-bg border border-brand-border text-sm placeholder:text-brand-muted/60 focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/40 transition';
-const labelCls = 'block text-[11px] uppercase tracking-wider font-tech text-brand-muted mb-1.5';
+const labelCls = 'block text-[11px] uppercase tracking-wider font-manrope text-brand-muted mb-1.5';
 
 const fmtN = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const initials = (c) => `${(c.firstName || '?')[0]}${((c.lastName || '').replace(/\*/g, '')[0] || (c.companyName || '')[0] || '')}`.toUpperCase();
@@ -115,7 +115,7 @@ function HowItWorks() {
         <div key={s.t} className="rounded-2xl border border-brand-border bg-brand-panel/60 p-5">
           <div className="flex items-center gap-3 mb-3">
             <span className="w-8 h-8 rounded-xl bg-brand-violet/15 text-brand-violet flex items-center justify-center"><s.icon size={16} className="text-[#b66bff]" /></span>
-            <span className="font-tech text-[11px] text-brand-muted tracking-wider">PASO {i + 1}</span>
+            <span className="font-manrope text-[11px] text-brand-muted tracking-wider">PASO {i + 1}</span>
           </div>
           <h3 className="font-headline text-sm font-semibold mb-1">{s.t}</h3>
           <p className="text-xs text-brand-muted leading-relaxed">{s.d}</p>
@@ -360,7 +360,7 @@ export default function Prospecting() {
 
           {!candidates && !searching && (
             <div className="mt-5 flex flex-wrap items-center gap-2">
-              <span className="text-[11px] uppercase tracking-wider font-tech text-brand-muted mr-1 flex items-center gap-1"><Target size={12} /> Búsquedas rápidas · Apollo</span>
+              <span className="text-[11px] uppercase tracking-wider font-manrope text-brand-muted mr-1 flex items-center gap-1"><Target size={12} /> Búsquedas rápidas · Apollo</span>
               {PRESETS.map((p) => (
                 <button key={p.label} onClick={() => usePreset(p)}
                   className="px-3 py-1.5 rounded-full border border-brand-border text-xs text-brand-muted hover:text-brand-white hover:border-brand-violet/60 hover:bg-brand-violet/10 transition">
@@ -438,7 +438,7 @@ export default function Prospecting() {
             </button>
           </div>
 
-          <div className="hidden md:grid grid-cols-[28px_minmax(0,1.3fr)_minmax(0,1.1fr)_minmax(0,1fr)] gap-4 px-5 py-2 text-[11px] uppercase tracking-wider font-tech text-brand-muted/80 bg-brand-bg/40 border-b border-brand-border/70">
+          <div className="hidden md:grid grid-cols-[28px_minmax(0,1.3fr)_minmax(0,1.1fr)_minmax(0,1fr)] gap-4 px-5 py-2 text-[11px] uppercase tracking-wider font-manrope text-brand-muted/80 bg-brand-bg/40 border-b border-brand-border/70">
             <span /><span>Persona</span><span>Empresa</span><span>En tu CRM</span>
           </div>
 

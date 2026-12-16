@@ -34,7 +34,7 @@ function initials(name) {
 export function Avatar({ name, size = 'w-5 h-5 text-[9px]' }) {
   if (!name) return <div className={`${size} rounded-full border border-dashed border-brand-border flex-shrink-0`} />;
   return (
-    <div className={`${size} rounded-full bg-gradient-to-br from-brand-violet to-brand-magenta flex items-center justify-center font-tech font-bold flex-shrink-0`} title={name}>
+    <div className={`${size} rounded-full bg-gradient-to-br from-brand-violet to-brand-magenta flex items-center justify-center font-manrope font-bold flex-shrink-0`} title={name}>
       {initials(name)}
     </div>
   );
@@ -49,7 +49,7 @@ export function dueBadge(dueDate, status) {
   if (diffDays < 0) color = 'text-red-400 bg-red-500/10';
   else if (diffDays === 0) color = 'text-yellow-400 bg-yellow-500/10';
   return (
-    <span className={`flex items-center gap-1 text-xs font-tech px-1.5 py-0.5 rounded-md ${color}`}>
+    <span className={`flex items-center gap-1 text-xs font-manrope px-1.5 py-0.5 rounded-md ${color}`}>
       <Calendar size={11} /> {due.toLocaleDateString()}
     </span>
   );
@@ -200,16 +200,16 @@ export default function Tasks() {
       )}
 
       <div className="flex items-center justify-between mb-6">
-        <div className="flex bg-brand-panel border border-brand-border rounded-xl p-1">
+        <div className="flex bg-brand-panel border border-brand-border rounded-2xl p-1">
           <button
             onClick={() => setView('proyecto')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-tech flex items-center gap-1.5 transition ${view === 'proyecto' ? 'bg-gradient-to-r from-brand-violet to-brand-magenta' : 'text-brand-muted hover:text-brand-white'}`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-manrope flex items-center gap-1.5 transition ${view === 'proyecto' ? 'bg-gradient-to-r from-brand-violet to-brand-magenta' : 'text-brand-muted hover:text-brand-white'}`}
           >
             <FolderKanban size={13} /> Por proyecto
           </button>
           <button
             onClick={() => setView('tablero')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-tech flex items-center gap-1.5 transition ${view === 'tablero' ? 'bg-gradient-to-r from-brand-violet to-brand-magenta' : 'text-brand-muted hover:text-brand-white'}`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-manrope flex items-center gap-1.5 transition ${view === 'tablero' ? 'bg-gradient-to-r from-brand-violet to-brand-magenta' : 'text-brand-muted hover:text-brand-white'}`}
           >
             <LayoutGrid size={13} /> Tablero
           </button>
@@ -248,7 +248,7 @@ export default function Tasks() {
             const isCollapsed = collapsedGroups[g.key];
             const doneCount = g.tasks.length - g.pending;
             return (
-              <div key={g.key} className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden">
+              <div key={g.key} className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
                 <button
                   onClick={() => toggleGroup(g.key)}
                   className="w-full flex items-center justify-between px-4 py-3 bg-brand-bg/40 hover:bg-brand-bg/60 transition"
@@ -263,7 +263,7 @@ export default function Tasks() {
                       <span className="text-sm font-manrope font-medium text-brand-muted">Sin proyecto</span>
                     )}
                   </div>
-                  <div className="flex items-center gap-2 flex-shrink-0 text-xs font-tech text-brand-muted">
+                  <div className="flex items-center gap-2 flex-shrink-0 text-xs font-manrope text-brand-muted">
                     <span>{doneCount}/{g.tasks.length} completadas</span>
                     {g.pending > 0 && <span className="bg-brand-violet/20 text-brand-ice px-2 py-0.5 rounded-full">{g.pending} pendientes</span>}
                   </div>
@@ -314,7 +314,7 @@ export default function Tasks() {
                     <span className={`w-2 h-2 rounded-full ${status.dot} flex-shrink-0`} />
                     {status.label}
                   </span>
-                  <span className="text-brand-muted font-tech text-xs bg-brand-bg px-2 py-0.5 rounded-full min-w-[22px] text-center">
+                  <span className="text-brand-muted font-manrope text-xs bg-brand-bg px-2 py-0.5 rounded-full min-w-[22px] text-center">
                     {colTasks.length}
                   </span>
                 </div>
@@ -466,7 +466,7 @@ export function TaskDetailModal({ taskId, team = [], onClose, onChanged }) {
   const status = STATUSES.find((s) => s.key === task.status) || STATUSES[0];
   const priority = task.priority || 'media';
   const selectCls = 'w-full pl-9 pr-3 py-2.5 rounded-xl bg-brand-bg border border-brand-border text-sm focus:outline-none focus:border-brand-violet cursor-pointer appearance-none';
-  const sectionTitle = 'flex items-center gap-1.5 text-[11px] font-tech uppercase tracking-wide text-brand-muted mb-2.5';
+  const sectionTitle = 'flex items-center gap-1.5 text-[11px] font-manrope uppercase tracking-wide text-brand-muted mb-2.5';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Detalle de la tarea">
@@ -481,7 +481,7 @@ export function TaskDetailModal({ taskId, team = [], onClose, onChanged }) {
                 aria-label="Estado"
                 value={task.status}
                 onChange={(e) => update({ status: e.target.value })}
-                className="pl-7 pr-3 py-1.5 rounded-full bg-brand-bg border border-brand-border text-xs font-tech uppercase tracking-wide focus:outline-none focus:border-brand-violet cursor-pointer appearance-none"
+                className="pl-7 pr-3 py-1.5 rounded-full bg-brand-bg border border-brand-border text-xs font-manrope uppercase tracking-wide focus:outline-none focus:border-brand-violet cursor-pointer appearance-none"
                 style={{ colorScheme: 'dark' }}
               >
                 {STATUSES.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
@@ -560,7 +560,7 @@ export function TaskDetailModal({ taskId, team = [], onClose, onChanged }) {
               <div className={`mt-2.5 px-3 py-2 rounded-lg text-xs ${calSyncResult.ok ? 'bg-green-500/10 border border-green-500/30 text-green-300' : 'bg-yellow-500/10 border border-yellow-500/30 text-yellow-300'}`}>
                 {calSyncResult.ok ? (
                   <>
-                    Sincronizada con <span className="font-tech">{calSyncResult.connectedEmail}</span>, con recordatorio.{' '}
+                    Sincronizada con <span className="font-manrope">{calSyncResult.connectedEmail}</span>, con recordatorio.{' '}
                     {calSyncResult.eventLink && (
                       <a href={safeUrl(calSyncResult.eventLink)} target="_blank" rel="noreferrer" className="underline">Ver el evento directo en Google Calendar →</a>
                     )}
@@ -586,7 +586,7 @@ export function TaskDetailModal({ taskId, team = [], onClose, onChanged }) {
 
           {/* Comentarios */}
           <div>
-            <div className={sectionTitle}><MessageSquare size={13} /> Comentarios <span className="font-tech normal-case text-brand-muted/70">{(task.comments || []).length}</span></div>
+            <div className={sectionTitle}><MessageSquare size={13} /> Comentarios <span className="font-manrope normal-case text-brand-muted/70">{(task.comments || []).length}</span></div>
             <div className="space-y-3 mb-3">
               {(task.comments || []).map((c) => (
                 <div key={c.id} className="flex gap-2.5 text-sm">

@@ -11,7 +11,7 @@ function Bars({ rows, extra }) {
         <div key={r.name}>
           <div className="flex items-center justify-between text-sm mb-1 gap-3">
             <span className={`truncate ${r.name.startsWith('Sin ') ? 'text-brand-muted' : ''}`}>{r.name}</span>
-            <span className="font-tech text-xs text-brand-muted whitespace-nowrap">USD {r.usd.toLocaleString('es')} · {r.pct}%</span>
+            <span className="font-manrope text-xs text-brand-muted whitespace-nowrap">USD {r.usd.toLocaleString('es')} · {r.pct}%</span>
           </div>
           <div className="h-1.5 rounded-full bg-brand-bg overflow-hidden">
             <div className={`h-full rounded-full ${r.name.startsWith('Sin ') ? 'bg-brand-border' : 'bg-gradient-to-r from-brand-violet to-brand-magenta'}`} style={{ width: `${(r.usd / max) * 100}%` }} />
@@ -38,11 +38,11 @@ export default function RevenueBreakdownPanel() {
       </p>
       <div className="grid md:grid-cols-2 gap-8">
         <div>
-          <div className="text-xs text-brand-muted font-tech uppercase mb-3">Por producto</div>
+          <div className="text-xs text-brand-muted font-manrope uppercase mb-3">Por producto</div>
           <Bars rows={data.by_product} />
         </div>
         <div>
-          <div className="text-xs text-brand-muted font-tech uppercase mb-3">Por país</div>
+          <div className="text-xs text-brand-muted font-manrope uppercase mb-3">Por país</div>
           <Bars
             rows={data.by_country}
             extra={(r) => r.top_products?.length > 0 && (

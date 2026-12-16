@@ -11,7 +11,7 @@ const CONF = { alta: { label: 'Seguro', cls: 'bg-green-500/15 text-green-300' },
 
 function Stat({ icon: Icon, label, value, sub, tone = 'text-brand-white' }) {
   return (
-    <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth">
+    <div className="bg-brand-panel border border-brand-border rounded-2xl p-4">
       <div className="flex items-center gap-1.5 text-brand-muted text-xs mb-1"><Icon size={12} /> {label}</div>
       <div className={`text-xl font-headline font-semibold ${tone}`}>{value}</div>
       {sub && <div className="text-[11px] text-brand-muted mt-0.5">{sub}</div>}
@@ -92,7 +92,7 @@ export default function ReconciliationPanel({ isAdmin = false, onChanged = () =>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
-        <section className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden" aria-label="Facturas sin trato">
+        <section className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden" aria-label="Facturas sin trato">
           <div className="px-4 py-3 border-b border-brand-border text-sm font-medium flex items-center gap-2"><Link2 size={14} className="text-brand-ice" /> Facturas sin trato <span className="text-brand-muted text-xs">({t.invoices_unlinked})</span></div>
           <div className="divide-y divide-brand-border max-h-[640px] overflow-y-auto">
             {data.unlinked_invoices.map((inv) => (
@@ -103,15 +103,15 @@ export default function ReconciliationPanel({ isAdmin = false, onChanged = () =>
                     <div className="text-[11px] text-brand-muted">{inv.source_account || 'Sin origen'} · {formatDay(inv.issue_date)}</div>
                   </div>
                   <div className="text-right flex-shrink-0">
-                    <div className="font-tech text-sm text-brand-ice">{fmtUsd(inv.total_usd)}</div>
-                    {inv.currency !== 'USD' && <div className="text-[10px] text-brand-muted font-tech">{fmtNative(inv.total, inv.currency)}</div>}
+                    <div className="font-manrope text-sm text-brand-ice">{fmtUsd(inv.total_usd)}</div>
+                    {inv.currency !== 'USD' && <div className="text-[10px] text-brand-muted font-manrope">{fmtNative(inv.total, inv.currency)}</div>}
                   </div>
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {inv.suggestions.slice(0, 2).map((s) => (
                     <button key={s.deal_id} type="button" disabled={busy === inv.id} onClick={() => link(inv, s)} className="max-w-full px-2.5 py-1 rounded-lg border border-brand-border hover:border-brand-violet text-xs flex items-center gap-1.5 disabled:opacity-50" title={`Vincular a «${s.title}»`}>
                       <span className={`px-1.5 rounded text-[10px] ${CONF[inv.confidence]?.cls || 'bg-brand-border text-brand-muted'}`}>{CONF[inv.confidence]?.label || 'Posible'}</span>
-                      <span className="truncate">{s.title}</span><span className="text-brand-muted font-tech flex-shrink-0">{fmtUsd(s.value_usd)}{s.amount_match ? ' ✓' : ''}</span>
+                      <span className="truncate">{s.title}</span><span className="text-brand-muted font-manrope flex-shrink-0">{fmtUsd(s.value_usd)}{s.amount_match ? ' ✓' : ''}</span>
                     </button>
                   ))}
                   {inv.suggestions.length === 0 && <span className="text-[11px] text-brand-muted">{inv.company_id ? 'Su empresa no tiene tratos ganados.' : 'No se reconoce la empresa por su nombre: vincúlala desde la factura.'}</span>}
@@ -122,7 +122,7 @@ export default function ReconciliationPanel({ isAdmin = false, onChanged = () =>
           </div>
         </section>
 
-        <section className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden" aria-label="Tratos ganados sin factura">
+        <section className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden" aria-label="Tratos ganados sin factura">
           <div className="px-4 py-3 border-b border-brand-border text-sm font-medium flex items-center gap-2"><Trophy size={14} className="text-yellow-300" /> Ganados sin factura <span className="text-brand-muted text-xs">({t.won_without_invoice})</span></div>
           <div className="divide-y divide-brand-border max-h-[640px] overflow-y-auto">
             {data.won_without_invoice.map((d) => (
@@ -132,8 +132,8 @@ export default function ReconciliationPanel({ isAdmin = false, onChanged = () =>
                   <div className="text-[11px] text-brand-muted truncate">{d.company_name || 'Sin empresa'}{d.product_line ? ` · ${d.product_line}` : ''} · ganado {formatDay(String(d.closed_at || '').slice(0, 10))}</div>
                 </div>
                 <div className="text-right flex-shrink-0">
-                  <div className="font-tech text-sm text-yellow-300">{fmtUsd(d.value_usd)}</div>
-                  {d.currency !== 'USD' && <div className="text-[10px] text-brand-muted font-tech">{fmtNative(d.value, d.currency)}</div>}
+                  <div className="font-manrope text-sm text-yellow-300">{fmtUsd(d.value_usd)}</div>
+                  {d.currency !== 'USD' && <div className="text-[10px] text-brand-muted font-manrope">{fmtNative(d.value, d.currency)}</div>}
                 </div>
               </Link>
             ))}

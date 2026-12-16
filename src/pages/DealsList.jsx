@@ -105,7 +105,7 @@ export default function DealsList() {
 
       {error && <div className="mb-4 px-3 py-2 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-xs">{error}</div>}
 
-      <div className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden">
+      <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-brand-panel/80 text-brand-muted text-left">
             <tr>
@@ -128,11 +128,11 @@ export default function DealsList() {
                 <td className="px-4 py-3 text-brand-muted">{deal.companies?.name || '—'}</td>
                 <td className="px-4 py-3 text-brand-muted text-xs">{deal.pipelines?.name || '—'}</td>
                 <td className="px-4 py-3 text-brand-muted text-xs">{deal.pipeline_stages?.name || '—'}</td>
-                <td className="px-4 py-3 text-brand-ice font-tech">
+                <td className="px-4 py-3 text-brand-ice font-manrope">
                   {Number(deal.value) > 0 ? <Money value={deal.value} currency={deal.currency} stack /> : '—'}
                 </td>
                 <td className="px-4 py-3">
-                  <span className={`px-2 py-0.5 rounded-full text-xs font-tech ${
+                  <span className={`px-2 py-0.5 rounded-full text-xs font-manrope ${
                     deal.status === 'ganado' ? 'bg-green-500/15 text-green-300' :
                     deal.status === 'perdido' ? 'bg-red-500/15 text-red-300' :
                     'bg-blue-500/15 text-blue-300'

@@ -27,7 +27,7 @@ export function LeadFormPreview({ form, onClose }) {
         <div className="flex items-center justify-between mb-2 px-1">
           <div className="flex items-center gap-2">
             <Eye size={14} className="text-brand-ice" />
-            <span className="text-xs font-tech uppercase tracking-wide text-brand-ice">Vista previa — así lo ve quien lo llena</span>
+            <span className="text-xs font-manrope uppercase tracking-wide text-brand-ice">Vista previa — así lo ve quien lo llena</span>
           </div>
           <button onClick={onClose} aria-label="Cerrar vista previa" className="text-brand-muted hover:text-white transition"><X size={18} /></button>
         </div>
@@ -108,7 +108,7 @@ export function DealLinkModal({ form, onClose }) {
             {error && <div className="px-3 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm">{error}</div>}
             {url && (
               <div className="flex items-center gap-2">
-                <input readOnly value={url} aria-label="Link del trato" className={`${inputCls} text-xs font-tech`} onFocus={(e) => e.target.select()} />
+                <input readOnly value={url} aria-label="Link del trato" className={`${inputCls} text-xs font-manrope`} onFocus={(e) => e.target.select()} />
                 <button type="button" onClick={copy} className={primaryBtn}><span className="flex items-center gap-1.5 whitespace-nowrap">{copied ? <Check size={14} /> : <Copy size={14} />} {copied ? 'Copiado' : 'Copiar'}</span></button>
               </div>
             )}
@@ -136,7 +136,7 @@ export function responsesCsv(data) {
 function Kpi({ icon: Icon, label, value, sub }) {
   return (
     <div className="bg-brand-bg/60 border border-brand-border rounded-xl px-3.5 py-3">
-      <div className="flex items-center gap-1.5 text-[10px] font-tech uppercase tracking-wide text-brand-muted"><Icon size={11} /> {label}</div>
+      <div className="flex items-center gap-1.5 text-[10px] font-manrope uppercase tracking-wide text-brand-muted"><Icon size={11} /> {label}</div>
       <div className="font-headline text-xl font-semibold text-brand-ice mt-1 leading-none">{value}</div>
       {sub && <div className="text-[11px] text-brand-muted mt-1">{sub}</div>}
     </div>
@@ -277,7 +277,7 @@ export function ResponsesDrawer({ form, onClose }) {
           </div>
 
           <div>
-            <div className="text-[11px] font-tech uppercase tracking-wide text-brand-muted mb-2">Respuestas por semana · últimas 12</div>
+            <div className="text-[11px] font-manrope uppercase tracking-wide text-brand-muted mb-2">Respuestas por semana · últimas 12</div>
             <div className="flex items-end gap-1.5 h-24 px-1" role="img" aria-label={`Respuestas por semana: ${m.weeks.map((w) => w.count).join(', ')}`}>
               {m.weeks.map((w) => (
                 <div key={w.week} className="flex-1 flex flex-col items-center justify-end h-full gap-1" title={`Semana del ${fmtDate(w.week)}: ${w.count}`}>
@@ -290,14 +290,14 @@ export function ResponsesDrawer({ form, onClose }) {
 
           {m.questions.length > 0 && (
             <div>
-              <div className="text-[11px] font-tech uppercase tracking-wide text-brand-muted mb-1">Por pregunta <span className="normal-case tracking-normal">(última respuesta de cada cliente)</span></div>
+              <div className="text-[11px] font-manrope uppercase tracking-wide text-brand-muted mb-1">Por pregunta <span className="normal-case tracking-normal">(última respuesta de cada cliente)</span></div>
               <div className="rounded-xl border border-brand-border px-4">{m.questions.map((qq) => <QuestionSummary key={qq.id} q={qq} />)}</div>
             </div>
           )}
 
           <div>
             <div className="flex items-center justify-between gap-3 mb-2">
-              <div className="text-[11px] font-tech uppercase tracking-wide text-brand-muted">Cada respuesta</div>
+              <div className="text-[11px] font-manrope uppercase tracking-wide text-brand-muted">Cada respuesta</div>
               {data.rows.length > 5 && <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar marca, nombre, respuesta…" aria-label="Buscar en las respuestas" className={`${inputCls} max-w-[240px] py-1.5 text-xs`} />}
             </div>
             {data.rows.length === 0 ? (
@@ -327,7 +327,7 @@ function ColorInput({ label, value, onChange }) {
   return (
     <label className="flex items-center gap-2 text-xs text-brand-muted">
       <input type="color" value={value} onChange={(e) => onChange(e.target.value)} className="w-8 h-8 rounded-lg bg-transparent border border-brand-border cursor-pointer" aria-label={label} />
-      <span><span className="block text-brand-white">{label}</span><span className="font-tech">{value.toUpperCase()}</span></span>
+      <span><span className="block text-brand-white">{label}</span><span className="font-manrope">{value.toUpperCase()}</span></span>
     </label>
   );
 }
@@ -377,16 +377,16 @@ export function DesignDrawer({ form, fields, pipelines = [], onClose, onSaved })
         {error && <div className="px-3.5 py-2.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm">{error}</div>}
 
         <section className="space-y-2">
-          <div className="text-[11px] font-tech uppercase tracking-wide text-brand-muted">Link</div>
+          <div className="text-[11px] font-manrope uppercase tracking-wide text-brand-muted">Link</div>
           <div className="flex items-center rounded-xl border border-brand-border bg-brand-bg overflow-hidden focus-within:border-brand-violet">
-            <span className="pl-3 pr-1 text-xs font-tech text-brand-muted whitespace-nowrap">crm.bitproximity.com/public/</span>
-            <input aria-label="Link corto" value={slug} placeholder="bitmusic" onChange={(e) => setSlug(e.target.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, ''))} className="flex-1 min-w-0 bg-transparent py-2.5 pr-3 text-sm text-brand-white font-tech focus:outline-none" />
+            <span className="pl-3 pr-1 text-xs font-manrope text-brand-muted whitespace-nowrap">crm.bitproximity.com/public/</span>
+            <input aria-label="Link corto" value={slug} placeholder="bitmusic" onChange={(e) => setSlug(e.target.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, ''))} className="flex-1 min-w-0 bg-transparent py-2.5 pr-3 text-sm text-brand-white font-manrope focus:outline-none" />
           </div>
           <p className="text-[11px] text-brand-muted">Letras, números y guiones. El link anterior deja de funcionar si lo cambias.</p>
         </section>
 
         <section className="space-y-3">
-          <div className="text-[11px] font-tech uppercase tracking-wide text-brand-muted">Textos</div>
+          <div className="text-[11px] font-manrope uppercase tracking-wide text-brand-muted">Textos</div>
           <Field label="Título"><input className={inputCls} value={s.title || ''} placeholder={form.name} onChange={(e) => set('title', e.target.value)} /></Field>
           <Field label="Descripción"><textarea rows={2} className={inputCls} value={s.description || ''} onChange={(e) => set('description', e.target.value)} /></Field>
           <Field label="Mensaje al enviar"><textarea rows={2} className={inputCls} value={s.thank_you || ''} placeholder="Recibimos tu información y te vamos a contactar pronto." onChange={(e) => set('thank_you', e.target.value)} /></Field>
@@ -394,7 +394,7 @@ export function DesignDrawer({ form, fields, pipelines = [], onClose, onSaved })
         </section>
 
         <section className="space-y-3">
-          <div className="text-[11px] font-tech uppercase tracking-wide text-brand-muted">Marca</div>
+          <div className="text-[11px] font-manrope uppercase tracking-wide text-brand-muted">Marca</div>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Nombre de la marca"><input className={inputCls} value={t.brand_name || ''} onChange={(e) => setIn('theme', 'brand_name', e.target.value)} /></Field>
             <Field label="Logo (URL)"><input className={inputCls} value={t.logo_url || ''} placeholder="https://…/logo.png o /brands/…" onChange={(e) => setIn('theme', 'logo_url', e.target.value)} /></Field>
@@ -411,7 +411,7 @@ export function DesignDrawer({ form, fields, pipelines = [], onClose, onSaved })
         </section>
 
         <section className="space-y-3">
-          <div className="text-[11px] font-tech uppercase tracking-wide text-brand-muted">Datos de contacto</div>
+          <div className="text-[11px] font-manrope uppercase tracking-wide text-brand-muted">Datos de contacto</div>
           {[['name', 'Nombre'], ['email', 'Correo'], ['phone', 'Teléfono'], ['company', 'Empresa']].map(([k, def]) => (
             <div key={k} className="flex items-center gap-3">
               <input className={`${inputCls} flex-1`} aria-label={`Pregunta para ${def}`} value={s.labels[k] || ''} placeholder={def} onChange={(e) => setIn('labels', k, e.target.value)} />
@@ -425,7 +425,7 @@ export function DesignDrawer({ form, fields, pipelines = [], onClose, onSaved })
 
         {fields.length > 0 && (
           <section className="space-y-2">
-            <div className="text-[11px] font-tech uppercase tracking-wide text-brand-muted">Preguntas</div>
+            <div className="text-[11px] font-manrope uppercase tracking-wide text-brand-muted">Preguntas</div>
             {fields.map((f) => (
               <div key={f.id} className="rounded-xl border border-brand-border p-3 space-y-2">
                 <div className="text-sm text-brand-white">{f.label}</div>
@@ -440,7 +440,7 @@ export function DesignDrawer({ form, fields, pipelines = [], onClose, onSaved })
         )}
 
         <section className="space-y-1">
-          <div className="text-[11px] font-tech uppercase tracking-wide text-brand-muted mb-1">Al recibir una respuesta</div>
+          <div className="text-[11px] font-manrope uppercase tracking-wide text-brand-muted mb-1">Al recibir una respuesta</div>
           <Field label="Avisar por correo a">
             <input
               className={inputCls}

@@ -256,7 +256,7 @@ export default function Profile() {
                 <form onSubmit={connectCalcom} className="flex gap-2">
                   <div className="relative flex-1">
                     <KeyRound size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted" />
-                    <input type="password" placeholder="cal_live_..." value={calcomKey} onChange={(e) => setCalcomKey(e.target.value)} required className={`${inputCls} pl-10 font-tech`} />
+                    <input type="password" placeholder="cal_live_..." value={calcomKey} onChange={(e) => setCalcomKey(e.target.value)} required className={`${inputCls} pl-10 font-manrope`} />
                   </div>
                   <button className="px-4 py-2.5 bg-gradient-to-r from-brand-violet to-brand-magenta rounded-xl text-sm font-medium whitespace-nowrap hover:opacity-90 transition">Conectar</button>
                 </form>

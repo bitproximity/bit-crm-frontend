@@ -273,7 +273,7 @@ export default function ContactDetailPanel({ contactId, onClose, onDeleted, onSa
 
               <div>
                 <label className={labelClass}>Teléfono</label>
-                <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={`${inputClass} font-tech`} placeholder="+57 300 000 0000" />
+                <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={`${inputClass} font-manrope`} placeholder="+57 300 000 0000" />
               </div>
 
               <div>
@@ -362,7 +362,7 @@ export default function ContactDetailPanel({ contactId, onClose, onDeleted, onSa
               <div className="flex items-start justify-between">
                 <div className="flex gap-4 min-w-0">
                   <div
-                    className="w-16 h-16 rounded-2xl flex items-center justify-center text-lg font-tech font-semibold flex-shrink-0 shadow-lg"
+                    className="w-16 h-16 rounded-2xl flex items-center justify-center text-lg font-manrope font-semibold flex-shrink-0 shadow-lg"
                     style={{ background: `linear-gradient(135deg, ${colorForName(fullName)}, ${colorForName(fullName)}99)`, boxShadow: `0 8px 20px -4px ${colorForName(fullName)}55` }}
                   >
                     {initials || '?'}

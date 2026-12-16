@@ -189,7 +189,7 @@ export default function ProductsModal({ open, onClose, dealId, dealTitle, dealCu
 
           {/* Tabla de productos */}
           <div className="border border-brand-border rounded-xl">
-            <div className="grid grid-cols-[1fr_110px_80px_100px_110px_40px] gap-2 px-3 py-2 bg-brand-bg/60 text-[11px] uppercase tracking-wide text-brand-muted font-tech rounded-t-xl">
+            <div className="grid grid-cols-[1fr_110px_80px_100px_110px_40px] gap-2 px-3 py-2 bg-brand-bg/60 text-[11px] uppercase tracking-wide text-brand-muted font-manrope rounded-t-xl">
               <span>Producto</span>
               <span>Precio</span>
               <span>Cant.</span>
@@ -218,7 +218,7 @@ export default function ProductsModal({ open, onClose, dealId, dealTitle, dealCu
                             className="w-full text-left px-3 py-2 text-sm hover:bg-brand-panel transition flex items-center justify-between"
                           >
                             <span>{p.name}</span>
-                            <span className="text-brand-muted text-xs font-tech">{p.currency} {money(p.price)}</span>
+                            <span className="text-brand-muted text-xs font-manrope">{p.currency} {money(p.price)}</span>
                           </button>
                         ))}
                         {row.name.trim() && creatingProductRowId !== row.id && (
@@ -253,21 +253,21 @@ export default function ProductsModal({ open, onClose, dealId, dealTitle, dealCu
                     type="number" min="0" step="0.01"
                     value={row.price}
                     onChange={(e) => updateRow(row.id, { price: e.target.value })}
-                    className="px-2.5 py-1.5 rounded-lg bg-brand-bg border border-brand-border text-sm font-tech focus:outline-none focus:border-brand-violet"
+                    className="px-2.5 py-1.5 rounded-lg bg-brand-bg border border-brand-border text-sm font-manrope focus:outline-none focus:border-brand-violet"
                   />
                   <input
                     type="number" min="1" step="1"
                     value={row.quantity}
                     onChange={(e) => updateRow(row.id, { quantity: e.target.value })}
-                    className="px-2.5 py-1.5 rounded-lg bg-brand-bg border border-brand-border text-sm font-tech focus:outline-none focus:border-brand-violet"
+                    className="px-2.5 py-1.5 rounded-lg bg-brand-bg border border-brand-border text-sm font-manrope focus:outline-none focus:border-brand-violet"
                   />
                   <input
                     type="number" min="0" max="100" step="1"
                     value={row.discountPct}
                     onChange={(e) => updateRow(row.id, { discountPct: e.target.value })}
-                    className="px-2.5 py-1.5 rounded-lg bg-brand-bg border border-brand-border text-sm font-tech focus:outline-none focus:border-brand-violet"
+                    className="px-2.5 py-1.5 rounded-lg bg-brand-bg border border-brand-border text-sm font-manrope focus:outline-none focus:border-brand-violet"
                   />
-                  <div className="text-right text-sm font-tech text-brand-ice">
+                  <div className="text-right text-sm font-manrope text-brand-ice">
                     {currency} {money(rowImporte(row))}
                   </div>
                   <button onClick={() => removeRow(row.id)} className="text-brand-muted hover:text-red-400 flex justify-center">
@@ -289,15 +289,15 @@ export default function ProductsModal({ open, onClose, dealId, dealTitle, dealCu
           <div className="mt-5 bg-brand-bg border border-brand-border rounded-xl p-4 ml-auto max-w-xs space-y-1.5">
             <div className="flex justify-between text-sm text-brand-muted">
               <span>Subtotal</span>
-              <span className="font-tech">{currency} {money(subtotal)}</span>
+              <span className="font-manrope">{currency} {money(subtotal)}</span>
             </div>
             <div className="flex justify-between text-sm text-brand-muted">
               <span>Descuento</span>
-              <span className="font-tech">− {currency} {money(totalDescuento)}</span>
+              <span className="font-manrope">− {currency} {money(totalDescuento)}</span>
             </div>
             <div className="flex justify-between text-base font-semibold pt-1.5 border-t border-brand-border">
               <span>Total</span>
-              <span className="font-tech text-brand-ice">{currency} {money(total)}</span>
+              <span className="font-manrope text-brand-ice">{currency} {money(total)}</span>
             </div>
           </div>
         </div>

@@ -138,7 +138,7 @@ export default function ProjectDetail() {
           <div className="relative">
             <button
               onClick={() => setStatusEditing((v) => !v)}
-              className={`flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full font-tech uppercase cursor-pointer transition hover:opacity-80 ${STATUS_STYLES[project.status] || 'bg-brand-bg text-brand-muted'}`}
+              className={`flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full font-manrope uppercase cursor-pointer transition hover:opacity-80 ${STATUS_STYLES[project.status] || 'bg-brand-bg text-brand-muted'}`}
             >
               {project.status}
               <ChevronDown size={11} />
@@ -149,7 +149,7 @@ export default function ProjectDetail() {
                   <button
                     key={s}
                     onClick={() => { changeProjectStatus(s); setStatusEditing(false); }}
-                    className="w-full flex items-center justify-between px-3 py-2 text-xs uppercase font-tech hover:bg-brand-panel transition"
+                    className="w-full flex items-center justify-between px-3 py-2 text-xs uppercase font-manrope hover:bg-brand-panel transition"
                   >
                     <span className={`px-2 py-0.5 rounded-full ${STATUS_STYLES[s]}`}>{s}</span>
                     {s === project.status && <span className="text-brand-violet">✓</span>}
@@ -191,7 +191,7 @@ export default function ProjectDetail() {
         const pct = Math.round((done / total) * 100);
         return (
           <div className="mb-6 max-w-sm">
-            <div className="flex justify-between text-xs text-brand-muted mb-1.5 font-tech">
+            <div className="flex justify-between text-xs text-brand-muted mb-1.5 font-manrope">
               <span>{done} de {total} tareas completadas</span>
               <span>{pct}%</span>
             </div>
@@ -218,7 +218,7 @@ export default function ProjectDetail() {
                 <span className={`w-2 h-2 rounded-full ${status.dot} flex-shrink-0`} />
                 {status.label}
               </span>
-              <span className="text-brand-muted font-tech text-xs bg-brand-bg px-2 py-0.5 rounded-full">
+              <span className="text-brand-muted font-manrope text-xs bg-brand-bg px-2 py-0.5 rounded-full">
                 {tasksByStatus(status.key).length}
               </span>
             </div>

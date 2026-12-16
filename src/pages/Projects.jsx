@@ -245,16 +245,16 @@ export default function Projects() {
             className="w-full pl-9 pr-3 py-2 rounded-lg bg-brand-panel border border-brand-border text-sm focus:outline-none focus:border-brand-violet transition"
           />
         </div>
-        <div className="flex bg-brand-panel border border-brand-border rounded-xl p-1">
+        <div className="flex bg-brand-panel border border-brand-border rounded-2xl p-1">
           <button
             onClick={() => setView('lista')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-tech flex items-center gap-1.5 transition ${view === 'lista' ? 'bg-gradient-to-r from-brand-violet to-brand-magenta' : 'text-brand-muted hover:text-brand-white'}`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-manrope flex items-center gap-1.5 transition ${view === 'lista' ? 'bg-gradient-to-r from-brand-violet to-brand-magenta' : 'text-brand-muted hover:text-brand-white'}`}
           >
             <List size={13} /> Lista
           </button>
           <button
             onClick={() => setView('tarjetas')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-tech flex items-center gap-1.5 transition ${view === 'tarjetas' ? 'bg-gradient-to-r from-brand-violet to-brand-magenta' : 'text-brand-muted hover:text-brand-white'}`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-manrope flex items-center gap-1.5 transition ${view === 'tarjetas' ? 'bg-gradient-to-r from-brand-violet to-brand-magenta' : 'text-brand-muted hover:text-brand-white'}`}
           >
             <LayoutGrid size={13} /> Tarjetas
           </button>
@@ -262,7 +262,7 @@ export default function Projects() {
       </div>
 
       {view === 'lista' && (
-        <div className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden">
+        <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
           <table className="w-full text-sm">
             <thead className="bg-brand-panel/80 text-brand-muted text-left">
               <tr>
@@ -285,7 +285,7 @@ export default function Projects() {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2.5">
                       <div
-                        className="w-7 h-7 rounded-lg flex items-center justify-center text-[10px] font-tech font-semibold text-white flex-shrink-0"
+                        className="w-7 h-7 rounded-lg flex items-center justify-center text-[10px] font-manrope font-semibold text-white flex-shrink-0"
                         style={{ background: `linear-gradient(135deg, ${colorForName(p.name)}, ${colorForName(p.name)}99)` }}
                       >
                         {initials(p.name) || <FolderKanban size={12} />}
@@ -295,9 +295,9 @@ export default function Projects() {
                   </td>
                   <td className="px-4 py-3 text-brand-muted truncate max-w-xs">{p.companies?.name || typeLabel(p.type)}</td>
                   <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 rounded-full text-xs font-tech ${statusColor[p.status]}`}>{p.status}</span>
+                    <span className={`px-2 py-0.5 rounded-full text-xs font-manrope ${statusColor[p.status]}`}>{p.status}</span>
                   </td>
-                  <td className="px-4 py-3 text-brand-muted font-tech">{p.total_tasks}</td>
+                  <td className="px-4 py-3 text-brand-muted font-manrope">{p.total_tasks}</td>
                   <td className="px-4 py-3 text-brand-muted">
                     {formatDay(p.due_date)}
                   </td>
@@ -325,7 +325,7 @@ export default function Projects() {
           <div
             onClick={() => navigate(`/projects/${p.id}`)}
             key={p.id}
-            className="card-elevated rounded-xl p-4 block stagger-item cursor-pointer"
+            className="card-elevated rounded-2xl p-4 block stagger-item cursor-pointer"
             style={{ animationDelay: `${Math.min(i, 20) * 25}ms` }}
           >
             <div className="flex items-start gap-3 mb-3">
@@ -339,12 +339,12 @@ export default function Projects() {
                 <div className="font-manrope font-medium truncate">{p.name}</div>
                 <div className="text-xs text-brand-muted truncate">{p.companies?.name || typeLabel(p.type)}</div>
               </div>
-              <span className={`px-2 py-0.5 rounded-full text-xs font-tech flex-shrink-0 ${statusColor[p.status]}`}>
+              <span className={`px-2 py-0.5 rounded-full text-xs font-manrope flex-shrink-0 ${statusColor[p.status]}`}>
                 {p.status}
               </span>
             </div>
 
-            <div className="text-xs text-brand-muted font-tech text-right">
+            <div className="text-xs text-brand-muted font-manrope text-right">
               {p.total_tasks} tareas
             </div>
 

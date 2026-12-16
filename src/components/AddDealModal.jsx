@@ -410,12 +410,12 @@ export default function AddDealModal({ open, onClose, pipelines, pipelineId, onC
                     value={value}
                     onChange={(e) => setValue(e.target.value)}
                     placeholder="0"
-                    className={`${plainInputClass} flex-1 font-tech`}
+                    className={`${plainInputClass} flex-1 font-manrope`}
                   />
                   <select
                     value={currency}
                     onChange={(e) => setCurrency(e.target.value)}
-                    className="px-3 py-2.5 rounded-lg bg-brand-bg border border-brand-border text-sm font-tech"
+                    className="px-3 py-2.5 rounded-lg bg-brand-bg border border-brand-border text-sm font-manrope"
                   >
                     {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
                   </select>
@@ -470,7 +470,7 @@ export default function AddDealModal({ open, onClose, pipelines, pipelineId, onC
                       <div key={i} className="flex justify-between items-center text-xs bg-brand-bg rounded-lg px-3 py-1.5">
                         <span>{item.name} <span className="text-brand-muted">x{item.quantity}</span></span>
                         <div className="flex items-center gap-2">
-                          <span className="text-brand-ice font-tech">{item.currency} {(item.unit_price * item.quantity).toLocaleString()}</span>
+                          <span className="text-brand-ice font-manrope">{item.currency} {(item.unit_price * item.quantity).toLocaleString()}</span>
                           <button type="button" onClick={() => setLineItems((prev) => prev.filter((_, idx) => idx !== i))} className="text-brand-muted hover:text-red-400">×</button>
                         </div>
                       </div>
@@ -622,7 +622,7 @@ export default function AddDealModal({ open, onClose, pipelines, pipelineId, onC
                     type="number" min="0" max="100"
                     value={probability}
                     onChange={(e) => setProbability(e.target.value)}
-                    className={`${plainInputClass} font-tech pr-8`}
+                    className={`${plainInputClass} font-manrope pr-8`}
                   />
                   <span className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted text-sm">%</span>
                 </div>
@@ -664,7 +664,7 @@ export default function AddDealModal({ open, onClose, pipelines, pipelineId, onC
             {/* ── Columna derecha: persona / organización ── */}
             <div className="space-y-5">
               <div>
-                <div className="text-xs font-tech tracking-wide text-brand-muted uppercase mb-3 pb-2 border-b border-brand-border">
+                <div className="text-xs font-manrope tracking-wide text-brand-muted uppercase mb-3 pb-2 border-b border-brand-border">
                   Persona
                 </div>
                 <div className="space-y-3">
@@ -674,7 +674,7 @@ export default function AddDealModal({ open, onClose, pipelines, pipelineId, onC
                       value={contactPhone}
                       onChange={(e) => setContactPhone(e.target.value)}
                       placeholder="+57 300 000 0000"
-                      className={`${plainInputClass} font-tech`}
+                      className={`${plainInputClass} font-manrope`}
                     />
                   </div>
                   <div>
@@ -705,7 +705,7 @@ export default function AddDealModal({ open, onClose, pipelines, pipelineId, onC
               </div>
 
               <div>
-                <div className="text-xs font-tech tracking-wide text-brand-muted uppercase mb-3 pb-2 border-b border-brand-border">
+                <div className="text-xs font-manrope tracking-wide text-brand-muted uppercase mb-3 pb-2 border-b border-brand-border">
                   Organización
                 </div>
                 <div>

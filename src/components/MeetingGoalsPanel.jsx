@@ -36,7 +36,7 @@ export function paceHint({ target, actual, month, today = new Date() }) {
 
 function Avatar({ name }) {
   return (
-    <span className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-tech font-bold text-white flex-shrink-0" style={{ background: colorForName(name) }}>
+    <span className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-manrope font-bold text-white flex-shrink-0" style={{ background: colorForName(name) }}>
       {initials(name)}
     </span>
   );
@@ -108,7 +108,7 @@ function AssignGoalsModal({ month, rows, onClose, onSaved }) {
               type="number" min="0" max="999" inputMode="numeric"
               value={values[r.team_member_id]} onChange={(e) => set(r.team_member_id, e.target.value)}
               aria-label={`Meta de ${r.full_name}`} placeholder="—"
-              className="w-24 px-3 py-2 rounded-lg bg-brand-bg border border-brand-border text-sm text-right font-tech focus:outline-none focus:border-brand-violet"
+              className="w-24 px-3 py-2 rounded-lg bg-brand-bg border border-brand-border text-sm text-right font-manrope focus:outline-none focus:border-brand-violet"
             />
           </div>
         ))}
@@ -144,7 +144,7 @@ export default function MeetingGoalsPanel({ isAdmin = false }) {
   const teamPct = totals.target ? Math.round((totals.actual / totals.target) * 100) : null;
 
   return (
-    <div className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden mb-6">
+    <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden mb-6">
       <div className="px-5 py-4 border-b border-brand-border flex flex-wrap items-center gap-3">
         <Target size={15} className="text-brand-ice flex-shrink-0" />
         <div className="min-w-0 mr-auto">
@@ -188,7 +188,7 @@ export default function MeetingGoalsPanel({ isAdmin = false }) {
             <div className="px-5 py-3 border-b border-brand-border flex items-center gap-3 sm:gap-4 bg-brand-bg/30">
               <div className="sm:w-44 flex-shrink-0 text-sm flex items-center gap-1.5"><Users size={13} className="text-brand-muted" /> Equipo</div>
               <Bar pct={teamPct} />
-              <div className="flex-shrink-0 min-w-[4rem] text-xs font-tech text-right"><span className="text-brand-ice">{totals.actual}</span><span className="text-brand-muted"> / {totals.target}</span><div className="text-[10px] text-brand-muted">{teamPct}%</div></div>
+              <div className="flex-shrink-0 min-w-[4rem] text-xs font-manrope text-right"><span className="text-brand-ice">{totals.actual}</span><span className="text-brand-muted"> / {totals.target}</span><div className="text-[10px] text-brand-muted">{teamPct}%</div></div>
             </div>
           )}
 
@@ -203,7 +203,7 @@ export default function MeetingGoalsPanel({ isAdmin = false }) {
                   {r.target ? (
                     <div className="flex-1 min-w-0 basis-[55%] flex items-center gap-3">
                       <Bar pct={pct} />
-                      <div className="flex-shrink-0 min-w-[4rem] text-xs font-tech text-right">
+                      <div className="flex-shrink-0 min-w-[4rem] text-xs font-manrope text-right">
                         <span className={pct >= 100 ? 'text-green-300' : 'text-brand-ice'}>{actual}</span><span className="text-brand-muted"> / {r.target}</span>
                         <div className="text-[10px] text-brand-muted">{pct}%</div>
                       </div>

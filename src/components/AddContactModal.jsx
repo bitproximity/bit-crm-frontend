@@ -163,7 +163,7 @@ export default function AddContactModal({ onClose, onCreated, presetCompany }) {
             <div>
               <label className={labelClass}>Teléfono</label>
               <div className="flex gap-2">
-                <input value={phone} onChange={(e) => setPhone(e.target.value)} className={`${inputClass} flex-1 font-tech`} placeholder="+57 300 000 0000" />
+                <input value={phone} onChange={(e) => setPhone(e.target.value)} className={`${inputClass} flex-1 font-manrope`} placeholder="+57 300 000 0000" />
                 <select value={phoneType} onChange={(e) => setPhoneType(e.target.value)} className="px-2 py-2 rounded-lg bg-brand-bg border border-brand-border text-xs">
                   {PHONE_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
                 </select>

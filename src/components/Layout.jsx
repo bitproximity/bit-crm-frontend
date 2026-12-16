@@ -31,6 +31,13 @@ const nav = [
   { to: '/metrics', label: 'Métricas', icon: BarChart3 },
 ];
 
+const NAV_GROUPS = [
+  { title: '', paths: ['/', '/deals', '/stale-deals', '/activities', '/tasks'] },
+  { title: 'Clientes', paths: ['/contacts', '/companies', '/lists', '/prospecting', '/duplicates'] },
+  { title: 'Operación', paths: ['/lead-forms', '/automations', '/projects', '/spaces', '/documents', '/products'] },
+  { title: 'Negocio', paths: ['/invoicing', '/b2b-meetings', '/metrics'] },
+];
+
 export default function Layout() {
   const { profile, signOut } = useAuth();
   const location = useLocation();
@@ -54,10 +61,10 @@ export default function Layout() {
     : canAccessPath(role, location.pathname, profile?.blocked_pages);
 
   const navLinkClass = ({ isActive }) =>
-    `group flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-manrope transition-all duration-200 ${
+    `group flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-manrope transition-colors duration-150 ${
       isActive
         ? 'bg-white/[0.06] text-brand-white font-medium border border-transparent'
-        : 'text-brand-muted hover:bg-brand-panel hover:text-brand-white hover:translate-x-0.5'
+        : 'text-brand-muted hover:bg-brand-panel hover:text-brand-white'
     }`;
 
   const sidebarContent = (
@@ -71,13 +78,33 @@ export default function Layout() {
           </button>
         </div>
       </div>
-      <nav className="px-3 py-4 space-y-0.5 overflow-y-auto">
-        {visibleNav.map((item) => {
+      <nav className="px-3 py-3 overflow-y-auto" aria-label="Principal">
+        {NAV_GROUPS.map((g) => {
+          const items = visibleNav.filter((i) => g.paths.includes(i.to));
+          if (items.length === 0) return null;
+          return (
+            <div key={g.title || 'main'} className={g.title ? 'mt-4' : ''}>
+              {g.title && <div className="px-3 pb-1.5 text-xs font-medium text-brand-muted/70">{g.title}</div>}
+              <div className="space-y-0.5">
+                {items.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <NavLink key={item.to} to={item.to} end={item.end} onClick={() => setMobileOpen(false)} className={navLinkClass}>
+                      <Icon size={16} strokeWidth={2} />
+                      {item.label}
+                    </NavLink>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+        {/* rutas nuevas que no estén en ningún grupo siguen apareciendo */}
+        {visibleNav.filter((i) => !NAV_GROUPS.some((g) => g.paths.includes(i.to))).map((item) => {
           const Icon = item.icon;
           return (
             <NavLink key={item.to} to={item.to} end={item.end} onClick={() => setMobileOpen(false)} className={navLinkClass}>
-              <Icon size={16} strokeWidth={2} className="transition-transform duration-200 group-hover:scale-110" />
-              {item.label}
+              <Icon size={16} strokeWidth={2} />{item.label}
             </NavLink>
           );
         })}

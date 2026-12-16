@@ -59,11 +59,11 @@ export default function Duplicates() {
 
       {error && <div className="mb-4 px-4 py-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-sm">{error}</div>}
 
-      <div className="flex bg-brand-panel border border-brand-border rounded-xl p-1 w-fit mb-6">
-        <button onClick={() => setTab('companies')} className={`px-4 py-1.5 rounded-lg text-sm font-tech flex items-center gap-1.5 transition ${tab === 'companies' ? 'bg-brand-violet text-white' : 'text-brand-muted hover:text-brand-white'}`}>
+      <div className="flex bg-brand-panel border border-brand-border rounded-2xl p-1 w-fit mb-6">
+        <button onClick={() => setTab('companies')} className={`px-4 py-1.5 rounded-lg text-sm font-manrope flex items-center gap-1.5 transition ${tab === 'companies' ? 'bg-brand-violet text-white' : 'text-brand-muted hover:text-brand-white'}`}>
           <Building2 size={13} /> Empresas {companyGroups && `(${companyGroups.length})`}
         </button>
-        <button onClick={() => setTab('contacts')} className={`px-4 py-1.5 rounded-lg text-sm font-tech flex items-center gap-1.5 transition ${tab === 'contacts' ? 'bg-brand-violet text-white' : 'text-brand-muted hover:text-brand-white'}`}>
+        <button onClick={() => setTab('contacts')} className={`px-4 py-1.5 rounded-lg text-sm font-manrope flex items-center gap-1.5 transition ${tab === 'contacts' ? 'bg-brand-violet text-white' : 'text-brand-muted hover:text-brand-white'}`}>
           <User size={13} /> Contactos {contactGroups && `(${contactGroups.length})`}
         </button>
       </div>
@@ -80,7 +80,7 @@ export default function Duplicates() {
           const key = `${tab}-${i}`;
           const primaryId = selected[key] || group[0].id;
           return (
-            <div key={i} className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden">
+            <div key={i} className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
               <div className="divide-y divide-brand-border">
                 {group.map((row) => (
                   <label key={row.id} className={`flex items-center gap-3 px-4 py-3 cursor-pointer transition ${row.id === primaryId ? 'bg-brand-violet/10' : 'hover:bg-brand-bg'}`}>
@@ -103,7 +103,7 @@ export default function Duplicates() {
                         <span>creado {new Date(row.created_at).toLocaleDateString()}</span>
                       </div>
                     </div>
-                    {row.id === primaryId && <span className="text-[10px] font-tech uppercase tracking-wide text-brand-ice flex-shrink-0">Se queda</span>}
+                    {row.id === primaryId && <span className="text-[10px] font-manrope uppercase tracking-wide text-brand-ice flex-shrink-0">Se queda</span>}
                   </label>
                 ))}
               </div>

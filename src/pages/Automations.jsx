@@ -109,7 +109,7 @@ export default function Automations() {
       {error && <div className="mb-4 px-4 py-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-sm">{error}</div>}
 
       {showForm && canManage && (
-        <form onSubmit={create} className="mb-6 bg-brand-panel border border-brand-border rounded-xl p-4 space-y-4">
+        <form onSubmit={create} className="mb-6 bg-brand-panel border border-brand-border rounded-2xl p-4 space-y-4">
           <input autoFocus required placeholder="Nombre de la regla (ej. Follow up tras propuesta)" value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
 
           <div>
@@ -203,11 +203,11 @@ export default function Automations() {
 
       <div className="space-y-3">
         {rules?.map((r) => (
-          <div key={r.id} className="bg-brand-panel border border-brand-border rounded-xl p-4 flex items-center justify-between gap-3">
+          <div key={r.id} className="bg-brand-panel border border-brand-border rounded-2xl p-4 flex items-center justify-between gap-3">
             <div className="min-w-0">
               <div className="font-manrope font-medium flex items-center gap-2">
                 {r.name}
-                <span className={`text-[10px] font-tech uppercase px-1.5 py-0.5 rounded-full flex-shrink-0 ${r.active ? 'bg-green-500/15 text-green-300' : 'bg-brand-muted/15 text-brand-muted'}`}>{r.active ? 'Activa' : 'Pausada'}</span>
+                <span className={`text-[10px] font-manrope uppercase px-1.5 py-0.5 rounded-full flex-shrink-0 ${r.active ? 'bg-green-500/15 text-green-300' : 'bg-brand-muted/15 text-brand-muted'}`}>{r.active ? 'Activa' : 'Pausada'}</span>
               </div>
               <div className="text-xs text-brand-muted mt-1 flex items-center gap-1.5 flex-wrap">
                 <span>{describeTrigger(r)}</span>

@@ -161,10 +161,10 @@ export default function StaleDeals() {
       {!data ? <div className="text-brand-muted text-sm py-12 text-center">Buscando tratos sin movimiento…</div> : (
         <>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-            <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth"><div className="text-xs text-brand-muted mb-1">Tratos estáticos</div><div className="text-xl font-headline font-semibold">{s.count}</div></div>
-            <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth"><div className="text-xs text-brand-muted mb-1">Dinero en juego</div><div className="text-xl font-headline font-semibold text-yellow-300">{fmtUsd(s.value_usd)}</div></div>
-            <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth"><div className="text-xs text-brand-muted mb-1">Sin siguiente paso</div><div className="text-xl font-headline font-semibold text-red-300">{s.without_next_step}</div><div className="text-[11px] text-brand-muted">ni una tarea abierta</div></div>
-            <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth"><div className="text-xs text-brand-muted mb-1">Con recordatorio</div><div className="text-xl font-headline font-semibold text-green-300">{s.with_reminder}</div></div>
+            <div className="bg-brand-panel border border-brand-border rounded-2xl p-4"><div className="text-xs text-brand-muted mb-1">Tratos estáticos</div><div className="text-xl font-headline font-semibold">{s.count}</div></div>
+            <div className="bg-brand-panel border border-brand-border rounded-2xl p-4"><div className="text-xs text-brand-muted mb-1">Dinero en juego</div><div className="text-xl font-headline font-semibold text-yellow-300">{fmtUsd(s.value_usd)}</div></div>
+            <div className="bg-brand-panel border border-brand-border rounded-2xl p-4"><div className="text-xs text-brand-muted mb-1">Sin siguiente paso</div><div className="text-xl font-headline font-semibold text-red-300">{s.without_next_step}</div><div className="text-[11px] text-brand-muted">ni una tarea abierta</div></div>
+            <div className="bg-brand-panel border border-brand-border rounded-2xl p-4"><div className="text-xs text-brand-muted mb-1">Con recordatorio</div><div className="text-xl font-headline font-semibold text-green-300">{s.with_reminder}</div></div>
           </div>
           <div className="flex flex-wrap gap-2 mb-5">
             {BUCKETS.map(([k, label]) => <span key={k} className="px-3 py-1 rounded-full text-[11px] bg-brand-panel border border-brand-border text-brand-muted">{label}: <b className="text-brand-white font-medium">{s.buckets[k].count}</b> · {fmtUsd(s.buckets[k].value_usd)}</span>)}
@@ -198,7 +198,7 @@ export default function StaleDeals() {
             </div>
           )}
 
-          <div className="bg-brand-panel border border-brand-border rounded-xl overflow-x-auto">
+          <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-x-auto">
             <table className="w-full text-sm min-w-[820px]">
               <thead className="bg-brand-panel/80 text-brand-muted text-left">
                 <tr>
@@ -217,8 +217,8 @@ export default function StaleDeals() {
                     <td className="px-3 py-3" onClick={(e) => e.stopPropagation()}><input type="checkbox" aria-label={`Seleccionar ${d.title}`} checked={selected.has(d.id)} onChange={() => toggle(d.id)} /></td>
                     <td className="px-3 py-3 min-w-[16rem]"><div className="font-medium">{d.title}</div><div className="text-[11px] text-brand-muted">{d.company || 'Sin empresa'}{d.stage ? ` · ${d.stage}` : ''}{d.pipeline ? ` · ${d.pipeline}` : ''}</div></td>
                     <td className="px-3 py-3 text-brand-muted whitespace-nowrap">{d.owner || <span className="italic">Sin responsable</span>}</td>
-                    <td className="px-3 py-3 text-right whitespace-nowrap"><div className="font-tech text-brand-ice">{fmtUsd(d.value_usd)}</div>{d.currency !== 'USD' && <div className="text-[10px] text-brand-muted font-tech">{fmtNative(d.value, d.currency)}</div>}<span className={`inline-block mt-1 px-1.5 rounded text-[10px] ${PRIORITY[d.priority]}`}>prioridad {d.priority}</span></td>
-                    <td className="px-3 py-3 whitespace-nowrap"><div className="font-tech">{d.days_idle} días</div><div className="text-[10px] text-brand-muted">desde {d.last_touch_kind} · {formatDay(d.last_touch.slice(0, 10))}</div></td>
+                    <td className="px-3 py-3 text-right whitespace-nowrap"><div className="font-manrope text-brand-ice">{fmtUsd(d.value_usd)}</div>{d.currency !== 'USD' && <div className="text-[10px] text-brand-muted font-manrope">{fmtNative(d.value, d.currency)}</div>}<span className={`inline-block mt-1 px-1.5 rounded text-[10px] ${PRIORITY[d.priority]}`}>prioridad {d.priority}</span></td>
+                    <td className="px-3 py-3 whitespace-nowrap"><div className="font-manrope">{d.days_idle} días</div><div className="text-[10px] text-brand-muted">desde {d.last_touch_kind} · {formatDay(d.last_touch.slice(0, 10))}</div></td>
                     <td className="px-3 py-3 text-xs text-brand-muted max-w-[16rem]">{d.last_activity ? <><span className="capitalize">{d.last_activity.type}</span>: <span className="line-clamp-2">{d.last_activity.summary || '—'}</span></> : <span className="italic">Sin actividades registradas</span>}</td>
                     <td className="px-3 py-3 text-xs whitespace-nowrap">
                       {d.has_reminder ? <span className="inline-flex items-center gap-1 text-green-300"><CheckCircle2 size={12} /> Recordatorio creado</span>

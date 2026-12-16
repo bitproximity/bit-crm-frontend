@@ -128,23 +128,23 @@ export default function ProductModal({ product = null, existingNames = [], onClo
 
         <div className="grid grid-cols-3 gap-3">
           <Field label="Precio" className="col-span-2">
-            <input type="number" min="0" step="any" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="0" aria-label="Precio" className={`${inputCls} font-tech [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ${priceInvalid ? 'border-red-500/60' : ''}`} />
+            <input type="number" min="0" step="any" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="0" aria-label="Precio" className={`${inputCls} font-manrope [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ${priceInvalid ? 'border-red-500/60' : ''}`} />
           </Field>
           <Field label="Moneda">
-            <select aria-label="Moneda" value={currency} onChange={(e) => setCurrency(e.target.value)} className={`${selectCls} font-tech`} style={{ colorScheme: 'dark' }}>
+            <select aria-label="Moneda" value={currency} onChange={(e) => setCurrency(e.target.value)} className={`${selectCls} font-manrope`} style={{ colorScheme: 'dark' }}>
               {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </Field>
         </div>
         {priceInvalid && <p className="text-[11px] text-red-300 -mt-3">El precio debe ser un número igual o mayor a 0.</p>}
         {!priceInvalid && priceNum > 0 && (
-          <p className="text-xs text-brand-muted -mt-3 font-tech">
+          <p className="text-xs text-brand-muted -mt-3 font-manrope">
             {currency} {priceNum.toLocaleString()}{perLabel}{usd ? <span className="text-brand-ice"> · ≈ USD {Math.round(usd).toLocaleString()}</span> : null}
           </p>
         )}
 
         <Field label={<span>SKU <span className="normal-case text-brand-muted/70">(opcional)</span></span>} hint="Código interno. No puede repetirse entre productos.">
-          <input value={sku} onChange={(e) => setSku(e.target.value)} placeholder="Ej. EML-001" className={`${inputCls} font-tech`} />
+          <input value={sku} onChange={(e) => setSku(e.target.value)} placeholder="Ej. EML-001" className={`${inputCls} font-manrope`} />
         </Field>
 
         {trimmed && (

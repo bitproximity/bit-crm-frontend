@@ -78,8 +78,8 @@ export default function Products() {
             Productos y servicios
           </h1>
           <p className="text-brand-muted text-sm mt-1.5">
-            <span className="font-tech text-brand-ice">{(products || []).filter((p) => p.active !== false).length}</span> disponibles en los tratos
-            {archivedCount > 0 && <> · <span className="font-tech">{archivedCount}</span> archivados</>}
+            <span className="font-manrope text-brand-ice">{(products || []).filter((p) => p.active !== false).length}</span> disponibles en los tratos
+            {archivedCount > 0 && <> · <span className="font-manrope">{archivedCount}</span> archivados</>}
           </p>
         </div>
         <button onClick={() => { setError(''); setModal({}); }} className="px-4 py-2.5 bg-gradient-to-r from-brand-violet to-brand-magenta hover:opacity-90 transition rounded-xl text-sm font-medium flex items-center gap-1.5">
@@ -100,7 +100,7 @@ export default function Products() {
         </div>
       )}
 
-      <div className="bg-brand-panel border border-brand-border rounded-2xl p-3 mb-4 flex items-center gap-3 flex-wrap panel-depth">
+      <div className="bg-brand-panel border border-brand-border rounded-2xl p-3 mb-4 flex items-center gap-3 flex-wrap">
         <div className="relative flex-1 min-w-[220px]">
           <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted" />
           <input
@@ -111,17 +111,17 @@ export default function Products() {
         <div className="flex bg-brand-bg border border-brand-border rounded-xl p-0.5" role="tablist" aria-label="Filtro">
           {FILTERS.filter((f) => f.key !== 'archivados' || archivedCount > 0).map((f) => (
             <button key={f.key} role="tab" aria-selected={filter === f.key} onClick={() => setFilter(f.key)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-tech transition ${filter === f.key ? 'bg-brand-violet/25 text-brand-ice' : 'text-brand-muted hover:text-brand-white'}`}>
+              className={`px-3 py-1.5 rounded-lg text-xs font-manrope transition ${filter === f.key ? 'bg-brand-violet/25 text-brand-ice' : 'text-brand-muted hover:text-brand-white'}`}>
               {f.label}
             </button>
           ))}
         </div>
       </div>
 
-      <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden panel-depth">
+      <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-[11px] font-tech uppercase tracking-wide text-brand-muted border-b border-brand-border">
+            <tr className="text-left text-[11px] font-manrope uppercase tracking-wide text-brand-muted border-b border-brand-border">
               <th className="px-4 py-3 font-normal">Nombre</th>
               <th className="px-4 py-3 font-normal">Tipo</th>
               <th className="px-4 py-3 font-normal">Facturación</th>
@@ -143,13 +143,13 @@ export default function Products() {
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="w-8 h-8 rounded-lg bg-brand-violet/15 flex items-center justify-center flex-shrink-0"><Icon size={14} className="text-brand-ice" /></div>
                       <span className="truncate font-medium">{p.name}</span>
-                      {archived && <span className="flex items-center gap-1 text-[10px] font-tech uppercase px-2 py-0.5 rounded-full bg-brand-muted/15 text-brand-muted"><EyeOff size={10} /> Archivado</span>}
+                      {archived && <span className="flex items-center gap-1 text-[10px] font-manrope uppercase px-2 py-0.5 rounded-full bg-brand-muted/15 text-brand-muted"><EyeOff size={10} /> Archivado</span>}
                     </div>
                   </td>
-                  <td className="px-4 py-3"><span className={`text-[10px] font-tech uppercase px-2 py-0.5 rounded-full ${p.type === 'servicio' ? 'bg-brand-ice/10 text-brand-ice' : 'bg-brand-violet/15 text-brand-ice'}`}>{p.type}</span></td>
-                  <td className="px-4 py-3 text-brand-muted font-tech text-xs">{BILLING_LABELS[p.billing_frequency] || 'Mensual'}</td>
-                  <td className="px-4 py-3 text-brand-muted font-tech text-xs hidden md:table-cell">{p.sku || '—'}</td>
-                  <td className="px-4 py-3 text-right text-brand-ice font-tech whitespace-nowrap"><Money value={p.price} currency={p.currency} locale="en-US" stack /></td>
+                  <td className="px-4 py-3"><span className={`text-[10px] font-manrope uppercase px-2 py-0.5 rounded-full ${p.type === 'servicio' ? 'bg-brand-ice/10 text-brand-ice' : 'bg-brand-violet/15 text-brand-ice'}`}>{p.type}</span></td>
+                  <td className="px-4 py-3 text-brand-muted font-manrope text-xs">{BILLING_LABELS[p.billing_frequency] || 'Mensual'}</td>
+                  <td className="px-4 py-3 text-brand-muted font-manrope text-xs hidden md:table-cell">{p.sku || '—'}</td>
+                  <td className="px-4 py-3 text-right text-brand-ice font-manrope whitespace-nowrap"><Money value={p.price} currency={p.currency} locale="en-US" stack /></td>
                   <td className="px-4 py-3 text-right whitespace-nowrap">
                     <div className="flex justify-end gap-1 opacity-60 group-hover:opacity-100 transition">
                       <button onClick={() => { setError(''); setModal({ product: p }); }} className="icon-btn p-1.5 rounded-lg text-brand-muted hover:text-brand-ice hover:bg-brand-bg" title="Editar" aria-label={`Editar ${p.name}`}><Pencil size={14} /></button>

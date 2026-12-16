@@ -108,7 +108,7 @@ function SubGroup({ icon: Icon, label, docs, groupKey, assoc, ctx, childrenOf, d
         {open ? <ChevronDown size={11} /> : <ChevronRight size={11} />}
         <Icon size={12} className="flex-shrink-0" />
         <span className="truncate flex-1">{label}</span>
-        <span className="font-tech text-[10px] opacity-60 group-hover:hidden">{docs.length}</span>
+        <span className="font-manrope text-[10px] opacity-60 group-hover:hidden">{docs.length}</span>
         <button
           onClick={(e) => { e.stopPropagation(); ctx.onCreateIn(assoc); }}
           className="hidden group-hover:block icon-btn text-brand-muted hover:text-brand-ice p-0.5"
@@ -134,13 +134,13 @@ function CompanyBlock({ company, ctx, childrenOf }) {
       >
         {open ? <ChevronDown size={12} className="text-brand-muted" /> : <ChevronRight size={12} className="text-brand-muted" />}
         <span
-          className="w-5 h-5 rounded-md flex items-center justify-center text-[9px] font-tech font-bold flex-shrink-0"
+          className="w-5 h-5 rounded-md flex items-center justify-center text-[9px] font-manrope font-bold flex-shrink-0"
           style={{ backgroundColor: `${color}26`, color }}
         >
           {initials(company.name)}
         </span>
         <span className="text-sm truncate flex-1">{company.name}</span>
-        <span className="font-tech text-[10px] text-brand-muted group-hover:hidden">{company.total}</span>
+        <span className="font-manrope text-[10px] text-brand-muted group-hover:hidden">{company.total}</span>
         <button
           onClick={(e) => { e.stopPropagation(); ctx.onCreateIn({ company_id: company.id }); }}
           className="hidden group-hover:block icon-btn text-brand-muted hover:text-brand-ice p-0.5"
@@ -169,8 +169,8 @@ function CompanyBlock({ company, ctx, childrenOf }) {
 function SectionTitle({ children, count }) {
   return (
     <div className="flex items-center justify-between px-1.5 mt-4 mb-1.5">
-      <span className="text-[10px] font-tech uppercase tracking-wider text-brand-muted">{children}</span>
-      {count != null && <span className="text-[10px] font-tech text-brand-muted">{count}</span>}
+      <span className="text-[10px] font-manrope uppercase tracking-wider text-brand-muted">{children}</span>
+      {count != null && <span className="text-[10px] font-manrope text-brand-muted">{count}</span>}
     </div>
   );
 }
@@ -336,10 +336,10 @@ export function AssignPopover({ doc, onClose, onSaved }) {
   };
 
   return (
-    <div ref={ref} className="absolute right-0 top-full mt-2 z-30 w-80 bg-brand-panel border border-brand-border rounded-xl shadow-2xl p-4 text-sm">
+    <div ref={ref} className="absolute right-0 top-full mt-2 z-30 w-80 bg-brand-panel border border-brand-border rounded-2xl shadow-2xl p-4 text-sm">
       <div className="font-manrope font-medium mb-3">Asignar documento</div>
 
-      <label className="text-[10px] font-tech uppercase text-brand-muted">Empresa</label>
+      <label className="text-[10px] font-manrope uppercase text-brand-muted">Empresa</label>
       {company ? (
         <div className="mt-1 mb-3 flex items-center gap-2 px-2.5 py-2 rounded-lg bg-brand-bg border border-brand-violet/40">
           <Building2 size={13} className="text-brand-ice" />
@@ -371,7 +371,7 @@ export function AssignPopover({ doc, onClose, onSaved }) {
         </div>
       )}
 
-      <label className="text-[10px] font-tech uppercase text-brand-muted">Proyecto (opcional)</label>
+      <label className="text-[10px] font-manrope uppercase text-brand-muted">Proyecto (opcional)</label>
       <select
         value={projectId}
         onChange={(e) => setProjectId(e.target.value)}

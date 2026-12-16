@@ -33,7 +33,7 @@ export default function LinesByCountryPanel({ year }) {
   if (!data) return null;
   const grand = piv.rows.reduce((a, r) => a + r.total, 0);
   return (
-    <div className="bg-gradient-to-br from-brand-panel to-brand-bg border border-brand-border rounded-2xl p-5 panel-depth mb-6">
+    <div className="bg-gradient-to-br from-brand-panel to-brand-bg border border-brand-border rounded-2xl p-5 mb-6">
       <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
         <div className="flex items-center gap-2">
           <Globe size={16} className="text-brand-ice" />
@@ -70,14 +70,14 @@ export default function LinesByCountryPanel({ year }) {
               {piv.rows.map((r) => (
                 <tr key={r.line} className="border-t border-brand-border/60">
                   <td className={`py-1.5 pr-3 whitespace-nowrap ${r.line === 'Sin línea' ? 'text-brand-muted italic' : ''}`}>{r.line} <span className="text-brand-muted">({r.count})</span></td>
-                  {piv.cols.map((c) => <td key={c} className="text-right py-1.5 px-2 font-tech">{fmt(r.by[c])}</td>)}
-                  <td className="text-right py-1.5 pl-3 font-tech font-semibold">{fmt(r.total)}</td>
+                  {piv.cols.map((c) => <td key={c} className="text-right py-1.5 px-2 font-manrope">{fmt(r.by[c])}</td>)}
+                  <td className="text-right py-1.5 pl-3 font-manrope font-semibold">{fmt(r.total)}</td>
                 </tr>
               ))}
               <tr className="border-t border-brand-border">
                 <td className="py-1.5 pr-3 font-semibold">Total</td>
-                {piv.cols.map((c) => <td key={c} className="text-right py-1.5 px-2 font-tech">{fmt(piv.colTotals[c])}</td>)}
-                <td className="text-right py-1.5 pl-3 font-tech font-semibold">{fmt(grand)}</td>
+                {piv.cols.map((c) => <td key={c} className="text-right py-1.5 px-2 font-manrope">{fmt(piv.colTotals[c])}</td>)}
+                <td className="text-right py-1.5 pl-3 font-manrope font-semibold">{fmt(grand)}</td>
               </tr>
             </tbody>
           </table>

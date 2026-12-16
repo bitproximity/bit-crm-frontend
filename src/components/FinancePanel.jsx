@@ -79,7 +79,7 @@ function Bars({ rows, nameKey = 'name', valueKey, format = fmtUsd, tone = 'from-
     <div className="space-y-2.5">
       {rows.map((r) => (
         <div key={r[nameKey]}>
-          <div className="flex justify-between text-xs mb-1 gap-3"><span className="truncate">{r[nameKey]}</span><span className="font-tech text-brand-white flex-shrink-0">{format(r[valueKey])}</span></div>
+          <div className="flex justify-between text-xs mb-1 gap-3"><span className="truncate">{r[nameKey]}</span><span className="font-manrope text-brand-white flex-shrink-0">{format(r[valueKey])}</span></div>
           <div className="h-1.5 rounded-full bg-brand-bg overflow-hidden"><div className={`h-full rounded-full bg-gradient-to-r ${r.color || tone}`} style={{ width: `${Math.max(3, (r[valueKey] / max) * 100)}%` }} /></div>
         </div>
       ))}
@@ -88,7 +88,7 @@ function Bars({ rows, nameKey = 'name', valueKey, format = fmtUsd, tone = 'from-
 }
 
 const Box = ({ title, icon: Icon, children, className = '' }) => (
-  <div className={`bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth ${className}`}>
+  <div className={`bg-brand-panel border border-brand-border rounded-2xl p-4 ${className}`}>
     <div className="flex items-center gap-1.5 text-xs font-manrope font-medium text-brand-muted uppercase tracking-wide mb-3"><Icon size={12} /> {title}</div>
     {children}
   </div>
@@ -99,7 +99,7 @@ function Slowest({ title, rows }) {
     <div>
       <div className="text-[11px] text-brand-muted mb-1.5">{title}</div>
       {rows.length === 0 ? <div className="text-xs text-brand-muted">Necesita al menos 2 tratos cerrados por grupo.</div> : (
-        <ul className="space-y-1">{rows.map((r) => <li key={r.name} className="flex justify-between text-xs gap-3"><span className="truncate">{r.name}</span><span className="font-tech flex-shrink-0 text-brand-white">{r.avg_days} d <span className="text-brand-muted">({r.deals})</span></span></li>)}</ul>
+        <ul className="space-y-1">{rows.map((r) => <li key={r.name} className="flex justify-between text-xs gap-3"><span className="truncate">{r.name}</span><span className="font-manrope flex-shrink-0 text-brand-white">{r.avg_days} d <span className="text-brand-muted">({r.deals})</span></span></li>)}</ul>
       )}
     </div>
   );
@@ -132,12 +132,12 @@ export default function FinancePanel({ refreshSignal = 0, line = null }) {
         <Box title="Antigüedad de la cartera" icon={Hourglass}><Bars rows={agingRows} valueKey="v" tone="from-yellow-400 to-red-500" empty="Sin cartera pendiente." /></Box>
         <Box title="Quién más debe (vencido)" icon={AlertTriangle}>
           {f.top_debtors.length === 0 ? <div className="text-brand-muted text-xs py-4">Nadie tiene facturas vencidas 🎉</div> : (
-            <ul className="space-y-2">{f.top_debtors.map((d) => <li key={d.client} className="text-xs"><div className="flex justify-between gap-3"><span className="truncate">{d.client}</span><span className="font-tech text-red-300 flex-shrink-0">{fmtUsd(d.overdue_usd)}</span></div><div className="text-[10px] text-brand-muted">{d.invoices} factura{d.invoices === 1 ? '' : 's'} · hasta {d.max_days_late} días de atraso</div></li>)}</ul>
+            <ul className="space-y-2">{f.top_debtors.map((d) => <li key={d.client} className="text-xs"><div className="flex justify-between gap-3"><span className="truncate">{d.client}</span><span className="font-manrope text-red-300 flex-shrink-0">{fmtUsd(d.overdue_usd)}</span></div><div className="text-[10px] text-brand-muted">{d.invoices} factura{d.invoices === 1 ? '' : 's'} · hasta {d.max_days_late} días de atraso</div></li>)}</ul>
           )}
         </Box>
         <Box title="Quién más tarda en pagar" icon={Gauge}>
           {f.slowest_payers.length === 0 ? <div className="text-brand-muted text-xs py-4">Se necesita historial de al menos 2 facturas pagadas por cliente.</div> : (
-            <ul className="space-y-2">{f.slowest_payers.map((d) => <li key={d.client} className="flex justify-between text-xs gap-3"><span className="truncate">{d.client}</span><span className="font-tech flex-shrink-0">{d.avg_days_to_pay} días <span className="text-brand-muted">({d.invoices})</span></span></li>)}</ul>
+            <ul className="space-y-2">{f.slowest_payers.map((d) => <li key={d.client} className="flex justify-between text-xs gap-3"><span className="truncate">{d.client}</span><span className="font-manrope flex-shrink-0">{d.avg_days_to_pay} días <span className="text-brand-muted">({d.invoices})</span></span></li>)}</ul>
           )}
           <div className="text-[11px] text-brand-muted mt-3 pt-3 border-t border-brand-border">Promedio general de cobro: <b className="text-brand-white">{c.dso_days == null ? '—' : `${c.dso_days} días`}</b>{c.dso_sample ? ` (${c.dso_sample} facturas)` : ''}</div>
         </Box>

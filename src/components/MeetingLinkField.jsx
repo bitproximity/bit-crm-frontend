@@ -38,7 +38,7 @@ export default function MeetingLinkField({ value, onSave, onDraft, hint = true }
           aria-label="Link de la reunión"
           className="flex-1 min-w-0 bg-transparent py-2.5 pr-2 text-sm placeholder:text-brand-muted/60 focus:outline-none focus-visible:outline-none focus:shadow-none"
         />
-        {provider && <span className="hidden sm:inline text-[10px] font-tech uppercase tracking-wide text-brand-ice bg-brand-violet/15 px-2 py-0.5 rounded-full whitespace-nowrap">{provider}</span>}
+        {provider && <span className="hidden sm:inline text-[10px] font-manrope uppercase tracking-wide text-brand-ice bg-brand-violet/15 px-2 py-0.5 rounded-full whitespace-nowrap">{provider}</span>}
         {clean && (
           <div className="flex items-center pr-1.5">
             <button type="button" onClick={copy} title="Copiar link" className="icon-btn p-1.5 rounded-lg text-brand-muted hover:text-brand-white">

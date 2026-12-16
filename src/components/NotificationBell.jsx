@@ -112,7 +112,7 @@ export default function NotificationBell() {
       <button ref={buttonRef} onClick={toggleOpen} className="relative text-brand-muted hover:text-brand-white transition p-1">
         <Bell size={18} />
         {count > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-brand-magenta text-white text-[10px] font-tech flex items-center justify-center leading-none">
+          <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-brand-magenta text-white text-[10px] font-manrope flex items-center justify-center leading-none">
             {count > 9 ? '9+' : count}
           </span>
         )}
@@ -122,7 +122,7 @@ export default function NotificationBell() {
         <div
           ref={panelRef}
           style={panelStyle}
-          className="z-[200] overflow-y-auto bg-brand-panel border border-brand-border rounded-xl shadow-2xl"
+          className="z-[200] overflow-y-auto bg-brand-panel border border-brand-border rounded-2xl shadow-2xl"
         >
           <div className="flex items-center justify-between px-4 py-3 border-b border-brand-border sticky top-0 bg-brand-panel">
             <span className="font-manrope font-medium text-sm">Notificaciones</span>

@@ -27,7 +27,7 @@ function Stat({ icon: Icon, value, label }) {
   return (
     <div className="flex items-center gap-2 rounded-lg bg-brand-bg/70 border border-brand-border/70 px-2.5 py-1.5 flex-1 min-w-0">
       <Icon size={13} className="text-brand-muted flex-shrink-0" />
-      <span className="font-tech text-sm text-brand-white">{value}</span>
+      <span className="font-manrope text-sm text-brand-white">{value}</span>
       <span className="text-[11px] text-brand-muted truncate">{label}</span>
     </div>
   );
@@ -111,7 +111,7 @@ export default function Companies() {
             Empresas
           </h1>
           <p className="text-brand-muted text-sm mt-1.5">
-            <span className="font-tech text-brand-ice">{total.toLocaleString()}</span> {filtered ? 'empresas con estos filtros' : 'empresas registradas'}
+            <span className="font-manrope text-brand-ice">{total.toLocaleString()}</span> {filtered ? 'empresas con estos filtros' : 'empresas registradas'}
           </p>
         </div>
         <button
@@ -122,7 +122,7 @@ export default function Companies() {
         </button>
       </div>
 
-      <div className="bg-brand-panel border border-brand-border rounded-2xl p-3 mb-5 flex items-center gap-2.5 flex-wrap panel-depth">
+      <div className="bg-brand-panel border border-brand-border rounded-2xl p-3 mb-5 flex items-center gap-2.5 flex-wrap">
         <div className="relative flex-1 min-w-[220px]">
           <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted" />
           <input
@@ -193,7 +193,7 @@ export default function Companies() {
                 <div className="min-w-0 flex-1">
                   <div className="font-manrope font-semibold truncate" title={c.name}>{c.name}</div>
                   <div className="flex items-center gap-2 mt-1 flex-wrap">
-                    <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-tech bg-brand-violet/15 text-brand-ice">{c.industry || 'Sin industria'}</span>
+                    <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-manrope bg-brand-violet/15 text-brand-ice">{c.industry || 'Sin industria'}</span>
                     {c.country && <span className="flex items-center gap-1 text-xs text-brand-muted"><MapPin size={11} />{c.country}</span>}
                   </div>
                 </div>
@@ -209,10 +209,10 @@ export default function Companies() {
           ))}
         </div>
       ) : (
-        <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden panel-depth">
+        <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-[11px] font-tech uppercase tracking-wide text-brand-muted border-b border-brand-border">
+              <tr className="text-left text-[11px] font-manrope uppercase tracking-wide text-brand-muted border-b border-brand-border">
                 <th className="py-3 pl-4 font-normal">Empresa</th>
                 <th className="py-3 font-normal hidden md:table-cell">Industria</th>
                 <th className="py-3 font-normal hidden md:table-cell">País</th>
@@ -230,10 +230,10 @@ export default function Companies() {
                       <span className="font-medium truncate">{c.name}</span>
                     </div>
                   </td>
-                  <td className="hidden md:table-cell"><span className="px-2 py-0.5 rounded-full text-[11px] font-tech bg-brand-violet/15 text-brand-ice">{c.industry || 'Sin industria'}</span></td>
+                  <td className="hidden md:table-cell"><span className="px-2 py-0.5 rounded-full text-[11px] font-manrope bg-brand-violet/15 text-brand-ice">{c.industry || 'Sin industria'}</span></td>
                   <td className="hidden md:table-cell text-brand-muted">{c.country || '—'}</td>
-                  <td className="text-right font-tech text-brand-muted">{countOf(c.contacts)}</td>
-                  <td className="text-right font-tech text-brand-muted">{countOf(c.deals)}</td>
+                  <td className="text-right font-manrope text-brand-muted">{countOf(c.contacts)}</td>
+                  <td className="text-right font-manrope text-brand-muted">{countOf(c.deals)}</td>
                   <td className="pr-4" onClick={(e) => e.stopPropagation()}>
                     <div className="flex justify-end opacity-0 group-hover:opacity-100 transition">
                       <RowActionButtons onEdit={() => navigate(`/companies/${c.id}`)} onCopy={() => c.name} copyLabel="Copiar nombre" onDelete={() => deleteCompany(c)} />
@@ -252,7 +252,7 @@ export default function Companies() {
             className="flex items-center gap-1 px-3.5 py-2 rounded-xl border border-brand-border hover:border-brand-violet disabled:opacity-40 disabled:hover:border-brand-border transition">
             <ChevronLeft size={14} /> Anterior
           </button>
-          <span className="text-brand-muted font-tech text-xs">Página {page} de {totalPages}</span>
+          <span className="text-brand-muted font-manrope text-xs">Página {page} de {totalPages}</span>
           <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page >= totalPages}
             className="flex items-center gap-1 px-3.5 py-2 rounded-xl border border-brand-border hover:border-brand-violet disabled:opacity-40 disabled:hover:border-brand-border transition">
             Siguiente <ChevronRight size={14} />

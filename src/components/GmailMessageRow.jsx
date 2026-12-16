@@ -59,7 +59,7 @@ export default function GmailMessageRow({ message, index = 0, animate = true, co
     >
       <span aria-hidden className={`absolute left-0 top-0 bottom-0 w-[3px] ${accent}`} />
       <div className="flex gap-3.5 pl-5 pr-4 py-4">
-        <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${avatarColor(message.from_email)} flex items-center justify-center text-xs font-tech font-semibold flex-shrink-0 ring-2 ring-brand-bg`}>
+        <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${avatarColor(message.from_email)} flex items-center justify-center text-xs font-manrope font-semibold flex-shrink-0 ring-2 ring-brand-bg`}>
           {senderInitials(message.from_email)}
         </div>
         <div className="min-w-0 flex-1">
@@ -73,7 +73,7 @@ export default function GmailMessageRow({ message, index = 0, animate = true, co
                 </span>
               )}
             </div>
-            <span className="text-xs text-brand-muted font-tech flex-shrink-0 tabular-nums">{relativeDate(message.sent_at)}</span>
+            <span className="text-xs text-brand-muted font-manrope flex-shrink-0 tabular-nums">{relativeDate(message.sent_at)}</span>
           </div>
           <div className="text-[15px] font-manrope font-medium text-brand-white mt-1 truncate">{message.subject || '(sin asunto)'}</div>
           {!expanded && message.snippet && <div className="text-[13px] leading-relaxed text-brand-muted line-clamp-2 mt-1 max-w-[70ch]">{message.snippet}</div>}

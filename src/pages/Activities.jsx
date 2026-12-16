@@ -218,27 +218,27 @@ export default function Activities() {
       )}
 
       <div className="flex items-center justify-between mb-6">
-        <div className="flex bg-brand-panel border border-brand-border rounded-xl p-1 w-fit">
+        <div className="flex bg-brand-panel border border-brand-border rounded-2xl p-1 w-fit">
           <button
             onClick={() => setView('tablero')}
-            className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-tech transition ${view === 'tablero' ? 'bg-gradient-to-r from-brand-violet to-brand-magenta' : 'text-brand-muted hover:text-brand-white'}`}
+            className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-manrope transition ${view === 'tablero' ? 'bg-gradient-to-r from-brand-violet to-brand-magenta' : 'text-brand-muted hover:text-brand-white'}`}
           >
             <LayoutGrid size={13} /> Tablero
           </button>
           <button
             onClick={() => setView('lista')}
-            className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-tech transition ${view === 'lista' ? 'bg-gradient-to-r from-brand-violet to-brand-magenta' : 'text-brand-muted hover:text-brand-white'}`}
+            className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-manrope transition ${view === 'lista' ? 'bg-gradient-to-r from-brand-violet to-brand-magenta' : 'text-brand-muted hover:text-brand-white'}`}
           >
             <List size={13} /> Lista
           </button>
         </div>
         {view === 'lista' && (
-          <div className="flex bg-brand-panel border border-brand-border rounded-xl p-1 w-fit">
+          <div className="flex bg-brand-panel border border-brand-border rounded-2xl p-1 w-fit">
             {COLUMNS.map((t) => (
               <button
                 key={t.key}
                 onClick={() => setTab(t.key)}
-                className={`px-4 py-1.5 rounded-lg text-sm font-tech transition ${tab === t.key ? 'bg-gradient-to-r from-brand-violet to-brand-magenta' : 'text-brand-muted hover:text-brand-white'}`}
+                className={`px-4 py-1.5 rounded-lg text-sm font-manrope transition ${tab === t.key ? 'bg-gradient-to-r from-brand-violet to-brand-magenta' : 'text-brand-muted hover:text-brand-white'}`}
               >
                 {t.label}
               </button>
@@ -282,7 +282,7 @@ export default function Activities() {
                     <span className={`w-2 h-2 rounded-full ${col.dot} flex-shrink-0`} />
                     {col.label}
                   </span>
-                  <span className="text-brand-muted font-tech text-xs bg-brand-bg px-2 py-0.5 rounded-full min-w-[22px] text-center">
+                  <span className="text-brand-muted font-manrope text-xs bg-brand-bg px-2 py-0.5 rounded-full min-w-[22px] text-center">
                     {colActivities.length}
                   </span>
                 </div>
@@ -316,7 +316,7 @@ export default function Activities() {
                             <a href={safeUrl(a.meeting_url)} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="flex items-center gap-1 text-[11px] text-brand-ice hover:underline flex-shrink-0"><Video size={11} /> Unirse</a>
                           )}
                           {a.due_date && (
-                            <span className={`text-[11px] font-tech flex-shrink-0 ${col.key === 'vencida' ? 'text-red-400' : 'text-brand-muted'}`}>
+                            <span className={`text-[11px] font-manrope flex-shrink-0 ${col.key === 'vencida' ? 'text-red-400' : 'text-brand-muted'}`}>
                               {new Date(a.due_date).toLocaleDateString()}
                             </span>
                           )}
@@ -335,7 +335,7 @@ export default function Activities() {
           })}
         </div>
       ) : (
-      <div className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden">
+      <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-brand-panel text-brand-muted text-left">
             <tr>
@@ -370,12 +370,12 @@ export default function Activities() {
                     {a.title || a.summary}
                   </td>
                   <td className="px-4 py-3">
-                    <span className="flex items-center gap-1.5 text-xs text-brand-muted font-tech">
+                    <span className="flex items-center gap-1.5 text-xs text-brand-muted font-manrope">
                       <Icon size={12} /> {TYPE_LABELS[a.type]}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-brand-muted text-xs">{a.entity_label || '—'}</td>
-                  <td className={`px-4 py-3 text-xs font-tech ${isOverdue ? 'text-red-400' : 'text-brand-muted'}`}>
+                  <td className={`px-4 py-3 text-xs font-manrope ${isOverdue ? 'text-red-400' : 'text-brand-muted'}`}>
                     {a.due_date ? new Date(a.due_date).toLocaleString() : '—'}
                   </td>
                   <td className="px-4 py-3 text-brand-muted text-xs">{a.team_members?.full_name || '—'}</td>

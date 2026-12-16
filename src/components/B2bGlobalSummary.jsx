@@ -36,7 +36,7 @@ export function summaryCsv(data) {
 
 function Kpi({ icon: Icon, label, value, sub, tone = 'text-brand-ice' }) {
   return (
-    <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth">
+    <div className="bg-brand-panel border border-brand-border rounded-2xl p-4">
       <div className={`flex items-center gap-1.5 text-xs mb-1 ${tone}`}><Icon size={12} /> {label}</div>
       <div className={`text-2xl font-headline font-semibold ${tone}`}>{value}</div>
       {sub && <div className="text-[11px] text-brand-muted mt-0.5">{sub}</div>}
@@ -47,7 +47,7 @@ function Kpi({ icon: Icon, label, value, sub, tone = 'text-brand-ice' }) {
 function Breakdown({ icon: Icon, title, items, emptyText }) {
   const max = Math.max(1, ...(items || []).map((i) => i.count));
   return (
-    <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth">
+    <div className="bg-brand-panel border border-brand-border rounded-2xl p-5">
       <div className="flex items-center gap-2 text-sm font-manrope font-medium mb-4"><Icon size={15} className="text-brand-ice" /> {title}</div>
       {!items?.length ? <p className="text-xs text-brand-muted">{emptyText}</p> : (
         <ul className="space-y-2.5">
@@ -55,7 +55,7 @@ function Breakdown({ icon: Icon, title, items, emptyText }) {
             <li key={it.name}>
               <div className="flex items-center justify-between gap-2 text-xs mb-1">
                 <span className={`truncate ${it.name === 'Sin especificar' || it.name === 'Otros' ? 'text-brand-muted italic' : 'text-brand-white'}`} title={it.name}>{it.name}</span>
-                <span className="font-tech text-brand-ice whitespace-nowrap">{it.count} <span className="text-brand-muted">· {it.pct}%</span></span>
+                <span className="font-manrope text-brand-ice whitespace-nowrap">{it.count} <span className="text-brand-muted">· {it.pct}%</span></span>
               </div>
               <div className="h-1.5 rounded-full bg-brand-bg overflow-hidden"><div className="h-full rounded-full bg-gradient-to-r from-brand-violet to-brand-magenta" style={{ width: `${(it.count / max) * 100}%` }} /></div>
             </li>
@@ -125,7 +125,7 @@ export default function B2bGlobalSummary() {
         </div>
       )}
 
-      <div className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden panel-depth">
+      <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
         <div className="px-5 py-4 border-b border-brand-border flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2 text-sm font-manrope font-medium"><Users size={15} className="text-brand-ice" /> Reuniones por ejecutivo y mes</div>
           <span className="text-[11px] text-brand-muted">Toca un ejecutivo para ver sus marcas, industrias y países</span>
@@ -133,7 +133,7 @@ export default function B2bGlobalSummary() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="text-brand-muted text-[11px] font-tech uppercase tracking-wide">
+              <tr className="text-brand-muted text-[11px] font-manrope uppercase tracking-wide">
                 <th className="sticky left-0 z-10 bg-brand-panel text-left font-normal px-5 py-2.5 min-w-[180px]">Ejecutivo</th>
                 {months.map((mo) => <th key={mo} className="font-normal px-2 py-2.5 text-center whitespace-nowrap">{monthShort(mo)}</th>)}
                 <th className="font-normal px-3 py-2.5 text-center text-brand-ice">Total</th>
@@ -158,16 +158,16 @@ export default function B2bGlobalSummary() {
                       const v = e.by_month[mo];
                       return (
                         <td key={mo} className="px-1 py-1 text-center">
-                          <span className="block rounded-md py-1.5 font-tech text-xs" title={`${e.name} · ${monthLong(mo)}: ${v}`}
+                          <span className="block rounded-md py-1.5 font-manrope text-xs" title={`${e.name} · ${monthLong(mo)}: ${v}`}
                             style={v ? { background: `rgba(133,0,255,${0.12 + 0.6 * (v / maxCell)})`, color: '#fff' } : { color: 'rgba(170,165,186,.35)' }}>
                             {v || '·'}
                           </span>
                         </td>
                       );
                     })}
-                    <td className="px-3 py-2.5 text-center font-tech font-semibold text-brand-ice">{e.total}</td>
-                    <td className="px-3 py-2.5 text-center font-tech text-brand-muted">{e.avg_per_month}</td>
-                    {t.undated > 0 && <td className="px-3 py-2.5 text-center font-tech text-yellow-300">{e.undated || ''}</td>}
+                    <td className="px-3 py-2.5 text-center font-manrope font-semibold text-brand-ice">{e.total}</td>
+                    <td className="px-3 py-2.5 text-center font-manrope text-brand-muted">{e.avg_per_month}</td>
+                    {t.undated > 0 && <td className="px-3 py-2.5 text-center font-manrope text-yellow-300">{e.undated || ''}</td>}
                   </tr>
                 );
               })}
@@ -181,17 +181,17 @@ export default function B2bGlobalSummary() {
                   <tr className="border-t border-brand-border text-xs text-brand-muted">
                     <td className="sticky left-0 z-10 bg-brand-panel px-5 py-2 italic whitespace-nowrap">Ex miembros del equipo</td>
                     <td colSpan={months.length} className="px-3 py-2 text-[11px]">Reuniones de personas que ya no están en el equipo: no tienen fila, pero suman a los totales y a los repartos.</td>
-                    <td className="px-3 py-2 text-center font-tech">{outsideTeam}</td>
+                    <td className="px-3 py-2 text-center font-manrope">{outsideTeam}</td>
                     <td />
                     {t.undated > 0 && <td />}
                   </tr>
                 )}
                 <tr className="border-t-2 border-brand-border text-xs">
                   <td className="sticky left-0 z-10 bg-brand-panel px-5 py-2.5 font-medium text-brand-muted">Total equipo</td>
-                  {months.map((mo) => <td key={mo} className="px-1 py-2.5 text-center font-tech text-brand-white">{data.month_totals[mo] || '·'}</td>)}
-                  <td className="px-3 py-2.5 text-center font-tech font-semibold text-brand-magenta">{t.meetings}</td>
+                  {months.map((mo) => <td key={mo} className="px-1 py-2.5 text-center font-manrope text-brand-white">{data.month_totals[mo] || '·'}</td>)}
+                  <td className="px-3 py-2.5 text-center font-manrope font-semibold text-brand-magenta">{t.meetings}</td>
                   <td className="px-3 py-2.5" />
-                  {t.undated > 0 && <td className="px-3 py-2.5 text-center font-tech text-yellow-300">{t.undated}</td>}
+                  {t.undated > 0 && <td className="px-3 py-2.5 text-center font-manrope text-yellow-300">{t.undated}</td>}
                 </tr>
               </tfoot>
             )}

@@ -99,7 +99,7 @@ export default function MeetingsByMonthChart({ scheduled = [], realized = [], re
                         <div key={s.key} className="w-6 flex flex-col items-center justify-end h-full group/bar">
                           {value > 0 && (
                             <div
-                              className="text-[11px] font-tech font-bold mb-1.5 px-1.5 py-0.5 rounded-md whitespace-nowrap"
+                              className="text-[11px] font-manrope font-bold mb-1.5 px-1.5 py-0.5 rounded-md whitespace-nowrap"
                               style={{ color: s.solid, background: `${s.solid}22` }}
                             >
                               {value}
@@ -119,7 +119,7 @@ export default function MeetingsByMonthChart({ scheduled = [], realized = [], re
                       );
                     })}
                   </div>
-                  <div className={`flex items-center gap-1 text-xs font-tech font-medium mt-2.5 ${textMuted}`}>
+                  <div className={`flex items-center gap-1 text-xs font-manrope font-medium mt-2.5 ${textMuted}`}>
                     {isPeak && <span title="Mes con más actividad">🏆</span>}
                     {monthLabel(month)}
                   </div>

@@ -133,7 +133,7 @@ export default function DateTimePicker({ value, onChange, className = '', dateOn
         <div
           ref={panelRef}
           style={panelStyle}
-          className="z-[300] overflow-y-auto bg-brand-panel border border-brand-border rounded-xl shadow-2xl p-3"
+          className="z-[300] overflow-y-auto bg-brand-panel border border-brand-border rounded-2xl shadow-2xl p-3"
         >
           <div className="flex items-center justify-between mb-2">
             <button type="button" onClick={() => setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1))} className="p-1 text-brand-muted hover:text-white">
@@ -146,7 +146,7 @@ export default function DateTimePicker({ value, onChange, className = '', dateOn
           </div>
 
           <div className="grid grid-cols-7 gap-1 mb-1">
-            {DAYS.map((d) => <div key={d} className="text-center text-[10px] text-brand-muted font-tech">{d}</div>)}
+            {DAYS.map((d) => <div key={d} className="text-center text-[10px] text-brand-muted font-manrope">{d}</div>)}
           </div>
           <div className="grid grid-cols-7 gap-1 mb-3">
             {cells.map((day, i) => (
@@ -170,7 +170,7 @@ export default function DateTimePicker({ value, onChange, className = '', dateOn
                   type="time"
                   value={time}
                   onChange={(e) => onTimeChange(e.target.value)}
-                  className="flex-1 px-2 py-1.5 rounded bg-brand-bg border border-brand-border text-xs font-tech focus:outline-none"
+                  className="flex-1 px-2 py-1.5 rounded bg-brand-bg border border-brand-border text-xs font-manrope focus:outline-none"
                 />
               </>
             )}

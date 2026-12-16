@@ -253,22 +253,22 @@ export default function Invoicing() {
       {summary && (
         <>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-2">
-            <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth">
+            <div className="bg-brand-panel border border-brand-border rounded-2xl p-4">
               <div className="flex items-center gap-1.5 text-brand-muted text-xs mb-1"><Receipt size={12} /> Facturado (USD)</div>
               <div className="text-lg sm:text-xl font-headline font-semibold whitespace-nowrap">{fmtUsd(summary.total_facturado)}</div>
               <div className="text-[11px] text-brand-muted mt-0.5">{summary.count} factura{summary.count === 1 ? '' : 's'}</div>
             </div>
-            <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth">
+            <div className="bg-brand-panel border border-brand-border rounded-2xl p-4">
               <div className="flex items-center gap-1.5 text-green-300 text-xs mb-1"><CheckCircle2 size={12} /> Cobrado</div>
               <div className="text-lg sm:text-xl font-headline font-semibold whitespace-nowrap text-green-300">{fmtUsd(summary.total_cobrado)}</div>
               <div className="text-[11px] text-brand-muted mt-0.5 flex items-center gap-1"><Percent size={10} /> {summary.collection_rate_pct ?? pct(summary.total_cobrado, summary.total_facturado)}% de lo facturado</div>
             </div>
-            <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth">
+            <div className="bg-brand-panel border border-brand-border rounded-2xl p-4">
               <div className="flex items-center gap-1.5 text-yellow-300 text-xs mb-1"><Clock size={12} /> Por cobrar</div>
               <div className="text-lg sm:text-xl font-headline font-semibold whitespace-nowrap text-yellow-300">{fmtUsd(summary.total_pendiente)}</div>
               <div className="text-[11px] text-brand-muted mt-0.5">pendiente de cobro</div>
             </div>
-            <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth">
+            <div className="bg-brand-panel border border-brand-border rounded-2xl p-4">
               <div className="flex items-center gap-1.5 text-red-300 text-xs mb-1"><AlertTriangle size={12} /> Vencido</div>
               <div className="text-lg sm:text-xl font-headline font-semibold whitespace-nowrap text-red-300">{fmtUsd(summary.total_vencido)}</div>
               <div className="text-[11px] text-brand-muted mt-0.5">{summary.count_overdue || 0} factura{summary.count_overdue === 1 ? '' : 's'} vencida{summary.count_overdue === 1 ? '' : 's'}</div>
@@ -345,7 +345,7 @@ export default function Invoicing() {
       {summary && (summary.by_account?.length > 0 || summary.aging) && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
           {summary.by_account?.length > 0 && (
-            <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth">
+            <div className="bg-brand-panel border border-brand-border rounded-2xl p-4">
               <div className="text-xs font-manrope font-medium text-brand-muted uppercase tracking-wide mb-3">Facturado por empresa</div>
               <div className="space-y-2.5">
                 {summary.by_account.slice(0, 6).map((a) => {
@@ -354,7 +354,7 @@ export default function Invoicing() {
                     <button key={a.name} onClick={() => setAccountFilter(a.name)} className="w-full text-left group">
                       <div className="flex items-center justify-between text-xs mb-1">
                         <span className="text-brand-white group-hover:text-brand-ice transition truncate">{a.name}</span>
-                        <span className="font-tech text-brand-muted flex-shrink-0 ml-2">{fmtUsd(a.facturado)}</span>
+                        <span className="font-manrope text-brand-muted flex-shrink-0 ml-2">{fmtUsd(a.facturado)}</span>
                       </div>
                       <div className="h-1.5 rounded-full bg-brand-bg overflow-hidden">
                         <div className="h-full rounded-full bg-gradient-to-r from-brand-violet to-brand-magenta" style={{ width: `${Math.max((a.facturado / max) * 100, 3)}%` }} />
@@ -366,7 +366,7 @@ export default function Invoicing() {
             </div>
           )}
           {summary.aging && (
-            <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth">
+            <div className="bg-brand-panel border border-brand-border rounded-2xl p-4">
               <div className="text-xs font-manrope font-medium text-brand-muted uppercase tracking-wide mb-3">Antigüedad de cartera (pendiente)</div>
               <div className="space-y-2.5">
                 {[
@@ -382,7 +382,7 @@ export default function Invoicing() {
                     <div key={b.key}>
                       <div className="flex items-center justify-between text-xs mb-1">
                         <span className="text-brand-muted flex items-center gap-1.5"><span className={`w-2 h-2 rounded-full ${b.color}`} /> {b.label}</span>
-                        <span className="font-tech text-brand-white">{fmtUsd(val)}</span>
+                        <span className="font-manrope text-brand-white">{fmtUsd(val)}</span>
                       </div>
                       <div className="h-1.5 rounded-full bg-brand-bg overflow-hidden">
                         <div className={`h-full rounded-full ${b.color}`} style={{ width: `${Math.max((val / total) * 100, val > 0 ? 3 : 0)}%` }} />
@@ -398,7 +398,7 @@ export default function Invoicing() {
 
       {/* Tabla en escritorio, tarjetas en pantallas chicas — la tabla de 10 columnas no
           entra en un celular y quedaba rota (encabezados partidos, texto amontonado). */}
-      <div className="hidden md:block bg-brand-panel border border-brand-border rounded-xl overflow-hidden">
+      <div className="hidden md:block bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-brand-panel/80 text-brand-muted text-left">
             <tr>
@@ -421,7 +421,7 @@ export default function Invoicing() {
                 <td className="px-4 py-3 whitespace-nowrap">
                   <div className="font-medium">{inv.invoice_number || `#${inv.id.slice(0, 8)}`}</div>
                   {inv.source_account && (
-                    <span title={inv.source_account} className="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-tech bg-brand-violet/10 text-brand-ice border border-brand-violet/20 max-w-[9.5rem] truncate align-bottom">{inv.source_account}</span>
+                    <span title={inv.source_account} className="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-manrope bg-brand-violet/10 text-brand-ice border border-brand-violet/20 max-w-[9.5rem] truncate align-bottom">{inv.source_account}</span>
                   )}
                 </td>
                 <td className="px-4 py-3 text-brand-muted min-w-[11rem]" onClick={(e) => editingNameId !== inv.id && e.stopPropagation()}>
@@ -447,22 +447,22 @@ export default function Invoicing() {
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] bg-yellow-500/10 text-yellow-300 border border-yellow-500/20"><Link2 size={10} /> Sin trato</span>
                   )}
                 </td>
-                <td className="px-4 py-3 whitespace-nowrap text-xs font-tech">
+                <td className="px-4 py-3 whitespace-nowrap text-xs font-manrope">
                   <div className="text-brand-muted">Emite {formatDay(inv.issue_date)}</div>
                   <div className="mt-0.5">Vence {formatDay(inv.due_date)}</div>
                   {due && <span className={`inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] ${due.cls}`}>{due.text}</span>}
                 </td>
                 <td className="px-4 py-3 text-right whitespace-nowrap">
-                  <div className="font-tech text-brand-ice text-base">{usd != null ? fmtUsd(usd) : fmtNative(inv.total, inv.currency)}</div>
+                  <div className="font-manrope text-brand-ice text-base">{usd != null ? fmtUsd(usd) : fmtNative(inv.total, inv.currency)}</div>
                   {inv.currency !== 'USD' && (
-                    <div className="text-[10px] text-brand-muted font-tech">{usd != null && fmtNative(inv.total, inv.currency)}{inv.rate_missing && <span className="text-yellow-300">sin tasa de cambio</span>}</div>
+                    <div className="text-[10px] text-brand-muted font-manrope">{usd != null && fmtNative(inv.total, inv.currency)}{inv.rate_missing && <span className="text-yellow-300">sin tasa de cambio</span>}</div>
                   )}
                 </td>
                 <td className="px-4 py-3 min-w-[9rem]">
                   <div className="h-1.5 rounded-full bg-brand-bg overflow-hidden" role="progressbar" aria-valuenow={paidPct} aria-valuemin={0} aria-valuemax={100}>
                     <div className={`h-full rounded-full ${paidPct >= 100 ? 'bg-green-400' : 'bg-gradient-to-r from-brand-violet to-brand-magenta'}`} style={{ width: `${paidPct}%` }} />
                   </div>
-                  <div className="text-[11px] text-brand-muted font-tech mt-1">{paidUsd != null ? fmtUsd(paidUsd) : fmtNative(inv.paid_amount, inv.currency)} · {paidPct}%</div>
+                  <div className="text-[11px] text-brand-muted font-manrope mt-1">{paidUsd != null ? fmtUsd(paidUsd) : fmtNative(inv.paid_amount, inv.currency)} · {paidPct}%</div>
                 </td>
                 <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
                   <div className="flex items-center gap-1.5">
@@ -471,7 +471,7 @@ export default function Invoicing() {
                         type="button"
                         onClick={() => setReminderFor(inv)}
                         title={`Vencida hace ${inv.days_late} d — preparar recordatorio de pago`}
-                        className="flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-tech text-red-300 border border-red-500/30 hover:bg-red-500/15 flex-shrink-0"
+                        className="flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-manrope text-red-300 border border-red-500/30 hover:bg-red-500/15 flex-shrink-0"
                       >
                         <AlertTriangle size={11} /> Recordar
                       </button>
@@ -480,7 +480,7 @@ export default function Invoicing() {
                       value={inv.status}
                       onChange={(e) => changeStatus(inv, e.target.value)}
                       style={{ colorScheme: 'dark' }}
-                      className={`px-2 py-1 rounded-full text-xs font-tech border-0 ${STATUS_COLORS[inv.status]}`}
+                      className={`px-2 py-1 rounded-full text-xs font-manrope border-0 ${STATUS_COLORS[inv.status]}`}
                     >
                       {Object.entries(STATUS_LABELS).map(([k, v]) => <option key={k} value={k} style={{ backgroundColor: '#100E1C', color: '#FBFAFF' }}>{v}</option>)}
                     </select>
@@ -513,7 +513,7 @@ export default function Invoicing() {
       {/* Tarjetas — pantallas chicas */}
       <div className="md:hidden space-y-3">
         {invoices.map((inv) => (
-          <div key={inv.id} className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth" onClick={() => setSelected(inv.id)}>
+          <div key={inv.id} className="bg-brand-panel border border-brand-border rounded-2xl p-4" onClick={() => setSelected(inv.id)}>
             <div className="flex items-start justify-between mb-2">
               <div className="min-w-0">
                 <div className="font-manrope font-medium truncate">{inv.invoice_number || `#${inv.id.slice(0, 8)}`}</div>
@@ -531,12 +531,12 @@ export default function Invoicing() {
             </div>
             {!inv.deals?.title && <span className="inline-flex items-center gap-1 mb-2 mr-1.5 px-2 py-0.5 rounded-md text-[10px] bg-yellow-500/10 text-yellow-300 border border-yellow-500/20"><Link2 size={9} /> Sin trato</span>}
             {inv.source_account && (
-              <span className="inline-block mb-2 px-2 py-0.5 rounded-md text-[10px] font-tech bg-brand-violet/10 text-brand-ice border border-brand-violet/20">
+              <span className="inline-block mb-2 px-2 py-0.5 rounded-md text-[10px] font-manrope bg-brand-violet/10 text-brand-ice border border-brand-violet/20">
                 {inv.source_account}
               </span>
             )}
             <div className="flex items-center justify-between text-sm mb-2">
-              <span className="font-tech text-brand-ice">{usdOf(inv) != null ? fmtUsd(usdOf(inv)) : fmtNative(inv.total, inv.currency)}{inv.currency !== 'USD' && <span className="block text-[10px] text-brand-muted">{fmtNative(inv.total, inv.currency)}</span>}</span>
+              <span className="font-manrope text-brand-ice">{usdOf(inv) != null ? fmtUsd(usdOf(inv)) : fmtNative(inv.total, inv.currency)}{inv.currency !== 'USD' && <span className="block text-[10px] text-brand-muted">{fmtNative(inv.total, inv.currency)}</span>}</span>
               <span className="text-xs text-brand-muted text-right">{paidUsdOf(inv) != null ? fmtUsd(paidUsdOf(inv)) : fmtNative(inv.paid_amount, inv.currency)} cobrado</span>
             </div>
             <div className="flex items-center justify-between" onClick={(e) => e.stopPropagation()}>
@@ -547,7 +547,7 @@ export default function Invoicing() {
                   value={inv.status}
                   onChange={(e) => changeStatus(inv, e.target.value)}
                   style={{ colorScheme: 'dark' }}
-                  className={`px-2 py-1 rounded-full text-[11px] font-tech border-0 ${STATUS_COLORS[inv.status]}`}
+                  className={`px-2 py-1 rounded-full text-[11px] font-manrope border-0 ${STATUS_COLORS[inv.status]}`}
                 >
                   {Object.entries(STATUS_LABELS).map(([k, v]) => <option key={k} value={k} style={{ backgroundColor: '#100E1C', color: '#FBFAFF' }}>{v}</option>)}
                 </select>
@@ -800,7 +800,7 @@ export function InvoiceDetailModal({ invoiceId, onClose, onChanged }) {
                 <label className={labelClass}>Moneda</label>
                 {editing ? (
                   <div className="flex items-center gap-2">
-                    <select value={currencyEdit} onChange={(e) => setCurrencyEdit(e.target.value)} className={`${plainInputClass} font-tech`} style={{ colorScheme: 'dark' }}>
+                    <select value={currencyEdit} onChange={(e) => setCurrencyEdit(e.target.value)} className={`${plainInputClass} font-manrope`} style={{ colorScheme: 'dark' }}>
                       {CURRENCIES.map((c) => <option key={c} value={c} style={{ backgroundColor: '#100E1C', color: '#FBFAFF' }}>{c}</option>)}
                     </select>
                     {currencyEdit !== invoice.currency && (
@@ -808,29 +808,29 @@ export function InvoiceDetailModal({ invoiceId, onClose, onChanged }) {
                     )}
                   </div>
                 ) : (
-                  <div className={`${roClass} font-tech`}>{invoice.currency}</div>
+                  <div className={`${roClass} font-manrope`}>{invoice.currency}</div>
                 )}
               </div>
 
               <div className="grid grid-cols-3 gap-3 text-center pt-1">
                 <div className="bg-brand-bg rounded-lg p-3">
                   <div className="text-xs text-brand-muted mb-1">Total</div>
-                  <div className="font-tech text-brand-white text-sm">{invoice.currency} {Number(invoice.total).toLocaleString()}</div>
+                  <div className="font-manrope text-brand-white text-sm">{invoice.currency} {Number(invoice.total).toLocaleString()}</div>
                 </div>
                 <div className="bg-brand-bg rounded-lg p-3">
                   <div className="text-xs text-brand-muted mb-1">Cobrado</div>
-                  <div className="font-tech text-green-300 text-sm">{invoice.currency} {Number(invoice.paid_amount).toLocaleString()}</div>
+                  <div className="font-manrope text-green-300 text-sm">{invoice.currency} {Number(invoice.paid_amount).toLocaleString()}</div>
                 </div>
                 <div className="bg-brand-bg rounded-lg p-3">
                   <div className="text-xs text-brand-muted mb-1">Pendiente</div>
-                  <div className="font-tech text-yellow-300 text-sm">{invoice.currency} {pending.toLocaleString()}</div>
+                  <div className="font-manrope text-yellow-300 text-sm">{invoice.currency} {pending.toLocaleString()}</div>
                 </div>
               </div>
             </div>
 
             <div className="space-y-5">
               <div>
-                <div className="text-xs font-tech tracking-wide text-brand-muted uppercase mb-3 pb-2 border-b border-brand-border">Detalles</div>
+                <div className="text-xs font-manrope tracking-wide text-brand-muted uppercase mb-3 pb-2 border-b border-brand-border">Detalles</div>
                 <div className="space-y-4">
                   <div>
                     <label className={labelClass}>Estado</label>
@@ -841,7 +841,7 @@ export function InvoiceDetailModal({ invoiceId, onClose, onChanged }) {
                     ) : (
                       <div className="flex items-center gap-1.5">
                         {invoice.overdue && <AlertTriangle size={12} className="text-red-400" />}
-                        <span className={`px-2 py-0.5 rounded-full text-xs font-tech ${STATUS_COLORS[invoice.status]}`}>{STATUS_LABELS[invoice.status]}</span>
+                        <span className={`px-2 py-0.5 rounded-full text-xs font-manrope ${STATUS_COLORS[invoice.status]}`}>{STATUS_LABELS[invoice.status]}</span>
                       </div>
                     )}
                   </div>
@@ -865,7 +865,7 @@ export function InvoiceDetailModal({ invoiceId, onClose, onChanged }) {
               </div>
 
               <div>
-                <div className="text-xs font-tech tracking-wide text-brand-muted uppercase mb-3 pb-2 border-b border-brand-border">Vinculado al CRM</div>
+                <div className="text-xs font-manrope tracking-wide text-brand-muted uppercase mb-3 pb-2 border-b border-brand-border">Vinculado al CRM</div>
                 <div className="space-y-4">
                   <div className="relative" ref={dealBoxRef}>
                     <label className={labelClass}>Trato</label>
@@ -946,7 +946,7 @@ export function InvoiceDetailModal({ invoiceId, onClose, onChanged }) {
                   <div key={li.id} className="flex justify-between items-center text-sm bg-brand-bg rounded-lg px-3 py-2">
                     <span>{li.products?.name || li.description} <span className="text-brand-muted text-xs">x{li.quantity}</span></span>
                     <div className="flex items-center gap-2">
-                      <span className="text-brand-ice font-tech">{invoice.currency} {(li.quantity * li.unit_price).toLocaleString()}</span>
+                      <span className="text-brand-ice font-manrope">{invoice.currency} {(li.quantity * li.unit_price).toLocaleString()}</span>
                       {editing && (
                         <>
                           <button onClick={() => startEditLine(li)} className="text-brand-muted hover:text-brand-ice text-xs">editar</button>
@@ -987,7 +987,7 @@ export function InvoiceDetailModal({ invoiceId, onClose, onChanged }) {
               {(invoice.payments || []).map((p) => (
                 <div key={p.id} className="flex justify-between items-center text-sm bg-brand-bg rounded-lg px-3 py-2">
                   <div>
-                    <span className="text-green-300 font-tech">{invoice.currency} {Number(p.amount).toLocaleString()}</span>
+                    <span className="text-green-300 font-manrope">{invoice.currency} {Number(p.amount).toLocaleString()}</span>
                     {p.method && <span className="text-brand-muted text-xs ml-2">{p.method}</span>}
                     <div className="text-xs text-brand-muted">{new Date(p.paid_at).toLocaleString()} · {p.team_members?.full_name}</div>
                   </div>

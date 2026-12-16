@@ -81,7 +81,7 @@ function FieldRow({ label, value, onClick, title, empty = false, children }) {
 function Kpi({ icon: Icon, label, value, sub, tone = 'text-brand-white' }) {
   return (
     <div className="rounded-xl border border-brand-border bg-brand-panel/50 px-3.5 py-2.5 min-w-0">
-      <div className="flex items-center gap-1.5 text-[10px] font-tech uppercase tracking-wide text-brand-muted mb-1"><Icon size={11} />{label}</div>
+      <div className="flex items-center gap-1.5 text-[10px] font-manrope uppercase tracking-wide text-brand-muted mb-1"><Icon size={11} />{label}</div>
       <div className={`font-headline text-lg font-semibold leading-tight truncate ${tone}`}>{value}</div>
       {sub && <div className="text-[11px] text-brand-muted truncate mt-0.5">{sub}</div>}
     </div>
@@ -797,12 +797,12 @@ export default function DealDetail() {
               </h1>
             )}
             <div className="relative inline-block mt-1">
-              <button onClick={openPipelinePopover} className="flex items-center gap-1 whitespace-nowrap text-xs text-brand-muted hover:text-brand-ice font-tech transition border border-brand-border hover:border-brand-violet rounded-full px-2.5 py-1">
+              <button onClick={openPipelinePopover} className="flex items-center gap-1 whitespace-nowrap text-xs text-brand-muted hover:text-brand-ice font-manrope transition border border-brand-border hover:border-brand-violet rounded-full px-2.5 py-1">
                 {pipeline?.name} {deal.pipeline_stages?.name && <>→ {deal.pipeline_stages.name}</>}
                 <ChevronDown size={12} className="flex-shrink-0" />
               </button>
               {pipelinePopoverOpen && (
-                <div className="absolute z-30 mt-2 w-72 bg-brand-panel border border-brand-border rounded-xl shadow-2xl p-4">
+                <div className="absolute z-30 mt-2 w-72 bg-brand-panel border border-brand-border rounded-2xl shadow-2xl p-4">
                   <label className="block text-xs text-brand-muted mb-1.5">Embudo</label>
                   <select
                     value={pipelineSel || ''}
@@ -853,7 +853,7 @@ export default function DealDetail() {
                 onClick={() => setOwnerEditing((v) => !v)}
                 className="flex items-center gap-2 text-sm hover:bg-brand-bg rounded-lg px-1.5 py-1 -mx-1.5 transition"
               >
-                <div className="w-7 h-7 rounded-full bg-brand-bg border border-brand-border flex items-center justify-center text-[10px] font-tech">
+                <div className="w-7 h-7 rounded-full bg-brand-bg border border-brand-border flex items-center justify-center text-[10px] font-manrope">
                   {initials(deal.team_members?.full_name)}
                 </div>
                 <div className="text-left">
@@ -862,7 +862,7 @@ export default function DealDetail() {
                 </div>
               </button>
               {ownerEditing && (
-                <div className="absolute left-0 mt-1 w-56 bg-brand-panel border border-brand-border rounded-xl shadow-xl z-30 overflow-hidden dropdown-in">
+                <div className="absolute left-0 mt-1 w-56 bg-brand-panel border border-brand-border rounded-2xl shadow-xl z-30 overflow-hidden dropdown-in">
                   <div className="max-h-64 overflow-y-auto py-1">
                     {team.map((m) => (
                       <button
@@ -890,7 +890,7 @@ export default function DealDetail() {
               </>
             ) : (
               <div className="flex items-center gap-2">
-                <span className={`px-3 py-1.5 rounded-full text-xs font-tech ${deal.status === 'ganado' ? 'bg-green-500/15 text-green-300' : 'bg-red-500/15 text-red-300'}`}>
+                <span className={`px-3 py-1.5 rounded-full text-xs font-manrope ${deal.status === 'ganado' ? 'bg-green-500/15 text-green-300' : 'bg-red-500/15 text-red-300'}`}>
                   {deal.status === 'ganado' ? 'Ganado' : `Perdido${deal.lost_reason ? ` — ${deal.lost_reason}` : ''}`}
                 </span>
                 <button onClick={reopenDeal} className="px-3 py-1.5 rounded-lg border border-brand-border text-brand-muted text-xs font-medium hover:text-brand-white hover:border-brand-violet transition">
@@ -903,7 +903,7 @@ export default function DealDetail() {
                 <MoreHorizontal size={16} />
               </button>
               {optionsOpen && (
-                <div className="absolute right-0 mt-1 w-48 bg-brand-panel border border-brand-border rounded-xl shadow-xl z-20 overflow-hidden">
+                <div className="absolute right-0 mt-1 w-48 bg-brand-panel border border-brand-border rounded-2xl shadow-xl z-20 overflow-hidden">
                   <button onClick={deleteDeal} className="w-full text-left px-4 py-2.5 text-sm text-red-300 hover:bg-brand-bg transition">
                     Eliminar trato
                   </button>
@@ -933,7 +933,7 @@ export default function DealDetail() {
                       : 'bg-brand-bg text-brand-muted hover:text-brand-white'
                 }`}
               >
-                <span className="opacity-70 font-tech mr-1">{stageDays[s.id] || 0}d</span>{s.name}
+                <span className="opacity-70 font-manrope mr-1">{stageDays[s.id] || 0}d</span>{s.name}
               </button>
             );
           })}
@@ -982,9 +982,9 @@ export default function DealDetail() {
                       type="number" min="0" autoFocus value={valueEdit}
                       onChange={(e) => setValueEdit(e.target.value)}
                       onKeyDown={(e) => { if (e.key === 'Enter') saveValue(); if (e.key === 'Escape') setValueEditing(false); }}
-                      className={`${inputClass} w-24 font-tech`}
+                      className={`${inputClass} w-24 font-manrope`}
                     />
-                    <select value={currencyEdit} onChange={(e) => setCurrencyEdit(e.target.value)} className={`${inputClass} font-tech`}>
+                    <select value={currencyEdit} onChange={(e) => setCurrencyEdit(e.target.value)} className={`${inputClass} font-manrope`}>
                       {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
                     </select>
                     <button onClick={saveValue} className="text-xs text-brand-ice hover:underline whitespace-nowrap">Guardar</button>
@@ -1004,7 +1004,7 @@ export default function DealDetail() {
 
               {probEditing ? (
                 <div className="flex items-center gap-2">
-                  <input type="number" min="0" max="100" value={probValue} onChange={(e) => setProbValue(e.target.value)} className={`${inputClass} w-16 font-tech`} autoFocus />
+                  <input type="number" min="0" max="100" value={probValue} onChange={(e) => setProbValue(e.target.value)} className={`${inputClass} w-16 font-manrope`} autoFocus />
                   <span className="text-brand-muted text-xs">%</span>
                   <button onClick={saveProbability} className="text-xs text-brand-ice hover:underline">Guardar</button>
                 </div>
@@ -1276,7 +1276,7 @@ export default function DealDetail() {
 
           {visibleCustomFields.length > 0 && (
             <div>
-              <div className="text-xs font-tech uppercase tracking-wide text-brand-muted mb-3">Detalles</div>
+              <div className="text-xs font-manrope uppercase tracking-wide text-brand-muted mb-3">Detalles</div>
               <div className="space-y-2">
                 {visibleCustomFields.map((f) => (
                   <div key={f.field_id} className="flex justify-between items-center text-sm gap-3">
@@ -1316,7 +1316,7 @@ export default function DealDetail() {
                 onClick={() => setTab(t.key)}
                 className={`px-3.5 py-2.5 text-sm -mb-px border-b-2 transition ${tab === t.key ? 'border-brand-violet text-brand-white font-medium' : 'border-transparent text-brand-muted hover:text-brand-white'}`}
               >
-                {t.label}{t.count > 0 && <span className="ml-1.5 text-[10px] font-tech px-1.5 py-0.5 rounded-full bg-brand-bg text-brand-muted">{t.count}</span>}
+                {t.label}{t.count > 0 && <span className="ml-1.5 text-[10px] font-manrope px-1.5 py-0.5 rounded-full bg-brand-bg text-brand-muted">{t.count}</span>}
               </button>
             ))}
           </div>
@@ -1350,9 +1350,9 @@ export default function DealDetail() {
               </form>
               <div className="space-y-2">
                 {activities.filter((a) => a.type === 'nota').map((a) => (
-                  <div key={a.id} className="bg-brand-panel border border-brand-border rounded-lg p-3 text-sm panel-depth">
+                  <div key={a.id} className="bg-brand-panel border border-brand-border rounded-lg p-3 text-sm">
                     <div>{a.summary}</div>
-                    <div className="text-xs text-brand-muted font-tech mt-1">{a.team_members?.full_name} · {new Date(a.occurred_at || a.created_at).toLocaleString()}</div>
+                    <div className="text-xs text-brand-muted font-manrope mt-1">{a.team_members?.full_name} · {new Date(a.occurred_at || a.created_at).toLocaleString()}</div>
                   </div>
                 ))}
                 {activities.filter((a) => a.type === 'nota').length === 0 && <div className="text-brand-muted text-sm">Sin notas todavía.</div>}
@@ -1383,7 +1383,7 @@ export default function DealDetail() {
               <div className="space-y-2">
                 {activities.filter((a) => a.type !== 'nota').map((a) => (
                   editingActivityId === a.id ? (
-                    <div key={a.id} className="bg-brand-panel border border-brand-violet/40 rounded-lg p-3 flex flex-wrap gap-2 items-center panel-depth">
+                    <div key={a.id} className="bg-brand-panel border border-brand-violet/40 rounded-lg p-3 flex flex-wrap gap-2 items-center">
                       <select value={editActivityForm.type} onChange={(e) => setEditActivityForm({ ...editActivityForm, type: e.target.value })} className={inputClass}>
                         {ACTIVITY_TYPES.map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}
                       </select>
@@ -1401,13 +1401,13 @@ export default function DealDetail() {
                       </button>
                     </div>
                   ) : (
-                    <div key={a.id} className="bg-brand-panel border border-brand-border rounded-lg p-3 text-sm flex items-center justify-between panel-depth group">
+                    <div key={a.id} className="bg-brand-panel border border-brand-border rounded-lg p-3 text-sm flex items-center justify-between group">
                       <div>
-                        <span className="text-xs px-1.5 py-0.5 rounded bg-brand-violet/15 text-brand-ice font-tech uppercase mr-2">{a.type}</span>
+                        <span className="text-xs px-1.5 py-0.5 rounded bg-brand-violet/15 text-brand-ice font-manrope uppercase mr-2">{a.type}</span>
                         {a.summary || a.title}
                       </div>
                       <div className="flex items-center gap-3">
-                        <div className="text-xs text-brand-muted font-tech">{a.due_date ? new Date(a.due_date).toLocaleString() : ''}</div>
+                        <div className="text-xs text-brand-muted font-manrope">{a.due_date ? new Date(a.due_date).toLocaleString() : ''}</div>
                         <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition">
                           <button onClick={() => startEditActivity(a)} className="icon-btn p-1 text-brand-muted hover:text-brand-ice" title="Editar">
                             <Pencil size={13} />
@@ -1441,9 +1441,9 @@ export default function DealDetail() {
               ) : (
                 <div className="space-y-2">
                   {bookings.map((b) => (
-                    <div key={b.id} className="bg-brand-panel border border-brand-border rounded-lg p-3 text-sm panel-depth">
+                    <div key={b.id} className="bg-brand-panel border border-brand-border rounded-lg p-3 text-sm">
                       <div className="font-medium">{b.title}</div>
-                      <div className="text-xs text-brand-muted font-tech mt-1">
+                      <div className="text-xs text-brand-muted font-manrope mt-1">
                         {new Date(b.start).toLocaleString()} · {b.status}
                       </div>
                     </div>
@@ -1511,8 +1511,8 @@ export default function DealDetail() {
                   <div key={inv.id} onClick={() => setSelectedInvoiceId(inv.id)} className="flex items-center justify-between bg-brand-panel border border-brand-border rounded-lg p-3 text-sm cursor-pointer row-hover">
                     <span>{inv.invoice_number || `#${inv.id.slice(0, 8)}`}</span>
                     <div className="flex items-center gap-3">
-                      <span className="text-brand-ice font-tech"><Money value={inv.total} currency={inv.currency} locale="en-US" /></span>
-                      <span className={`px-2 py-0.5 rounded-full text-xs font-tech ${inv.overdue ? 'bg-red-500/15 text-red-300' : inv.status === 'pagada' ? 'bg-green-500/15 text-green-300' : 'bg-yellow-500/15 text-yellow-300'}`}>
+                      <span className="text-brand-ice font-manrope"><Money value={inv.total} currency={inv.currency} locale="en-US" /></span>
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-manrope ${inv.overdue ? 'bg-red-500/15 text-red-300' : inv.status === 'pagada' ? 'bg-green-500/15 text-green-300' : 'bg-yellow-500/15 text-yellow-300'}`}>
                         {inv.overdue ? 'Vencida' : inv.status}
                       </span>
                     </div>
@@ -1534,12 +1534,12 @@ export default function DealDetail() {
               </div>
               <div className="space-y-2">
                 {dealFiles.map((f) => (
-                  <div key={f.id} className="flex items-center justify-between bg-brand-panel border border-brand-border rounded-lg p-3 text-sm panel-depth">
+                  <div key={f.id} className="flex items-center justify-between bg-brand-panel border border-brand-border rounded-lg p-3 text-sm">
                     <a href={safeUrl(f.url)} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-brand-ice hover:underline truncate">
                       <Paperclip size={13} className="flex-shrink-0" /> {f.file_name}
                     </a>
                     <div className="flex items-center gap-3 flex-shrink-0">
-                      <span className="text-xs text-brand-muted font-tech">{(f.file_size / 1024).toFixed(0)} KB</span>
+                      <span className="text-xs text-brand-muted font-manrope">{(f.file_size / 1024).toFixed(0)} KB</span>
                       <button onClick={() => removeFile(f.id)} className="text-brand-muted hover:text-red-400 text-xs">×</button>
                     </div>
                   </div>
@@ -1581,7 +1581,7 @@ export default function DealDetail() {
                 )}
                 <div className="space-y-2">
                   {driveFiles.map((f) => (
-                    <div key={f.id} className="flex items-center justify-between bg-brand-panel border border-brand-border rounded-lg p-3 text-sm panel-depth">
+                    <div key={f.id} className="flex items-center justify-between bg-brand-panel border border-brand-border rounded-lg p-3 text-sm">
                       <a href={safeUrl(f.web_view_link)} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-brand-ice hover:underline truncate">
                         {f.icon_link ? <img src={f.icon_link} alt="" className="w-4 h-4 flex-shrink-0" /> : <HardDrive size={13} className="flex-shrink-0" />}
                         {f.name}
@@ -1643,7 +1643,7 @@ export default function DealDetail() {
                   <label key={t.id} className="flex items-center gap-2 text-sm bg-brand-panel border border-brand-border rounded-lg px-3 py-2 cursor-pointer row-hover">
                     <input type="checkbox" onChange={(e) => toggleTaskDone(t.id, e.target.checked)} className="accent-brand-violet" />
                     <span className="flex-1">{t.title}</span>
-                    {t.due_date && <span className="text-xs text-brand-muted font-tech">{new Date(t.due_date).toLocaleDateString()}</span>}
+                    {t.due_date && <span className="text-xs text-brand-muted font-manrope">{new Date(t.due_date).toLocaleDateString()}</span>}
                   </label>
                 ))}
               </div>
@@ -1678,7 +1678,7 @@ export default function DealDetail() {
                       {item.actor && <span className="text-brand-white">{item.actor}</span>}{' '}
                       <span className="text-brand-muted">{item.label}</span>
                     </div>
-                    <div className="text-xs text-brand-muted font-tech">{new Date(item.date).toLocaleString()}</div>
+                    <div className="text-xs text-brand-muted font-manrope">{new Date(item.date).toLocaleString()}</div>
                   </div>
                 </div>
               ))}
@@ -1696,13 +1696,13 @@ export default function DealDetail() {
             <form onSubmit={createInvoiceForDeal} className="space-y-3">
               <div className="grid grid-cols-2 gap-3">
                 <input placeholder="N° de factura (opcional)" value={invoiceForm.invoice_number} onChange={(e) => setInvoiceForm({ ...invoiceForm, invoice_number: e.target.value })} className={inputClass} />
-                <select value={invoiceForm.currency} onChange={(e) => setInvoiceForm({ ...invoiceForm, currency: e.target.value })} className={`${inputClass} font-tech`}>
+                <select value={invoiceForm.currency} onChange={(e) => setInvoiceForm({ ...invoiceForm, currency: e.target.value })} className={`${inputClass} font-manrope`}>
                   {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
                 </select>
               </div>
               <input placeholder={`Descripción (por defecto: ${deal.title})`} value={invoiceForm.description} onChange={(e) => setInvoiceForm({ ...invoiceForm, description: e.target.value })} className={inputClass} />
               <div className="grid grid-cols-2 gap-3">
-                <input type="number" placeholder={`Monto (por defecto: ${deal.value})`} value={invoiceForm.amount} onChange={(e) => setInvoiceForm({ ...invoiceForm, amount: e.target.value })} className={`${inputClass} font-tech`} />
+                <input type="number" placeholder={`Monto (por defecto: ${deal.value})`} value={invoiceForm.amount} onChange={(e) => setInvoiceForm({ ...invoiceForm, amount: e.target.value })} className={`${inputClass} font-manrope`} />
                 <DateTimePicker value={invoiceForm.due_date ? new Date(invoiceForm.due_date).toISOString() : ''} onChange={(v) => setInvoiceForm({ ...invoiceForm, due_date: v ? v.slice(0, 10) : '' })} className="w-full" />
               </div>
               <div className="flex justify-end gap-2 pt-2">

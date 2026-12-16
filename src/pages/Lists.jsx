@@ -102,7 +102,7 @@ export default function Lists() {
         </div>
         <p className="text-brand-muted text-sm mb-6">{contacts ? contacts.length : '…'} contacto{contacts?.length === 1 ? '' : 's'} en esta lista</p>
 
-        <div className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden">
+        <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
           <table className="w-full text-sm">
             <thead className="bg-brand-panel/80 text-brand-muted text-left">
               <tr>
@@ -127,7 +127,7 @@ export default function Lists() {
                   >
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-7 h-7 rounded-full bg-gradient-to-br from-brand-violet to-brand-magenta flex items-center justify-center text-[10px] font-tech font-semibold flex-shrink-0">
+                        <div className="w-7 h-7 rounded-full bg-gradient-to-br from-brand-violet to-brand-magenta flex items-center justify-center text-[10px] font-manrope font-semibold flex-shrink-0">
                           {initials || '?'}
                         </div>
                         {fullName || 'Sin nombre'}
@@ -137,7 +137,7 @@ export default function Lists() {
                     <td className="px-4 py-3 text-brand-muted">{c.email || '—'}</td>
                     <td className="px-4 py-3 text-brand-muted">{c.position || '—'}</td>
                     <td className="px-4 py-3">
-                      <span className={`px-2 py-0.5 rounded-full text-xs font-tech ${STATUS_COLORS[c.status] || 'bg-neutral-600/30 text-brand-muted'}`}>
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-manrope ${STATUS_COLORS[c.status] || 'bg-neutral-600/30 text-brand-muted'}`}>
                         {c.status || 'nuevo'}
                       </span>
                     </td>
@@ -190,7 +190,7 @@ export default function Lists() {
           <div
             key={tag.id}
             onClick={() => openList(tag)}
-            className="relative card-elevated rounded-xl p-4 cursor-pointer stagger-item group"
+            className="relative card-elevated rounded-2xl p-4 cursor-pointer stagger-item group"
             style={{ animationDelay: `${Math.min(i, 20) * 25}ms` }}
           >
             <div className="flex items-center gap-3">

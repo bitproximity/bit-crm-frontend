@@ -30,7 +30,7 @@ function ResponseCard({ r, onAssign, onReview, busy }) {
   const st = r.deal && STATUS[r.deal.status];
   const shown = open ? r.answers : r.answers.slice(0, 3);
   return (
-    <article className={`bg-brand-panel border rounded-2xl panel-depth transition ${r.reviewed ? 'border-brand-border' : 'border-brand-violet/40'}`} aria-label={`Respuesta de ${c.company || c.name}`}>
+    <article className={`bg-brand-panel border rounded-2xl transition ${r.reviewed ? 'border-brand-border' : 'border-brand-violet/40'}`} aria-label={`Respuesta de ${c.company || c.name}`}>
       <div className="p-5">
         <div className="flex items-start gap-3">
           <Logo form={r.form} />
@@ -38,8 +38,8 @@ function ResponseCard({ r, onAssign, onReview, busy }) {
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="font-headline font-semibold text-[15px] truncate">{c.company || c.name}</h3>
               {!r.reviewed
-                ? <span className="text-[10px] font-tech uppercase tracking-wide px-2 py-0.5 rounded-full bg-yellow-500/15 text-yellow-300 border border-yellow-500/30">Por asignar</span>
-                : <span className="text-[10px] font-tech uppercase tracking-wide px-2 py-0.5 rounded-full bg-green-500/10 text-green-300 border border-green-500/25 flex items-center gap-1"><Check size={10} /> Asignada</span>}
+                ? <span className="text-[10px] font-manrope uppercase tracking-wide px-2 py-0.5 rounded-full bg-yellow-500/15 text-yellow-300 border border-yellow-500/30">Por asignar</span>
+                : <span className="text-[10px] font-manrope uppercase tracking-wide px-2 py-0.5 rounded-full bg-green-500/10 text-green-300 border border-green-500/25 flex items-center gap-1"><Check size={10} /> Asignada</span>}
             </div>
             <div className="text-[11px] text-brand-muted mt-0.5">{r.form.name} · {fmt(r.created_at)}</div>
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-brand-muted mt-2">
@@ -68,7 +68,7 @@ function ResponseCard({ r, onAssign, onReview, busy }) {
 
         {/* Trato actual */}
         <div className="mt-4 rounded-xl border border-brand-border bg-brand-bg/40 px-3.5 py-3">
-          <div className="text-[10px] font-tech uppercase tracking-wide text-brand-muted mb-1.5">{r.reviewed ? 'Está en el trato' : r.matched_existing ? 'Se asoció a' : 'El formulario creó el trato'}</div>
+          <div className="text-[10px] font-manrope uppercase tracking-wide text-brand-muted mb-1.5">{r.reviewed ? 'Está en el trato' : r.matched_existing ? 'Se asoció a' : 'El formulario creó el trato'}</div>
           {r.deal ? (
             <div className="flex items-center gap-2 flex-wrap">
               <Link to={`/deals/${r.deal.id}?tab=respuestas`} className="text-sm text-brand-white hover:text-brand-ice font-medium flex items-center gap-1.5"><ExternalLink size={13} /> {r.deal.title}</Link>
@@ -177,15 +177,15 @@ export default function LeadFormInbox() {
       <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="tablist" aria-label="Formulario">
         <button type="button" role="tab" aria-selected={!formId} onClick={() => setFormId('')}
           className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm whitespace-nowrap transition ${!formId ? 'border-brand-violet bg-brand-violet/15 text-white' : 'border-brand-border bg-brand-panel text-brand-muted hover:text-white'}`}>
-          <Inbox size={14} /> Todos {counts.pending > 0 && <span className="text-[10px] font-tech px-1.5 py-0.5 rounded-full bg-yellow-500/20 text-yellow-300">{counts.pending}</span>}
+          <Inbox size={14} /> Todos {counts.pending > 0 && <span className="text-[10px] font-manrope px-1.5 py-0.5 rounded-full bg-yellow-500/20 text-yellow-300">{counts.pending}</span>}
         </button>
         {forms.map((f) => (
           <button key={f.id} type="button" role="tab" aria-selected={formId === f.id} onClick={() => setFormId(f.id)}
             className={`flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-xl border text-sm whitespace-nowrap transition ${formId === f.id ? 'border-brand-violet bg-brand-violet/15 text-white' : 'border-brand-border bg-brand-panel text-brand-muted hover:text-white'}`}>
             <Logo form={f} size="sm" />
             <span className="max-w-[200px] truncate">{f.name}</span>
-            <span className="text-[10px] font-tech text-brand-muted">{f.total}</span>
-            {f.pending > 0 && <span className="text-[10px] font-tech px-1.5 py-0.5 rounded-full bg-yellow-500/20 text-yellow-300">{f.pending}</span>}
+            <span className="text-[10px] font-manrope text-brand-muted">{f.total}</span>
+            {f.pending > 0 && <span className="text-[10px] font-manrope px-1.5 py-0.5 rounded-full bg-yellow-500/20 text-yellow-300">{f.pending}</span>}
           </button>
         ))}
       </div>

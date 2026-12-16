@@ -17,7 +17,7 @@ export default function ActivityHealthPanel() {
         <h2 className="font-headline text-base font-semibold flex items-center gap-2">
           <CalendarX size={16} className="text-red-300" /> Tratos sin actividad al día, por vendedor
         </h2>
-        <span className="text-xs text-brand-muted font-tech">{data.total_pending} de {data.total_open} tratos abiertos</span>
+        <span className="text-xs text-brand-muted font-manrope">{data.total_pending} de {data.total_open} tratos abiertos</span>
       </div>
       <p className="text-xs text-brand-muted mb-4">Sin próxima actividad agendada o con la actividad vencida. Clic en una persona para ver sus tratos en el Pipeline.</p>
       <div className="space-y-2">
@@ -30,7 +30,7 @@ export default function ActivityHealthPanel() {
           >
             <div className="flex items-center justify-between text-sm mb-1">
               <span className="group-hover:text-brand-ice">{r.name}</span>
-              <span className="font-tech text-xs text-brand-muted">
+              <span className="font-manrope text-xs text-brand-muted">
                 <span className={r.pending ? 'text-red-300' : 'text-green-300'}>{r.pending}</span> / {r.open}
                 {r.pending > 0 && ` · ${r.none} sin agendar · ${r.late} vencidas`}
               </span>

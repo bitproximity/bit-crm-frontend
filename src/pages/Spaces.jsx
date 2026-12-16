@@ -129,7 +129,7 @@ export default function Spaces() {
       )}
 
       {showNewSpace && (
-        <form onSubmit={createSpace} className="mb-6 bg-brand-panel border border-brand-border rounded-xl p-4 flex flex-wrap items-center gap-3">
+        <form onSubmit={createSpace} className="mb-6 bg-brand-panel border border-brand-border rounded-2xl p-4 flex flex-wrap items-center gap-3">
           <input
             autoFocus placeholder="Nombre del espacio (ej. Bit Colombia)" required
             value={spaceForm.name} onChange={(e) => setSpaceForm({ ...spaceForm, name: e.target.value })}
@@ -152,7 +152,7 @@ export default function Spaces() {
         {filteredSpaces.map((s, i) => (
           <div
             key={s.id}
-            className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden panel-depth stagger-item"
+            className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden stagger-item"
             style={{ animationDelay: `${Math.min(i, 20) * 30}ms` }}
           >
             <div className="h-[3px] w-full" style={{ background: `linear-gradient(90deg, ${s.color}, ${s.color}22)` }} />
@@ -181,7 +181,7 @@ export default function Spaces() {
                   ) : (
                     <div className="font-manrope font-medium">{s.name}</div>
                   )}
-                  <span className="text-xs text-brand-muted font-tech">{s.project_count} proyecto{s.project_count === 1 ? '' : 's'}</span>
+                  <span className="text-xs text-brand-muted font-manrope">{s.project_count} proyecto{s.project_count === 1 ? '' : 's'}</span>
                 </div>
               </div>
               <div className="opacity-0 group-hover:opacity-100 transition">

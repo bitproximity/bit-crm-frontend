@@ -58,7 +58,7 @@ function Editor({ initial, onCancel, onSaved }) {
         <div className="space-y-2">
           {items.map((it, idx) => (
             <div key={idx} className="flex items-center gap-2">
-              <span className="text-[10px] font-tech text-brand-muted w-5 text-right">{idx + 1}</span>
+              <span className="text-[10px] font-manrope text-brand-muted w-5 text-right">{idx + 1}</span>
               <input
                 value={it.title}
                 onChange={(e) => setItem(idx, { title: e.target.value })}

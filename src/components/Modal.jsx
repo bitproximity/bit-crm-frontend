@@ -66,7 +66,7 @@ export function Drawer({ title, subtitle, icon, onClose, children, footer, width
 export function Field({ label, hint, children, className = '' }) {
   return (
     <div className={className}>
-      {label && <label className="block text-[11px] font-tech uppercase tracking-wide text-brand-muted mb-1.5">{label}</label>}
+      {label && <label className="block text-[11px] font-manrope uppercase tracking-wide text-brand-muted mb-1.5">{label}</label>}
       {children}
       {hint && <p className="text-[11px] text-brand-muted mt-1.5">{hint}</p>}
     </div>

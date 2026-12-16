@@ -305,7 +305,7 @@ export default function Deals() {
       {/* Toolbar: vistas + nuevo trato + conteo + selector de pipeline */}
       <div className="flex items-center justify-between flex-wrap gap-3 mb-5">
         <div className="flex items-center gap-2">
-          <div className="flex bg-brand-panel border border-brand-border rounded-xl p-1">
+          <div className="flex bg-brand-panel border border-brand-border rounded-2xl p-1">
             {VIEW_TABS.map((tab) => (
               <button
                 key={tab.key}
@@ -440,7 +440,7 @@ export default function Deals() {
                         draggable
                         onDragStart={(e) => e.dataTransfer.setData('dealId', deal.id)}
                         onClick={() => navigate(`/deals/${deal.id}`)}
-                        className="relative card-elevated rounded-xl p-3.5 cursor-pointer group overflow-hidden stagger-item hover:border-white/20"
+                        className="relative card-elevated rounded-2xl p-3.5 cursor-pointer group overflow-hidden stagger-item hover:border-white/20"
                         style={{ animationDelay: `${Math.min(i, 20) * 20}ms` }}
                       >
                         {deal.probability >= 70 && (
@@ -530,7 +530,7 @@ export default function Deals() {
 
       {/* ── VISTA LISTA (tabla plana, todos los abiertos) ── */}
       {view === 'list' && (
-        <div className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden">
+        <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
           <table className="w-full text-sm">
             <thead className="bg-brand-panel/80 text-brand-muted text-left">
               <tr>
@@ -598,13 +598,13 @@ export default function Deals() {
         const visible = withRunning.slice(0, flatVisibleCount);
         return (
           <div>
-            <div className="mb-4 bg-brand-panel border border-brand-border rounded-xl p-4 flex items-center justify-between">
+            <div className="mb-4 bg-brand-panel border border-brand-border rounded-2xl p-4 flex items-center justify-between">
               <span className="text-sm text-brand-muted">Valor total del pipeline (mezcla de monedas)</span>
               <span className="text-xl font-headline font-semibold bg-gradient-to-r from-brand-violet to-brand-magenta bg-clip-text text-transparent">
                 ${total.toLocaleString('es-CO')}
               </span>
             </div>
-            <div className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden">
+            <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
               <table className="w-full text-sm">
                 <thead className="bg-brand-panel/80 text-brand-muted text-left">
                   <tr>
@@ -650,7 +650,7 @@ export default function Deals() {
 
       {/* ── VISTA ARCHIVO (ganados/perdidos) ── */}
       {view === 'archive' && (
-        <div className="bg-brand-panel border border-brand-border rounded-xl overflow-hidden">
+        <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
           <div className="flex items-center gap-2 p-3 border-b border-brand-border">
             {[
               { key: 'todos', label: 'Todos' },

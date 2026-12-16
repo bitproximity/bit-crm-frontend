@@ -188,7 +188,7 @@ export default function Metrics() {
       {dashboard && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
           {/* Insights AI Report — valor de deals creados por mes, apilado por pipeline */}
-          <div className="bg-brand-panel border border-brand-border rounded-xl p-5  lg:col-span-2">
+          <div className="bg-brand-panel border border-brand-border rounded-2xl p-5  lg:col-span-2">
             <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-4">
               <TrendingUp size={15} className="text-brand-muted" /> Valor de tratos creados por mes
             </div>
@@ -257,7 +257,7 @@ export default function Metrics() {
           {/* Deal duration */}
           <div
             onClick={() => navigate(dealsListUrl({ status: 'ganado,perdido' }))}
-            className="bg-brand-panel border border-brand-border rounded-xl p-5  flex flex-col cursor-pointer hover:border-brand-violet transition"
+            className="bg-brand-panel border border-brand-border rounded-2xl p-5  flex flex-col cursor-pointer hover:border-brand-violet transition"
           >
             <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-4">
               <Clock size={15} className="text-brand-muted" /> Duración de los tratos
@@ -284,7 +284,7 @@ export default function Metrics() {
           </div>
 
           {/* Deals lost by reasons */}
-          <div className="bg-brand-panel border border-brand-border rounded-xl p-5  lg:col-span-1">
+          <div className="bg-brand-panel border border-brand-border rounded-2xl p-5  lg:col-span-1">
             <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-4">
               <PieChart size={15} className="text-brand-muted" /> Tratos perdidos por motivo
             </div>
@@ -346,7 +346,7 @@ export default function Metrics() {
           {/* Average value of won deals */}
           <div
             onClick={() => navigate(dealsListUrl({ status: 'ganado', closed_year: String(new Date().getFullYear()) }))}
-            className="bg-brand-panel border border-brand-border rounded-xl p-5  flex flex-col cursor-pointer hover:border-brand-violet transition"
+            className="bg-brand-panel border border-brand-border rounded-2xl p-5  flex flex-col cursor-pointer hover:border-brand-violet transition"
           >
             <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-4">
               <DollarSign size={15} className="text-brand-muted" /> Valor promedio de tratos ganados
@@ -393,7 +393,7 @@ export default function Metrics() {
               de "Ventas por país" de arriba. Más confiable porque es la entidad real que
               factura, cargada a mano, no una aproximación por empresa/pipeline. */}
           {dashboard.sales_by_facturacion.length > 0 && (
-            <div className="bg-brand-panel border border-brand-border rounded-xl p-5  lg:col-span-2">
+            <div className="bg-brand-panel border border-brand-border rounded-2xl p-5  lg:col-span-2">
               <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-1">
                 <Globe size={15} className="text-brand-muted" /> Ventas por facturación (histórico)
               </div>
@@ -422,7 +422,7 @@ export default function Metrics() {
           )}
 
           {/* Deals won over time */}
-          <div className="bg-brand-panel border border-brand-border rounded-xl p-5  lg:col-span-2">
+          <div className="bg-brand-panel border border-brand-border rounded-2xl p-5  lg:col-span-2">
             <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-4">
               <TrendingUp size={15} className="text-brand-muted" /> Tratos ganados a lo largo del tiempo
             </div>
@@ -470,7 +470,7 @@ export default function Metrics() {
           así que "Ganado" es la suma de lo vendido como recurrente asumiendo que sigue
           activo, no un MRR verificado mes a mes. */}
       {dashboard && (
-      <div className="bg-brand-panel border border-brand-border rounded-xl p-5  mb-6">
+      <div className="bg-brand-panel border border-brand-border rounded-2xl p-5  mb-6">
         <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-1">
           <DollarSign size={15} className="text-brand-muted" /> MRR / ARR
         </div>
@@ -534,7 +534,7 @@ export default function Metrics() {
         const rows = dashboard.product_insights;
         const maxWon = Math.max(1, ...rows.map((r) => r.won_value_usd));
         return (
-          <div className="bg-brand-panel border border-brand-border rounded-xl p-5  mb-6">
+          <div className="bg-brand-panel border border-brand-border rounded-2xl p-5  mb-6">
             <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-1">
               <Package2 size={15} className="text-brand-muted" /> Ventas por producto
             </div>
@@ -579,7 +579,7 @@ export default function Metrics() {
           elegido arriba (ej. Bit WiFi) da el ranking real de qué se vende más; con
           "Todos los pipelines" mezcla hardware de líneas de negocio distintas. */}
       {dashboard && dashboard.hardware_insights.length > 0 && (
-      <div className="bg-brand-panel border border-brand-border rounded-xl p-5  mb-6">
+      <div className="bg-brand-panel border border-brand-border rounded-2xl p-5  mb-6">
         <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-1">
           <Package2 size={15} className="text-brand-muted" /> Hardware
         </div>
@@ -682,7 +682,7 @@ export default function Metrics() {
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5 ">
+        <div className="bg-brand-panel border border-brand-border rounded-2xl p-5 ">
           <div className="flex items-center gap-1.5 text-brand-muted text-sm mb-1"><Percent size={13} /> Win rate</div>
           <div className="text-2xl font-headline font-semibold bg-gradient-to-r from-brand-violet to-brand-magenta bg-clip-text text-transparent">
             {metrics.win_rate_pct !== null ? `${metrics.win_rate_pct}%` : '—'}
@@ -691,7 +691,7 @@ export default function Metrics() {
             {metrics.won_count} ganados / {metrics.lost_count} perdidos
           </div>
         </div>
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5  md:col-span-2">
+        <div className="bg-brand-panel border border-brand-border rounded-2xl p-5  md:col-span-2">
           <div className="flex items-center gap-1.5 text-brand-muted text-sm mb-2"><TrendingUp size={13} /> Forecast (próximos 3 meses, USD)</div>
           <div className="flex gap-4">
             {forecast.months.map((m) => (
@@ -707,7 +707,7 @@ export default function Metrics() {
 
       {/* Embudo de conversión */}
       {funnel && (
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5  mb-4">
+        <div className="bg-brand-panel border border-brand-border rounded-2xl p-5  mb-4">
           <div className="font-manrope font-medium mb-1 flex items-center gap-2"><Filter size={15} /> Embudo de conversión</div>
           <div className="text-xs text-brand-muted font-manrope mb-4">{funnel.total_deals} deals totales en este pipeline</div>
           <div className="flex items-end gap-2 h-40">
@@ -728,7 +728,7 @@ export default function Metrics() {
 
       {/* Velocidad por etapa */}
       {velocity && (
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5  mb-4">
+        <div className="bg-brand-panel border border-brand-border rounded-2xl p-5  mb-4">
           <div className="font-manrope font-medium mb-4 flex items-center gap-2"><Gauge size={15} /> Velocidad por etapa (días promedio)</div>
           {velocity.velocity.map((v) => (
             <Bar key={v.stage_id} label={`${v.stage} (${v.sample_size} deals)`} value={v.avg_days} max={maxVelocity} suffix="d" />
@@ -737,7 +737,7 @@ export default function Metrics() {
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5 ">
+        <div className="bg-brand-panel border border-brand-border rounded-2xl p-5 ">
           <div className="font-manrope font-medium mb-4 flex items-center gap-2"><Package2 size={15} /> Pipeline por etapa (valor)</div>
           {metrics.deals_by_stage.map((s) => (
             <Bar key={s.stage} label={s.stage} value={s.value} max={maxStageValue} prefix="$" />
@@ -747,7 +747,7 @@ export default function Metrics() {
           )}
         </div>
 
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5 ">
+        <div className="bg-brand-panel border border-brand-border rounded-2xl p-5 ">
           <div className="font-manrope font-medium mb-4 flex items-center gap-2"><ListChecks size={15} /> Tareas por estado</div>
           {/* Se muestran los 4 estados posibles siempre, no solo los que ya tienen tareas —
               antes con pocos datos (ej. solo "pendiente" y "bloqueada") esta tarjeta quedaba
@@ -760,7 +760,7 @@ export default function Metrics() {
 
       {/* Avance de proyectos activos — ya lo calculaba el backend pero nunca se mostraba */}
       {metrics.project_progress.length > 0 && (
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5  mb-4">
+        <div className="bg-brand-panel border border-brand-border rounded-2xl p-5  mb-4">
           <div className="font-manrope font-medium mb-1 flex items-center gap-2"><Briefcase size={15} /> Avance de proyectos activos</div>
           <p className="text-xs text-brand-muted mb-4">{metrics.project_progress.length} proyectos activos, % de tareas completadas. Los más atrasados primero.</p>
           <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
@@ -786,7 +786,7 @@ export default function Metrics() {
 
       {/* Reuniones agendadas */}
       {meetings && (
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5  mb-4">
+        <div className="bg-brand-panel border border-brand-border rounded-2xl p-5  mb-4">
           <div className="flex items-center justify-between mb-1">
             <div className="font-manrope font-medium flex items-center gap-2"><Users size={15} /> Reuniones agendadas (últimas 8 semanas)</div>
             <div className="text-2xl font-headline font-semibold bg-gradient-to-r from-brand-violet to-brand-magenta bg-clip-text text-transparent">
@@ -848,7 +848,7 @@ export default function Metrics() {
 
       {/* Producto que más se vende — ingresos reales (tratos ganados), por país e industria */}
       {productMetrics && (
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5  mb-4">
+        <div className="bg-brand-panel border border-brand-border rounded-2xl p-5  mb-4">
           <div className="font-manrope font-medium mb-1 flex items-center gap-2"><Trophy size={15} className="text-yellow-400" /> Producto que más se vende</div>
           <div className="text-xs text-brand-muted font-manrope mb-4">Ingresos en USD de tratos ganados con productos asociados</div>
 
@@ -941,7 +941,7 @@ export default function Metrics() {
       )}
 
       {/* Historial / actividad reciente */}
-      <div className="bg-brand-panel border border-brand-border rounded-xl p-5 ">
+      <div className="bg-brand-panel border border-brand-border rounded-2xl p-5 ">
         <div className="font-manrope font-medium mb-4 flex items-center gap-2"><Activity size={15} /> Actividad reciente</div>
         <div className="space-y-2 max-h-96 overflow-y-auto">
           {feed.map((f) => (

@@ -15,7 +15,7 @@ const ESTADOS = {
   duplicada: { label: 'Repetida', cls: 'bg-yellow-500/15 text-yellow-300' },
   error: { label: 'Error', cls: 'bg-red-500/15 text-red-300' },
 };
-const cell = 'w-full px-2 py-1.5 rounded-lg bg-brand-bg border border-brand-border text-xs font-tech focus:outline-none focus:border-brand-violet';
+const cell = 'w-full px-2 py-1.5 rounded-lg bg-brand-bg border border-brand-border text-xs font-manrope focus:outline-none focus:border-brand-violet';
 
 const toBase64 = (file) => new Promise((resolve, reject) => {
   const fr = new FileReader();
@@ -177,7 +177,7 @@ export default function InvoiceImportModal({ onClose, onImported }) {
           {huecos.length > 0 && (
             <div className="flex items-start gap-2 rounded-xl border border-brand-border bg-brand-bg/50 px-3.5 py-2.5 text-xs text-brand-muted">
               <Info size={14} className="text-brand-ice mt-0.5 flex-shrink-0" />
-              <span>Faltan números en la secuencia (entre el menor y el mayor de este lote y lo ya cargado): <b className="text-brand-white font-tech">{huecos.join(', ')}</b>. Si deberían existir, súbelos también.</span>
+              <span>Faltan números en la secuencia (entre el menor y el mayor de este lote y lo ya cargado): <b className="text-brand-white font-manrope">{huecos.join(', ')}</b>. Si deberían existir, súbelos también.</span>
             </div>
           )}
           {archivosError.length > 0 && <ErroresArchivos lista={archivosError} />}
@@ -191,7 +191,7 @@ export default function InvoiceImportModal({ onClose, onImported }) {
           <div className="overflow-x-auto rounded-2xl border border-brand-border">
             <table className="w-full text-sm min-w-[980px]">
               <thead>
-                <tr className="text-left text-[10px] font-tech uppercase tracking-wide text-brand-muted border-b border-brand-border bg-brand-bg/40">
+                <tr className="text-left text-[10px] font-manrope uppercase tracking-wide text-brand-muted border-b border-brand-border bg-brand-bg/40">
                   <th className="px-3 py-2.5 w-10" aria-label="Incluir" />
                   <th className="px-2 py-2.5 font-normal">Estado</th>
                   <th className="px-2 py-2.5 font-normal w-28">N.º</th>
@@ -227,7 +227,7 @@ export default function InvoiceImportModal({ onClose, onImported }) {
           <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-green-500/15 flex items-center justify-center"><CheckCircle2 size={28} className="text-green-300" /></div>
           <h3 className="font-headline text-xl font-semibold">{resultado.creadas} {resultado.creadas === 1 ? 'factura importada' : 'facturas importadas'}</h3>
           <p className="text-brand-muted text-sm mt-2">
-            {resultado.total != null && <>Por <span className="text-brand-ice font-tech">{Number(resultado.total).toLocaleString()}</span> en total. </>}
+            {resultado.total != null && <>Por <span className="text-brand-ice font-manrope">{Number(resultado.total).toLocaleString()}</span> en total. </>}
             {resultado.omitidas > 0 && <>{resultado.omitidas} se omitieron (ya existían, repetidas o desmarcadas). </>}
             {resultado.con_empresa != null && <>{resultado.con_empresa} quedaron ligadas a una empresa del CRM.</>}
           </p>
@@ -242,7 +242,7 @@ function ErroresArchivos({ lista }) {
   return (
     <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-300">
       <p className="font-medium mb-1 flex items-center gap-1.5"><X size={12} /> No pude leer {lista.length === 1 ? 'este archivo' : `estos ${lista.length} archivos`}:</p>
-      <ul className="space-y-0.5 list-disc pl-5">{lista.map((a, i) => <li key={i}><span className="font-tech">{a.archivo}</span>: {a.error}</li>)}</ul>
+      <ul className="space-y-0.5 list-disc pl-5">{lista.map((a, i) => <li key={i}><span className="font-manrope">{a.archivo}</span>: {a.error}</li>)}</ul>
     </div>
   );
 }
@@ -253,7 +253,7 @@ function FilaFactura({ r, e, detalles, abierta, bloqueada, onToggle, editar, alS
     <>
       <tr className={`border-b border-brand-border/60 ${r.incluir === false && !bloqueada ? 'opacity-50' : ''}`}>
         <td className="px-3 py-2"><input type="checkbox" aria-label={`Incluir ${r.numero} ${r.cliente}`} disabled={bloqueada} checked={r.incluir !== false && !bloqueada} onChange={(ev) => editar(r.n, 'incluir', ev.target.checked)} /></td>
-        <td className="px-2 py-2"><span className={`text-[10px] font-tech uppercase px-2 py-0.5 rounded-full whitespace-nowrap ${e.cls}`}>{e.label}</span></td>
+        <td className="px-2 py-2"><span className={`text-[10px] font-manrope uppercase px-2 py-0.5 rounded-full whitespace-nowrap ${e.cls}`}>{e.label}</span></td>
         <td className={`px-2 py-2 ${dim}`}><input aria-label="N.º de factura" className={cell} value={r.numero} disabled={bloqueada && r.estado !== 'error'} onChange={(ev) => editar(r.n, 'numero', ev.target.value)} onBlur={alSalir} /></td>
         <td className={`px-2 py-2 ${dim}`}><input aria-label="Cliente" className={cell} value={r.cliente} disabled={bloqueada && r.estado !== 'error'} onChange={(ev) => editar(r.n, 'cliente', ev.target.value)} onBlur={alSalir} /></td>
         <td className={`px-2 py-2 ${dim}`}><input aria-label="Fecha" type="date" className={cell} style={{ colorScheme: 'dark' }} value={r.fecha || ''} disabled={bloqueada && r.estado !== 'error'} onChange={(ev) => editar(r.n, 'fecha', ev.target.value)} onBlur={alSalir} /></td>
@@ -263,7 +263,7 @@ function FilaFactura({ r, e, detalles, abierta, bloqueada, onToggle, editar, alS
             {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </td>
-        <td className="px-2 py-2 text-xs font-tech text-brand-muted whitespace-nowrap">{r.ncf || '—'}</td>
+        <td className="px-2 py-2 text-xs font-manrope text-brand-muted whitespace-nowrap">{r.ncf || '—'}</td>
         <td className="px-2 py-2 text-center"><input type="checkbox" aria-label={`Cobrada ${r.numero}`} disabled={bloqueada} checked={!!r.cobrada} onChange={(ev) => editar(r.n, 'cobrada', ev.target.checked)} /></td>
         <td className="px-2 py-2">
           {detalles.length > 0 ? (
@@ -280,7 +280,7 @@ function FilaFactura({ r, e, detalles, abierta, bloqueada, onToggle, editar, alS
             <ul className="space-y-1 text-xs">
               {(r.errores || []).map((d, i) => <li key={`e${i}`} className="text-red-300 flex gap-1.5"><X size={12} className="mt-0.5 flex-shrink-0" />{d}</li>)}
               {(r.avisos || []).map((d, i) => <li key={`a${i}`} className="text-yellow-200/90 flex gap-1.5"><AlertTriangle size={12} className="mt-0.5 flex-shrink-0" />{d}</li>)}
-              {r.archivo && <li className="text-brand-muted font-tech">Archivo: {r.archivo}</li>}
+              {r.archivo && <li className="text-brand-muted font-manrope">Archivo: {r.archivo}</li>}
             </ul>
           </td>
         </tr>

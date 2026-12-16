@@ -235,7 +235,7 @@ export default function PipelineSelector({ pipelines, pipelineId, onSelect, onPi
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-1 w-72 bg-brand-panel border border-brand-border rounded-xl shadow-xl z-20 overflow-hidden dropdown-in">
+        <div className="absolute right-0 mt-1 w-72 bg-brand-panel border border-brand-border rounded-2xl shadow-xl z-20 overflow-hidden dropdown-in">
           {panel === 'reorder' && (
             <ReorderPanel
               pipelines={visiblePipelines}

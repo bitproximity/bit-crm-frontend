@@ -95,7 +95,7 @@ function CustomFieldsAdmin() {
   };
 
   return (
-    <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth mt-4">
+    <div className="bg-brand-panel border border-brand-border rounded-2xl p-5 mt-4">
       <div className="font-manrope font-medium mb-1">Campos personalizados</div>
       <p className="text-brand-muted text-sm mb-4">
         Define campos extra para cada tipo de registro. Se editan desde el panel de detalle correspondiente.
@@ -106,7 +106,7 @@ function CustomFieldsAdmin() {
           <button
             key={t.key}
             onClick={() => setEntityType(t.key)}
-            className={`px-3 py-1 rounded-lg text-xs font-tech ${entityType === t.key ? 'bg-gradient-to-r from-brand-violet to-brand-magenta' : 'bg-brand-bg text-brand-muted'}`}
+            className={`px-3 py-1 rounded-lg text-xs font-manrope ${entityType === t.key ? 'bg-gradient-to-r from-brand-violet to-brand-magenta' : 'bg-brand-bg text-brand-muted'}`}
           >
             {t.label}
           </button>
@@ -116,7 +116,7 @@ function CustomFieldsAdmin() {
       <div className="space-y-1.5 mb-4">
         {fields.map((f) => (
           <div key={f.id} className="flex justify-between items-center text-sm bg-brand-bg rounded-lg px-3 py-2">
-            <span>{f.label} <span className="text-brand-muted text-xs font-tech ml-2">{f.field_type}</span></span>
+            <span>{f.label} <span className="text-brand-muted text-xs font-manrope ml-2">{f.field_type}</span></span>
             <button onClick={() => remove(f.id)} className="text-brand-muted hover:text-red-400 text-xs">Eliminar</button>
           </div>
         ))}
@@ -134,7 +134,7 @@ function CustomFieldsAdmin() {
         <select
           value={form.field_type}
           onChange={(e) => setForm({ ...form, field_type: e.target.value })}
-          className="px-3 py-2 rounded-lg bg-brand-bg border border-brand-border text-sm font-tech"
+          className="px-3 py-2 rounded-lg bg-brand-bg border border-brand-border text-sm font-manrope"
         >
           <option value="text">Texto</option>
           <option value="number">Número</option>
@@ -306,7 +306,7 @@ function PipelinesAdmin() {
   };
 
   return (
-    <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth mt-4">
+    <div className="bg-brand-panel border border-brand-border rounded-2xl p-5 mt-4">
       <div className="flex items-center justify-between mb-1">
         <div className="font-manrope font-medium">Pipelines</div>
         <div className="flex items-center gap-3">
@@ -376,7 +376,7 @@ function PipelinesAdmin() {
                       <span className="font-medium">{p.name}</span>
                     </button>
                     <div className="flex items-center gap-3 flex-shrink-0">
-                      <span className="text-brand-muted text-xs font-tech bg-brand-panel px-2 py-0.5 rounded-full">{sortedStages.length} etapas</span>
+                      <span className="text-brand-muted text-xs font-manrope bg-brand-panel px-2 py-0.5 rounded-full">{sortedStages.length} etapas</span>
                       <button onClick={() => startEditPipeline(p)} className="icon-btn text-brand-muted hover:text-brand-ice" title="Renombrar">
                         <PencilIcon size={13} />
                       </button>
@@ -562,7 +562,7 @@ function RolePermissionsAdmin() {
   const roles = [...new Set((rows || []).map((r) => r.role))];
 
   return (
-    <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth mt-4">
+    <div className="bg-brand-panel border border-brand-border rounded-2xl p-5 mt-4">
       <div className="font-manrope font-medium mb-1">Permisos por rol</div>
       <p className="text-brand-muted text-sm mb-4">
         Quién puede ver y gestionar cada sección, sin tocar código. Admin siempre tiene acceso total a todo.
@@ -650,7 +650,7 @@ function ExchangeRatesAdmin() {
   };
 
   return (
-    <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth mt-4">
+    <div className="bg-brand-panel border border-brand-border rounded-2xl p-5 mt-4">
       <div className="font-manrope font-medium mb-1">Tipos de cambio</div>
       <p className="text-brand-muted text-sm mb-4">
         A cuánto equivale 1 unidad de cada moneda en USD — se usa para sumar tratos de distintas
@@ -669,7 +669,7 @@ function ExchangeRatesAdmin() {
           const isUsd = currency === 'USD';
           return (
             <div key={currency} className="flex items-center justify-between bg-brand-bg rounded-lg px-3 py-2.5">
-              <span className="font-tech text-sm">{currency}</span>
+              <span className="font-manrope text-sm">{currency}</span>
               {editingCurrency === currency ? (
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-brand-muted">1 {currency} =</span>
@@ -677,7 +677,7 @@ function ExchangeRatesAdmin() {
                     autoFocus type="number" step="any" value={editValue}
                     onChange={(e) => setEditValue(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && save(currency)}
-                    className="w-28 px-2 py-1 rounded bg-brand-panel border border-brand-border text-sm font-tech"
+                    className="w-28 px-2 py-1 rounded bg-brand-panel border border-brand-border text-sm font-manrope"
                   />
                   <span className="text-xs text-brand-muted">USD</span>
                   <button onClick={() => save(currency)} disabled={saving} className="text-xs text-brand-ice hover:underline disabled:opacity-50">Guardar</button>
@@ -687,7 +687,7 @@ function ExchangeRatesAdmin() {
                 <button
                   onClick={() => !isUsd && startEdit(currency, row?.rate_to_usd)}
                   disabled={isUsd}
-                  className={`text-sm font-tech ${isUsd ? 'text-brand-muted cursor-default' : row ? 'text-brand-ice hover:underline' : 'text-yellow-300 hover:underline'}`}
+                  className={`text-sm font-manrope ${isUsd ? 'text-brand-muted cursor-default' : row ? 'text-brand-ice hover:underline' : 'text-yellow-300 hover:underline'}`}
                 >
                   {isUsd ? '1 USD (fijo)' : row ? `1 ${currency} = ${row.rate_to_usd} USD` : 'Sin configurar — click para agregar'}
                 </button>
@@ -708,18 +708,18 @@ function ExchangeRatesAdmin() {
             value={calcAmount}
             onChange={(e) => setCalcAmount(e.target.value)}
             placeholder="Monto"
-            className="flex-1 px-3 py-2 rounded-lg bg-brand-bg border border-brand-border text-sm font-tech"
+            className="flex-1 px-3 py-2 rounded-lg bg-brand-bg border border-brand-border text-sm font-manrope"
           />
           <select
             value={calcCurrency}
             onChange={(e) => setCalcCurrency(e.target.value)}
-            className="px-3 py-2 rounded-lg bg-brand-bg border border-brand-border text-sm font-tech"
+            className="px-3 py-2 rounded-lg bg-brand-bg border border-brand-border text-sm font-manrope"
             style={{ colorScheme: 'dark' }}
           >
             {ALL_CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
           <span className="text-brand-muted text-sm flex-shrink-0">=</span>
-          <div className="flex-1 px-3 py-2 rounded-lg bg-brand-violet/10 border border-brand-violet/20 text-brand-ice text-sm font-tech text-right">
+          <div className="flex-1 px-3 py-2 rounded-lg bg-brand-violet/10 border border-brand-violet/20 text-brand-ice text-sm font-manrope text-right">
             {(() => {
               if (!calcAmount || isNaN(Number(calcAmount))) return '—';
               const rate = calcCurrency === 'USD' ? 1 : rates?.find((r) => r.currency === calcCurrency)?.rate_to_usd;
@@ -859,7 +859,7 @@ function TeamAdmin() {
   };
 
   return (
-    <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth mb-6">
+    <div className="bg-brand-panel border border-brand-border rounded-2xl p-5 mb-6">
       <div className="flex items-center justify-between mb-1">
         <div className="font-manrope font-medium">Equipo y permisos</div>
         <button onClick={() => setShowInvite(!showInvite)} className="text-xs text-brand-ice hover:underline">
@@ -903,7 +903,7 @@ function TeamAdmin() {
           <div key={m.id} className={`px-3 py-2 rounded-lg ${m.active ? 'bg-brand-bg' : 'bg-brand-bg/40'}`}>
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-brand-violet to-brand-magenta flex items-center justify-center text-[10px] font-tech font-bold flex-shrink-0">
+              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-brand-violet to-brand-magenta flex items-center justify-center text-[10px] font-manrope font-bold flex-shrink-0">
                 {(m.full_name || '?').split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase()}
               </div>
               <div className="min-w-0">
@@ -947,7 +947,7 @@ function TeamAdmin() {
           </div>
           {m.active && (
             <div className="flex flex-wrap items-center gap-1.5 mt-2 sm:pl-10">
-              <span className="text-[10px] font-tech uppercase text-brand-muted mr-1">Bloquear:</span>
+              <span className="text-[10px] font-manrope uppercase text-brand-muted mr-1">Bloquear:</span>
               {BLOCKABLE.filter((b) => m.role === 'admin' || b.roles.includes(m.role)).map((b) => {
                 const on = (m.blocked_pages || []).includes(b.key);
                 return (
@@ -1007,7 +1007,7 @@ function McpKeysAdmin() {
   const activeKeys = keys.filter((k) => !k.revoked_at);
 
   return (
-    <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth mt-4">
+    <div className="bg-brand-panel border border-brand-border rounded-2xl p-5 mt-4">
       <div className="flex items-center justify-between mb-1">
         <div className="font-manrope font-medium">Claude / MCP</div>
         <button onClick={() => setShowForm(!showForm)} className="text-xs text-brand-ice hover:underline">
@@ -1022,7 +1022,7 @@ function McpKeysAdmin() {
 
       <div className="mb-4 px-4 py-3 bg-brand-bg border border-brand-border rounded-lg">
         <div className="text-xs text-brand-muted mb-1">URL del servidor MCP:</div>
-        <div className="font-tech text-sm text-brand-ice break-all select-all">{MCP_URL}</div>
+        <div className="font-manrope text-sm text-brand-ice break-all select-all">{MCP_URL}</div>
       </div>
 
       {newKey && (
@@ -1030,7 +1030,7 @@ function McpKeysAdmin() {
           <div className="text-xs text-brand-muted mb-1">
             Copiala ahora — no se vuelve a mostrar completa:
           </div>
-          <div className="font-tech text-sm text-brand-ice break-all select-all">{newKey}</div>
+          <div className="font-manrope text-sm text-brand-ice break-all select-all">{newKey}</div>
           <button onClick={() => setNewKey(null)} className="text-xs text-brand-muted hover:text-brand-white mt-2">
             Ya la copié, cerrar
           </button>
@@ -1056,7 +1056,7 @@ function McpKeysAdmin() {
           <div key={k.id} className="flex justify-between items-center text-sm bg-brand-bg rounded-lg px-3 py-2">
             <div>
               <span>{k.label}</span>
-              <span className="text-brand-muted text-xs font-tech ml-2">····{k.key_preview}</span>
+              <span className="text-brand-muted text-xs font-manrope ml-2">····{k.key_preview}</span>
             </div>
             <div className="flex items-center gap-3">
               <span className="text-brand-muted text-xs">
