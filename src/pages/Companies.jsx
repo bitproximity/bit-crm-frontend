@@ -16,7 +16,7 @@ export function CompanyAvatar({ name, size = 'w-11 h-11 text-sm' }) {
   return (
     <div
       className={`${size} rounded-xl flex items-center justify-center flex-shrink-0 font-headline font-semibold text-white`}
-      style={{ background: `linear-gradient(135deg, ${c}, ${c}88)`, boxShadow: `0 6px 18px -8px ${c}` }}
+      style={{ background: `linear-gradient(135deg, ${c}, ${c}99)` }}
     >
       {initials(name)}
     </div>
@@ -25,7 +25,7 @@ export function CompanyAvatar({ name, size = 'w-11 h-11 text-sm' }) {
 
 function Stat({ icon: Icon, value, label }) {
   return (
-    <div className="flex items-center gap-2 rounded-lg bg-brand-bg/70 border border-brand-border/70 px-2.5 py-1.5 flex-1 min-w-0">
+    <div className="flex items-center gap-2 rounded-xl bg-white/[0.03] border border-brand-border px-3 py-2 flex-1 min-w-0">
       <Icon size={13} className="text-brand-muted flex-shrink-0" />
       <span className="font-manrope text-sm text-brand-white">{value}</span>
       <span className="text-[11px] text-brand-muted truncate">{label}</span>
@@ -185,15 +185,15 @@ export default function Companies() {
             <div
               key={c.id}
               onClick={() => navigate(`/companies/${c.id}`)}
-              className="group relative card-elevated rounded-2xl p-4 cursor-pointer stagger-item flex flex-col"
+              className="group relative card-elevated rounded-2xl p-5 cursor-pointer stagger-item flex flex-col"
               style={{ animationDelay: `${Math.min(i, 20) * 25}ms` }}
             >
               <div className="flex items-start gap-3">
                 <CompanyAvatar name={c.name} />
                 <div className="min-w-0 flex-1">
-                  <div className="font-manrope font-semibold truncate" title={c.name}>{c.name}</div>
+                  <div className="font-headline font-semibold truncate" title={c.name}>{c.name}</div>
                   <div className="flex items-center gap-2 mt-1 flex-wrap">
-                    <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-manrope bg-brand-violet/15 text-brand-ice">{c.industry || 'Sin industria'}</span>
+                    <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-manrope bg-white/[0.06] border border-white/10 text-brand-ice">{c.industry || 'Sin industria'}</span>
                     {c.country && <span className="flex items-center gap-1 text-xs text-brand-muted"><MapPin size={11} />{c.country}</span>}
                   </div>
                 </div>

@@ -100,7 +100,7 @@ export default function Lists() {
             </div>
           )}
         </div>
-        <p className="text-brand-muted text-sm mb-6">{contacts ? contacts.length : '…'} contacto{contacts?.length === 1 ? '' : 's'} en esta lista</p>
+        <p className="text-brand-muted text-sm mb-6 max-w-3xl">{contacts ? contacts.length : '…'} contacto{contacts?.length === 1 ? '' : 's'} en esta lista</p>
 
         <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
           <table className="w-full text-sm">
@@ -185,23 +185,24 @@ export default function Lists() {
 
       {error && <div className="mb-4 px-4 py-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-sm">{error}</div>}
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
         {(tags || []).map((tag, i) => (
           <div
             key={tag.id}
             onClick={() => openList(tag)}
-            className="relative card-elevated rounded-2xl p-4 cursor-pointer stagger-item group"
+            className="relative card-elevated rounded-2xl p-5 cursor-pointer stagger-item group overflow-hidden"
             style={{ animationDelay: `${Math.min(i, 20) * 25}ms` }}
           >
+            <div className="absolute left-0 top-0 bottom-0 w-1" style={{ background: tag.color || '#8500FF' }} />
             <div className="flex items-center gap-3">
               <div
-                className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-105"
                 style={{ background: `linear-gradient(135deg, ${tag.color || '#8500FF'}, ${tag.color || '#E000FF'}99)` }}
               >
                 <List size={18} />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="font-manrope font-medium truncate">{tag.name}</div>
+                <div className="font-headline font-semibold truncate">{tag.name}</div>
                 <div className="flex items-center gap-1.5 text-brand-muted text-xs mt-0.5">
                   <Users size={11} /> {tag.contact_count} contacto{tag.contact_count === 1 ? '' : 's'}
                 </div>
@@ -210,7 +211,7 @@ export default function Lists() {
               <div className="relative flex-shrink-0" onClick={(e) => e.stopPropagation()}>
                 <button
                   onClick={() => setMenuOpenId(menuOpenId === tag.id ? null : tag.id)}
-                  className="icon-btn p-1 rounded-md text-brand-muted opacity-0 group-hover:opacity-100 hover:text-brand-white hover:bg-brand-bg transition"
+                  className="icon-btn p-1 rounded-md text-brand-muted opacity-60 group-hover:opacity-100 hover:text-brand-white hover:bg-brand-bg transition"
                 >
                   <MoreHorizontal size={16} />
                 </button>

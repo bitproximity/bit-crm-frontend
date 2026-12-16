@@ -395,3 +395,36 @@ main h1.font-headline { letter-spacing: -0.02em; }
 /* Cierre visual: etiquetas en texto normal en todo el CRM (sin mayúsculas forzadas) */
 .uppercase { text-transform: none; }
 .tracking-wide, .tracking-wider, .tracking-widest { letter-spacing: 0; }
+
+/* ══ Interacciones al pasar el mouse (hover) en todo el CRM ══════════════ */
+.card-elevated, .cursor-pointer.bg-brand-panel, a.bg-brand-panel, button.bg-brand-panel {
+  transition: transform .2s cubic-bezier(.4,0,.2,1), box-shadow .2s cubic-bezier(.4,0,.2,1), border-color .2s;
+}
+.card-elevated:hover, .cursor-pointer.bg-brand-panel:hover, a.bg-brand-panel:hover, button.bg-brand-panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -12px rgba(0,0,0,.7), 0 0 0 1px rgba(133,0,255,.5);
+}
+/* Botón primario: sube y brilla */
+button.bg-gradient-to-r:not(.bg-clip-text):not(:disabled), a.bg-gradient-to-r:not(.bg-clip-text) {
+  transition: transform .15s ease, box-shadow .2s ease, opacity .2s;
+}
+button.bg-gradient-to-r:not(.bg-clip-text):not(:disabled):hover, a.bg-gradient-to-r:not(.bg-clip-text):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -8px rgba(133,0,255,.65);
+}
+/* Cualquier botón: se hunde un poco al hacer clic */
+button:not(:disabled):active { transform: scale(.98); }
+/* Botones secundarios con borde: sube un pelo */
+button.border:not(.bg-gradient-to-r):not(:disabled):hover { transform: translateY(-1px); }
+/* Filas de tabla clicables: barra de acento a la izquierda */
+tbody tr.cursor-pointer:hover { box-shadow: inset 3px 0 0 #8500FF; }
+/* Íconos de acción y enlaces del menú */
+.icon-btn { transition: transform .15s ease, background .15s ease, color .15s ease; }
+.icon-btn:hover { transform: scale(1.1); }
+nav a svg { transition: transform .2s ease; }
+nav a:hover svg { transform: scale(1.12); }
+nav a { transition: background-color .15s, color .15s, transform .2s; }
+nav a:not([aria-current="page"]):hover { transform: translateX(2px); }
+@media (prefers-reduced-motion: reduce) {
+  .card-elevated:hover, button:active, nav a:hover, nav a:hover svg { transform: none !important; }
+}

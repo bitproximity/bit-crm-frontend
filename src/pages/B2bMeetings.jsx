@@ -6,7 +6,7 @@ import MeetingGoalsPanel from '../components/MeetingGoalsPanel';
 import B2bGlobalSummary from '../components/B2bGlobalSummary';
 import { formatDay, parseDay } from '../lib/dateOnly';
 import { monthLocal } from '../lib/dateOnly';
-import {
+import { Handshake as TitleIcon,
   Users, Plus, Upload, Building2, TrendingUp, Percent, CalendarCheck, CalendarClock, History,
   Link2, Check, Pencil, Trash2, GripVertical, X, ListPlus, CheckCircle2, ChevronDown, MoreHorizontal, Download, RefreshCcw, Target,
 } from 'lucide-react';
@@ -14,6 +14,7 @@ import B2bRecordModal, { INDUSTRY_OPTIONS, COUNTRY_OPTIONS } from '../components
 import MeetingsByMonthChart from '../components/MeetingsByMonthChart';
 import DateTimePicker from '../components/DateTimePicker';
 import { useConfirm } from '../components/ConfirmModal';
+import PageTitle from '../components/PageTitle';
 
 function parseCsv(text) {
   const lines = text.split(/\r?\n/).filter((l) => l.trim());
@@ -322,26 +323,26 @@ export default function B2bMeetings() {
   return (
     <div>
       <div className="flex items-center justify-between mb-1">
-        <h1 className="font-headline text-xl font-semibold">Bit Prospect</h1>
+        <PageTitle icon={TitleIcon}>Bit Prospect</PageTitle>
       </div>
-      <p className="text-brand-muted text-sm mb-4">Panel por marca/cliente: base de datos, reuniones y reporte compartible</p>
+      <p className="text-brand-muted text-sm mb-5">Panel por marca/cliente: base de datos, reuniones y reporte compartible</p>
 
-      <div className="flex gap-1 mb-6 bg-brand-panel border border-brand-border rounded-lg p-1 w-fit">
+      <div className="flex gap-1 mb-6 bg-brand-panel border border-brand-border rounded-xl p-1 w-fit max-w-full overflow-x-auto" role="tablist">
         <button
           onClick={() => setTab('client')}
-          className={`px-3 py-1.5 rounded-md text-xs font-medium transition ${tab === 'client' ? 'bg-brand-violet text-white' : 'text-brand-muted hover:text-brand-white'}`}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap ${tab === 'client' ? 'bg-white/[0.08] text-brand-white' : 'text-brand-muted hover:text-brand-white'}`}
         >
           Por marca/cliente
         </button>
         <button
           onClick={() => setTab('global')}
-          className={`px-3 py-1.5 rounded-md text-xs font-medium transition ${tab === 'global' ? 'bg-brand-violet text-white' : 'text-brand-muted hover:text-brand-white'}`}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap ${tab === 'global' ? 'bg-white/[0.08] text-brand-white' : 'text-brand-muted hover:text-brand-white'}`}
         >
           Resumen global
         </button>
         <button
           onClick={() => setTab('team')}
-          className={`px-3 py-1.5 rounded-md text-xs font-medium transition ${tab === 'team' ? 'bg-brand-violet text-white' : 'text-brand-muted hover:text-brand-white'}`}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap ${tab === 'team' ? 'bg-white/[0.08] text-brand-white' : 'text-brand-muted hover:text-brand-white'}`}
         >
           Equipo y metas
         </button>

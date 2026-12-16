@@ -118,59 +118,54 @@ export default function Products() {
         </div>
       </div>
 
-      <div className="bg-brand-panel border border-brand-border rounded-2xl overflow-hidden">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-left text-[11px] font-manrope uppercase tracking-wide text-brand-muted border-b border-brand-border">
-              <th className="px-4 py-3 font-normal">Nombre</th>
-              <th className="px-4 py-3 font-normal">Tipo</th>
-              <th className="px-4 py-3 font-normal">Facturación</th>
-              <th className="px-4 py-3 font-normal hidden md:table-cell">SKU</th>
-              <th className="px-4 py-3 font-normal text-right">Precio</th>
-              <th className="px-4 py-3 w-20" />
-            </tr>
-          </thead>
-          <tbody>
-            {products === null && (
-              <tr><td colSpan={6} className="px-4 py-10"><div className="skeleton h-5 w-1/3 rounded" /></td></tr>
-            )}
-            {list.map((p) => {
-              const Icon = productIcon(p.name, p.type);
-              const archived = p.active === false;
-              return (
-                <tr key={p.id} className={`group border-b border-brand-border/60 last:border-0 row-hover ${archived ? 'opacity-60' : ''}`}>
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-8 h-8 rounded-lg bg-brand-violet/15 flex items-center justify-center flex-shrink-0"><Icon size={14} className="text-brand-ice" /></div>
-                      <span className="truncate font-medium">{p.name}</span>
-                      {archived && <span className="flex items-center gap-1 text-[10px] font-manrope uppercase px-2 py-0.5 rounded-full bg-brand-muted/15 text-brand-muted"><EyeOff size={10} /> Archivado</span>}
+      {products === null ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          {Array.from({ length: 6 }).map((_, i) => <div key={i} className="skeleton h-40 rounded-2xl" />)}
+        </div>
+      ) : list.length === 0 ? (
+        <div className="text-center py-16 border border-dashed border-brand-border rounded-2xl">
+          <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center"><Package size={22} className="text-brand-ice" /></div>
+          <p className="text-brand-white font-medium">{products.length === 0 ? 'Sin productos todavía' : 'Nada coincide con tu búsqueda'}</p>
+          <p className="text-brand-muted text-sm mt-1">{products.length === 0 ? 'Crea el primero: aparecerá en «Producto» de los tratos.' : 'Prueba con otro nombre o cambia el filtro.'}</p>
+          {products.length === 0 && <button onClick={() => setModal({})} className="mt-4 px-4 py-2 rounded-xl border border-brand-border text-sm hover:border-brand-violet transition">Nuevo producto</button>}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          {list.map((p, i) => {
+            const Icon = productIcon(p.name, p.type);
+            const archived = p.active === false;
+            return (
+              <div
+                key={p.id}
+                className={`group relative card-elevated rounded-2xl p-5 flex flex-col stagger-item ${archived ? 'opacity-60' : ''}`}
+                style={{ animationDelay: `${Math.min(i, 20) * 25}ms` }}
+              >
+                <div className="flex items-start gap-3">
+                  <div className="w-11 h-11 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center flex-shrink-0 transition group-hover:border-brand-violet/50"><Icon size={18} className="text-brand-ice" /></div>
+                  <div className="min-w-0 flex-1">
+                    <div className="font-headline font-semibold truncate" title={p.name}>{p.name}</div>
+                    <div className="flex items-center gap-2 mt-1.5 flex-wrap">
+                      <span className={`text-xs px-2 py-0.5 rounded-full capitalize ${p.type === 'servicio' ? 'bg-brand-ice/10 text-brand-ice' : 'bg-brand-violet/15 text-brand-ice'}`}>{p.type}</span>
+                      {archived && <span className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-white/[0.06] text-brand-muted"><EyeOff size={11} /> Archivado</span>}
                     </div>
-                  </td>
-                  <td className="px-4 py-3"><span className={`text-[10px] font-manrope uppercase px-2 py-0.5 rounded-full ${p.type === 'servicio' ? 'bg-brand-ice/10 text-brand-ice' : 'bg-brand-violet/15 text-brand-ice'}`}>{p.type}</span></td>
-                  <td className="px-4 py-3 text-brand-muted font-manrope text-xs">{BILLING_LABELS[p.billing_frequency] || 'Mensual'}</td>
-                  <td className="px-4 py-3 text-brand-muted font-manrope text-xs hidden md:table-cell">{p.sku || '—'}</td>
-                  <td className="px-4 py-3 text-right text-brand-ice font-manrope whitespace-nowrap"><Money value={p.price} currency={p.currency} locale="en-US" stack /></td>
-                  <td className="px-4 py-3 text-right whitespace-nowrap">
-                    <div className="flex justify-end gap-1 opacity-60 group-hover:opacity-100 transition">
-                      <button onClick={() => { setError(''); setModal({ product: p }); }} className="icon-btn p-1.5 rounded-lg text-brand-muted hover:text-brand-ice hover:bg-brand-bg" title="Editar" aria-label={`Editar ${p.name}`}><Pencil size={14} /></button>
-                      <button onClick={() => remove(p)} className="icon-btn p-1.5 rounded-lg text-brand-muted hover:text-red-400 hover:bg-red-500/10" title="Borrar" aria-label={`Borrar ${p.name}`}><Trash2 size={14} /></button>
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
-            {products !== null && list.length === 0 && (
-              <tr>
-                <td colSpan={6} className="px-4 py-12 text-center">
-                  <p className="text-brand-white font-medium">{products.length === 0 ? 'Sin productos todavía' : 'Nada coincide con tu búsqueda'}</p>
-                  <p className="text-brand-muted text-sm mt-1">{products.length === 0 ? 'Crea el primero: aparecerá en «Producto» de los tratos.' : 'Prueba con otro nombre o cambia el filtro.'}</p>
-                  {products.length === 0 && <button onClick={() => setModal({})} className="mt-4 px-4 py-2 rounded-xl border border-brand-border text-sm hover:border-brand-violet transition">Nuevo producto</button>}
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+                  </div>
+                  <div className="flex gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition flex-shrink-0">
+                    <button onClick={() => { setError(''); setModal({ product: p }); }} className="icon-btn p-1.5 rounded-lg text-brand-muted hover:text-brand-ice hover:bg-brand-bg" title="Editar" aria-label={`Editar ${p.name}`}><Pencil size={14} /></button>
+                    <button onClick={() => remove(p)} className="icon-btn p-1.5 rounded-lg text-brand-muted hover:text-red-400 hover:bg-red-500/10" title="Borrar" aria-label={`Borrar ${p.name}`}><Trash2 size={14} /></button>
+                  </div>
+                </div>
+                <div className="mt-auto pt-5 flex items-end justify-between gap-3">
+                  <div className="text-xs text-brand-muted leading-relaxed">
+                    <div>{BILLING_LABELS[p.billing_frequency] || 'Mensual'}</div>
+                    {p.sku && <div>SKU {p.sku}</div>}
+                  </div>
+                  <div className="text-xl font-headline font-semibold text-brand-white text-right whitespace-nowrap"><Money value={p.price} currency={p.currency} locale="en-US" stack /></div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       {modal && (
         <ProductModal
