@@ -12,7 +12,7 @@ export default function ActivityHealthPanel() {
   if (!data || !data.rows?.length) return null;
   const max = Math.max(...data.rows.map((r) => r.pending), 1);
   return (
-    <div className="rounded-2xl border border-brand-border bg-brand-panel p-5 mb-6">
+    <div className="rounded-2xl border border-brand-border bg-brand-panel p-5">
       <div className="flex items-center justify-between mb-1 flex-wrap gap-2">
         <h2 className="font-headline text-base font-semibold flex items-center gap-2">
           <CalendarX size={16} className="text-red-300" /> Tratos sin actividad al día, por vendedor

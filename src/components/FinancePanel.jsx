@@ -9,9 +9,9 @@ import { fmtUsd, agoFrom } from '../lib/money';
 
 function Card({ icon: Icon, label, value, sub, tone = 'text-brand-white', to }) {
   const body = (
-    <div className="bg-brand-panel border border-brand-border rounded-xl p-4 panel-depth h-full hover:border-brand-violet/60 transition">
-      <div className="flex items-center gap-1.5 text-brand-muted text-xs mb-1"><Icon size={12} /> {label}</div>
-      <div className={`text-xl font-headline font-semibold ${tone}`}>{value}</div>
+    <div className="bg-brand-panel border border-brand-border rounded-2xl p-4 sm:p-5 h-full hover:border-white/20 transition">
+      <div className="flex items-center gap-1.5 text-brand-muted text-sm mb-2"><Icon size={14} /> {label}</div>
+      <div className={`text-xl sm:text-2xl font-headline font-semibold tracking-tight ${tone}`}>{value}</div>
       {sub && <div className="text-[11px] text-brand-muted mt-0.5">{sub}</div>}
     </div>
   );
@@ -50,12 +50,12 @@ export function FinanceStrip({ refreshSignal = 0 }) {
   const { data: f, error, forbidden, refreshNow } = useFinance({ refreshSignal });
   if (forbidden) return null;
   if (error && !f) return <Unavailable error={error} onRetry={refreshNow} />;
-  if (!f) return <div className="mb-6 h-28 rounded-xl bg-brand-panel border border-brand-border animate-pulse" aria-label="Cargando finanzas" />;
+  if (!f) return <div className="h-28 rounded-2xl bg-brand-panel border border-brand-border animate-pulse" aria-label="Cargando finanzas" />;
   const lead = f.leaders; const slow = f.slowest_payers[0]; const rec = f.reconciliation;
   return (
-    <section aria-label="Finanzas" className="mb-6">
+    <section aria-label="Finanzas">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h2 className="font-headline text-sm font-semibold text-brand-muted uppercase tracking-wide">Negocio en USD</h2>
+        <h2 className="font-headline text-sm font-semibold text-brand-white/90">Negocio en USD</h2>
       </div>
       <Cards f={f} />
       <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-brand-muted">
