@@ -299,7 +299,7 @@ export default function Contacts() {
                   <td className="px-3 sm:px-4 py-3 max-w-[11rem] sm:max-w-none">
                     <div className="flex items-center gap-2.5">
                       <div
-                        className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-tech font-bold flex-shrink-0 text-white"
+                        className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-manrope font-bold flex-shrink-0 text-white"
                         style={{ background: `linear-gradient(135deg, ${colorForName(fullName)}, ${colorForName(fullName)}99)` }}
                       >
                         {nameInitials(fullName)}
@@ -329,7 +329,7 @@ export default function Contacts() {
                     ) : '—'}
                   </td>
                   <td className="px-4 py-3 hidden md:table-cell">
-                    <span className={`px-2 py-0.5 rounded-full text-xs font-tech ${STATUS_COLORS[c.status] || 'bg-neutral-600/30 text-brand-muted'}`}>
+                    <span className={`px-2 py-0.5 rounded-full text-xs font-manrope ${STATUS_COLORS[c.status] || 'bg-neutral-600/30 text-brand-muted'}`}>
                       {c.status || 'sin estado'}
                     </span>
                   </td>
@@ -376,7 +376,7 @@ export default function Contacts() {
             >
               <ChevronLeft size={15} />
             </button>
-            <span className="text-brand-muted font-tech text-xs px-2">Página {page} de {totalPages}</span>
+            <span className="text-brand-muted font-manrope text-xs px-2">Página {page} de {totalPages}</span>
             <button
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page >= totalPages}

@@ -16,7 +16,7 @@ function Bar({ label, value, max, suffix = '', prefix = '' }) {
   const pct = max ? Math.max(Math.round((value / max) * 100), value > 0 ? 2 : 0) : 0;
   return (
     <div className="mb-3">
-      <div className="flex justify-between text-xs text-brand-muted font-tech mb-1">
+      <div className="flex justify-between text-xs text-brand-muted font-manrope mb-1">
         <span>{label}</span>
         <span>{prefix}{value.toLocaleString()}{suffix}</span>
       </div>
@@ -188,7 +188,7 @@ export default function Metrics() {
       {dashboard && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
           {/* Insights AI Report — valor de deals creados por mes, apilado por pipeline */}
-          <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth lg:col-span-2">
+          <div className="bg-brand-panel border border-brand-border rounded-xl p-5  lg:col-span-2">
             <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-4">
               <TrendingUp size={15} className="text-brand-muted" /> Valor de tratos creados por mes
             </div>
@@ -214,7 +214,7 @@ export default function Metrics() {
                         className={`flex-1 flex flex-col items-center justify-end h-full group relative ${m.total > 0 ? 'cursor-pointer' : ''}`}
                       >
                         {m.total > 0 && (
-                          <div className="text-[10px] text-brand-muted font-tech mb-1 group-hover:text-brand-ice transition">${(m.total / 1000).toFixed(1)}K</div>
+                          <div className="text-[10px] text-brand-muted font-manrope mb-1 group-hover:text-brand-ice transition">${(m.total / 1000).toFixed(1)}K</div>
                         )}
                         <div
                           className={`w-full flex flex-col-reverse rounded-t-md overflow-hidden transition ${m.total > 0 ? 'group-hover:opacity-80' : ''} ${m.is_current_month ? 'outline outline-1 outline-brand-ice/40' : ''}`}
@@ -233,7 +233,7 @@ export default function Metrics() {
                   </div>
                   <div className="flex justify-between mt-2">
                     {visibleMonths.map((m) => (
-                      <div key={m.month} className={`flex-1 text-center text-[10px] font-tech ${m.is_current_month ? 'text-brand-ice' : 'text-brand-muted'}`}>
+                      <div key={m.month} className={`flex-1 text-center text-[10px] font-manrope ${m.is_current_month ? 'text-brand-ice' : 'text-brand-muted'}`}>
                         {m.label}{m.is_current_month ? ' •' : ''}
                       </div>
                     ))}
@@ -257,7 +257,7 @@ export default function Metrics() {
           {/* Deal duration */}
           <div
             onClick={() => navigate(dealsListUrl({ status: 'ganado,perdido' }))}
-            className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth flex flex-col cursor-pointer hover:border-brand-violet transition"
+            className="bg-brand-panel border border-brand-border rounded-xl p-5  flex flex-col cursor-pointer hover:border-brand-violet transition"
           >
             <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-4">
               <Clock size={15} className="text-brand-muted" /> Duración de los tratos
@@ -284,7 +284,7 @@ export default function Metrics() {
           </div>
 
           {/* Deals lost by reasons */}
-          <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth lg:col-span-1">
+          <div className="bg-brand-panel border border-brand-border rounded-xl p-5  lg:col-span-1">
             <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-4">
               <PieChart size={15} className="text-brand-muted" /> Tratos perdidos por motivo
             </div>
@@ -312,23 +312,23 @@ export default function Metrics() {
                       >
                         <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: colorForName(r.reason) }} />
                         <span className="text-brand-muted truncate">{r.reason}</span>
-                        <span className="text-brand-white font-tech flex-shrink-0">{r.count}</span>
+                        <span className="text-brand-white font-manrope flex-shrink-0">{r.count}</span>
                       </div>
                     ))}
                   </div>
                 </div>
               );
             })()}
-            <div className="text-xs text-brand-muted font-tech mt-3">{dashboard.lost_total} tratos perdidos en total</div>
+            <div className="text-xs text-brand-muted font-manrope mt-3">{dashboard.lost_total} tratos perdidos en total</div>
             {dashboard.deals_lost_by_stage?.length > 0 && (
               <div className="mt-5 pt-4 border-t border-brand-border">
-                <div className="text-xs text-brand-muted font-tech uppercase mb-3">En qué etapa se pierden</div>
+                <div className="text-xs text-brand-muted font-manrope uppercase mb-3">En qué etapa se pierden</div>
                 <div className="space-y-2.5">
                   {dashboard.deals_lost_by_stage.map((st) => (
                     <div key={st.stage}>
                       <div className="flex items-center justify-between text-sm mb-1">
                         <span>{st.stage}</span>
-                        <span className="font-tech text-brand-muted">{st.count} · {st.pct}%</span>
+                        <span className="font-manrope text-brand-muted">{st.count} · {st.pct}%</span>
                       </div>
                       <div className="h-1.5 rounded-full bg-brand-bg overflow-hidden mb-1">
                         <div className="h-full bg-gradient-to-r from-red-500/70 to-brand-magenta rounded-full" style={{ width: `${st.pct}%` }} />
@@ -346,13 +346,13 @@ export default function Metrics() {
           {/* Average value of won deals */}
           <div
             onClick={() => navigate(dealsListUrl({ status: 'ganado', closed_year: String(new Date().getFullYear()) }))}
-            className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth flex flex-col cursor-pointer hover:border-brand-violet transition"
+            className="bg-brand-panel border border-brand-border rounded-xl p-5  flex flex-col cursor-pointer hover:border-brand-violet transition"
           >
             <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-4">
               <DollarSign size={15} className="text-brand-muted" /> Valor promedio de tratos ganados
             </div>
             {dashboard.won_avg_value.pct_change !== null && (
-              <div className={`text-sm font-tech mb-1 ${dashboard.won_avg_value.pct_change >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+              <div className={`text-sm font-manrope mb-1 ${dashboard.won_avg_value.pct_change >= 0 ? 'text-green-400' : 'text-red-400'}`}>
                 {dashboard.won_avg_value.pct_change >= 0 ? '▲' : '▼'} {Math.abs(dashboard.won_avg_value.pct_change)}%
               </div>
             )}
@@ -374,7 +374,7 @@ export default function Metrics() {
                     >
                       <div className="flex justify-between text-xs mb-1">
                         <span className={`${i === 0 ? 'text-brand-white' : 'text-brand-muted'} group-hover:text-brand-ice transition`}>{i === 0 ? '🏆 ' : ''}{c.name}</span>
-                        <span className="text-brand-ice font-tech">${c.value_usd.toLocaleString()}</span>
+                        <span className="text-brand-ice font-manrope">${c.value_usd.toLocaleString()}</span>
                       </div>
                       <div className="h-1.5 rounded-full bg-brand-bg overflow-hidden">
                         <div
@@ -393,7 +393,7 @@ export default function Metrics() {
               de "Ventas por país" de arriba. Más confiable porque es la entidad real que
               factura, cargada a mano, no una aproximación por empresa/pipeline. */}
           {dashboard.sales_by_facturacion.length > 0 && (
-            <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth lg:col-span-2">
+            <div className="bg-brand-panel border border-brand-border rounded-xl p-5  lg:col-span-2">
               <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-1">
                 <Globe size={15} className="text-brand-muted" /> Ventas por facturación (histórico)
               </div>
@@ -407,7 +407,7 @@ export default function Metrics() {
                   >
                     <div className="flex justify-between text-xs mb-1">
                       <span className={`${i === 0 ? 'text-brand-white' : 'text-brand-muted'} group-hover:text-brand-ice transition`}>{i === 0 ? '🏆 ' : ''}{c.name}</span>
-                      <span className="text-brand-ice font-tech">${c.value_usd.toLocaleString()}</span>
+                      <span className="text-brand-ice font-manrope">${c.value_usd.toLocaleString()}</span>
                     </div>
                     <div className="h-1.5 rounded-full bg-brand-bg overflow-hidden">
                       <div
@@ -422,7 +422,7 @@ export default function Metrics() {
           )}
 
           {/* Deals won over time */}
-          <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth lg:col-span-2">
+          <div className="bg-brand-panel border border-brand-border rounded-xl p-5  lg:col-span-2">
             <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-4">
               <TrendingUp size={15} className="text-brand-muted" /> Tratos ganados a lo largo del tiempo
             </div>
@@ -442,7 +442,7 @@ export default function Metrics() {
                         onClick={() => m.value > 0 && navigate(dealsListUrl({ status: 'ganado', closed_month: m.month }))}
                         className={`flex-1 flex flex-col items-center justify-end h-full group ${m.value > 0 ? 'cursor-pointer' : ''}`}
                       >
-                        {m.value > 0 && <div className="text-[10px] text-brand-muted font-tech mb-1 group-hover:text-brand-ice transition">${(m.value / 1000).toFixed(1)}K</div>}
+                        {m.value > 0 && <div className="text-[10px] text-brand-muted font-manrope mb-1 group-hover:text-brand-ice transition">${(m.value / 1000).toFixed(1)}K</div>}
                         <div
                           className={`w-full bg-gradient-to-t from-brand-violet to-brand-magenta rounded-t-md group-hover:opacity-80 transition ${m.is_current_month ? 'outline outline-1 outline-brand-ice/40' : ''}`}
                           style={{ height: `${Math.max((m.value / max) * 100, m.value > 0 ? 3 : 0)}%` }}
@@ -452,7 +452,7 @@ export default function Metrics() {
                   </div>
                   <div className="flex justify-between mt-2">
                     {visibleMonths.map((m) => (
-                      <div key={m.month} className={`flex-1 text-center text-[10px] font-tech ${m.is_current_month ? 'text-brand-ice' : 'text-brand-muted'}`}>{m.label}</div>
+                      <div key={m.month} className={`flex-1 text-center text-[10px] font-manrope ${m.is_current_month ? 'text-brand-ice' : 'text-brand-muted'}`}>{m.label}</div>
                     ))}
                   </div>
                 </>
@@ -470,7 +470,7 @@ export default function Metrics() {
           así que "Ganado" es la suma de lo vendido como recurrente asumiendo que sigue
           activo, no un MRR verificado mes a mes. */}
       {dashboard && (
-      <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth mb-6">
+      <div className="bg-brand-panel border border-brand-border rounded-xl p-5  mb-6">
         <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-1">
           <DollarSign size={15} className="text-brand-muted" /> MRR / ARR
         </div>
@@ -479,42 +479,42 @@ export default function Metrics() {
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <div className="text-xs text-brand-muted font-tech uppercase mb-2">Activo (ganado sin cancelar)</div>
-            <div className="text-2xl font-headline font-semibold text-green-300">${dashboard.mrr_arr.mrr_won.toLocaleString()}<span className="text-sm text-brand-muted font-tech"> MRR</span></div>
-            <div className="text-sm text-brand-muted font-tech mt-1">${dashboard.mrr_arr.arr_won.toLocaleString()} ARR</div>
+            <div className="text-xs text-brand-muted font-manrope uppercase mb-2">Activo (ganado sin cancelar)</div>
+            <div className="text-2xl font-headline font-semibold text-green-300">${dashboard.mrr_arr.mrr_won.toLocaleString()}<span className="text-sm text-brand-muted font-manrope"> MRR</span></div>
+            <div className="text-sm text-brand-muted font-manrope mt-1">${dashboard.mrr_arr.arr_won.toLocaleString()} ARR</div>
           </div>
           <div>
-            <div className="text-xs text-brand-muted font-tech uppercase mb-2">En pipeline (potencial)</div>
-            <div className="text-2xl font-headline font-semibold text-brand-ice">${dashboard.mrr_arr.mrr_pipeline.toLocaleString()}<span className="text-sm text-brand-muted font-tech"> MRR</span></div>
-            <div className="text-sm text-brand-muted font-tech mt-1">${dashboard.mrr_arr.arr_pipeline.toLocaleString()} ARR</div>
+            <div className="text-xs text-brand-muted font-manrope uppercase mb-2">En pipeline (potencial)</div>
+            <div className="text-2xl font-headline font-semibold text-brand-ice">${dashboard.mrr_arr.mrr_pipeline.toLocaleString()}<span className="text-sm text-brand-muted font-manrope"> MRR</span></div>
+            <div className="text-sm text-brand-muted font-manrope mt-1">${dashboard.mrr_arr.arr_pipeline.toLocaleString()} ARR</div>
           </div>
           <div>
-            <div className="text-xs text-brand-muted font-tech uppercase mb-2">En pipeline (ponderado por probabilidad)</div>
-            <div className="text-2xl font-headline font-semibold">${dashboard.mrr_arr.mrr_pipeline_weighted.toLocaleString()}<span className="text-sm text-brand-muted font-tech"> MRR</span></div>
-            <div className="text-sm text-brand-muted font-tech mt-1">${dashboard.mrr_arr.arr_pipeline_weighted.toLocaleString()} ARR</div>
+            <div className="text-xs text-brand-muted font-manrope uppercase mb-2">En pipeline (ponderado por probabilidad)</div>
+            <div className="text-2xl font-headline font-semibold">${dashboard.mrr_arr.mrr_pipeline_weighted.toLocaleString()}<span className="text-sm text-brand-muted font-manrope"> MRR</span></div>
+            <div className="text-sm text-brand-muted font-manrope mt-1">${dashboard.mrr_arr.arr_pipeline_weighted.toLocaleString()} ARR</div>
           </div>
         </div>
         {dashboard.mrr_arr.churn?.enabled && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-5 pt-4 border-t border-brand-border">
             <div>
-              <div className="text-xs text-brand-muted font-tech uppercase mb-1">Clientes recurrentes activos</div>
+              <div className="text-xs text-brand-muted font-manrope uppercase mb-1">Clientes recurrentes activos</div>
               <div className="text-xl font-headline font-semibold">{dashboard.mrr_arr.churn.active_customers}</div>
             </div>
             <div>
-              <div className="text-xs text-brand-muted font-tech uppercase mb-1">MRR perdido este mes</div>
+              <div className="text-xs text-brand-muted font-manrope uppercase mb-1">MRR perdido este mes</div>
               <div className={`text-xl font-headline font-semibold ${dashboard.mrr_arr.churn.mrr_churned_month > 0 ? 'text-red-300' : ''}`}>
                 ${dashboard.mrr_arr.churn.mrr_churned_month.toLocaleString()}
               </div>
               <div className="text-xs text-brand-muted">{dashboard.mrr_arr.churn.churned_month_count} cancelaciones</div>
             </div>
             <div>
-              <div className="text-xs text-brand-muted font-tech uppercase mb-1">Churn del mes (MRR)</div>
+              <div className="text-xs text-brand-muted font-manrope uppercase mb-1">Churn del mes (MRR)</div>
               <div className={`text-xl font-headline font-semibold ${dashboard.mrr_arr.churn.churn_rate_month_pct >= 3 ? 'text-red-300' : 'text-green-300'}`}>
                 {dashboard.mrr_arr.churn.churn_rate_month_pct}%
               </div>
             </div>
             <div>
-              <div className="text-xs text-brand-muted font-tech uppercase mb-1">MRR perdido histórico</div>
+              <div className="text-xs text-brand-muted font-manrope uppercase mb-1">MRR perdido histórico</div>
               <div className="text-xl font-headline font-semibold text-brand-muted">${dashboard.mrr_arr.churn.mrr_churned_total.toLocaleString()}</div>
               <div className="text-xs text-brand-muted">{dashboard.mrr_arr.churn.churned_total_count} clientes</div>
             </div>
@@ -534,7 +534,7 @@ export default function Metrics() {
         const rows = dashboard.product_insights;
         const maxWon = Math.max(1, ...rows.map((r) => r.won_value_usd));
         return (
-          <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth mb-6">
+          <div className="bg-brand-panel border border-brand-border rounded-xl p-5  mb-6">
             <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-1">
               <Package2 size={15} className="text-brand-muted" /> Ventas por producto
             </div>
@@ -562,10 +562,10 @@ export default function Metrics() {
                           <div className="h-full rounded-full bg-gradient-to-r from-brand-violet to-brand-magenta" style={{ width: `${Math.round((r.won_value_usd / maxWon) * 100)}%` }} />
                         </div>
                       </td>
-                      <td className="py-2 pr-4 text-right text-brand-ice font-tech">${r.won_value_usd.toLocaleString()}<span className="sm:hidden block text-[11px] text-brand-muted">{r.won_count} ganados</span></td>
-                      <td className="py-2 pr-4 text-right text-brand-muted font-tech hidden sm:table-cell">{r.won_count}</td>
-                      <td className="py-2 pr-4 text-right text-brand-muted font-tech">${r.pipeline_value_usd.toLocaleString()}<span className="sm:hidden block text-[11px]">{r.pipeline_count} abiertos</span></td>
-                      <td className="py-2 text-right text-brand-muted font-tech hidden sm:table-cell">{r.pipeline_count}</td>
+                      <td className="py-2 pr-4 text-right text-brand-ice font-manrope">${r.won_value_usd.toLocaleString()}<span className="sm:hidden block text-[11px] text-brand-muted">{r.won_count} ganados</span></td>
+                      <td className="py-2 pr-4 text-right text-brand-muted font-manrope hidden sm:table-cell">{r.won_count}</td>
+                      <td className="py-2 pr-4 text-right text-brand-muted font-manrope">${r.pipeline_value_usd.toLocaleString()}<span className="sm:hidden block text-[11px]">{r.pipeline_count} abiertos</span></td>
+                      <td className="py-2 text-right text-brand-muted font-manrope hidden sm:table-cell">{r.pipeline_count}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -579,7 +579,7 @@ export default function Metrics() {
           elegido arriba (ej. Bit WiFi) da el ranking real de qué se vende más; con
           "Todos los pipelines" mezcla hardware de líneas de negocio distintas. */}
       {dashboard && dashboard.hardware_insights.length > 0 && (
-      <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth mb-6">
+      <div className="bg-brand-panel border border-brand-border rounded-xl p-5  mb-6">
         <div className="flex items-center gap-1.5 text-sm font-manrope font-medium mb-1">
           <Package2 size={15} className="text-brand-muted" /> Hardware
         </div>
@@ -607,10 +607,10 @@ export default function Metrics() {
                   <td className="py-2 pr-4">
                     {i === 0 && h.won_value_usd > 0 ? '🏆 ' : ''}{h.name}
                   </td>
-                  <td className="py-2 pr-4 text-right text-brand-ice font-tech">${h.won_value_usd.toLocaleString()}<span className="sm:hidden block text-[11px] text-brand-muted">{h.won_count} ganados</span></td>
-                  <td className="py-2 pr-4 text-right text-brand-muted font-tech hidden sm:table-cell">{h.won_count}</td>
-                  <td className="py-2 pr-4 text-right text-brand-muted font-tech">${h.pipeline_value_usd.toLocaleString()}<span className="sm:hidden block text-[11px]">{h.pipeline_count} abiertos</span></td>
-                  <td className="py-2 text-right text-brand-muted font-tech hidden sm:table-cell">{h.pipeline_count}</td>
+                  <td className="py-2 pr-4 text-right text-brand-ice font-manrope">${h.won_value_usd.toLocaleString()}<span className="sm:hidden block text-[11px] text-brand-muted">{h.won_count} ganados</span></td>
+                  <td className="py-2 pr-4 text-right text-brand-muted font-manrope hidden sm:table-cell">{h.won_count}</td>
+                  <td className="py-2 pr-4 text-right text-brand-muted font-manrope">${h.pipeline_value_usd.toLocaleString()}<span className="sm:hidden block text-[11px]">{h.pipeline_count} abiertos</span></td>
+                  <td className="py-2 text-right text-brand-muted font-manrope hidden sm:table-cell">{h.pipeline_count}</td>
                 </tr>
               ))}
             </tbody>
@@ -625,7 +625,7 @@ export default function Metrics() {
           plana — más fácil de escanear y con jerarquía visual real para el número que
           importa (MRR ganado). */}
       {dashboard && dashboard.mrr_by_country_pipeline.length > 0 && (
-      <div className="bg-gradient-to-br from-brand-panel to-brand-bg border border-brand-border rounded-2xl p-5 panel-depth mb-6">
+      <div className="bg-gradient-to-br from-brand-panel to-brand-bg border border-brand-border rounded-2xl p-5  mb-6">
         <div className="flex items-center gap-1.5 text-sm font-manrope font-semibold tracking-wide uppercase text-brand-muted mb-1">
           <Globe size={15} className="text-brand-magenta" /> MRR / ARR por país de facturación y pipeline
         </div>
@@ -669,7 +669,7 @@ export default function Metrics() {
 
               <div className="flex items-center justify-between pt-2.5 border-t border-brand-border/60 text-xs">
                 <span className="text-brand-muted">Pipeline potencial</span>
-                <span className="font-tech text-brand-white">${r.mrr_pipeline.toLocaleString()} <span className="text-brand-muted">/ ${r.arr_pipeline.toLocaleString()} ARR</span></span>
+                <span className="font-manrope text-brand-white">${r.mrr_pipeline.toLocaleString()} <span className="text-brand-muted">/ ${r.arr_pipeline.toLocaleString()} ARR</span></span>
               </div>
               {r.country === 'Sin especificar' && (
                 <div className="mt-2 text-[11px] text-yellow-300/80">Clic para ver y completar estos tratos →</div>
@@ -682,23 +682,23 @@ export default function Metrics() {
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth">
+        <div className="bg-brand-panel border border-brand-border rounded-xl p-5 ">
           <div className="flex items-center gap-1.5 text-brand-muted text-sm mb-1"><Percent size={13} /> Win rate</div>
           <div className="text-2xl font-headline font-semibold bg-gradient-to-r from-brand-violet to-brand-magenta bg-clip-text text-transparent">
             {metrics.win_rate_pct !== null ? `${metrics.win_rate_pct}%` : '—'}
           </div>
-          <div className="text-xs text-brand-muted font-tech mt-1">
+          <div className="text-xs text-brand-muted font-manrope mt-1">
             {metrics.won_count} ganados / {metrics.lost_count} perdidos
           </div>
         </div>
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth md:col-span-2">
+        <div className="bg-brand-panel border border-brand-border rounded-xl p-5  md:col-span-2">
           <div className="flex items-center gap-1.5 text-brand-muted text-sm mb-2"><TrendingUp size={13} /> Forecast (próximos 3 meses, USD)</div>
           <div className="flex gap-4">
             {forecast.months.map((m) => (
               <div key={m.month} className="flex-1">
-                <div className="text-xs text-brand-muted font-tech mb-1">{m.month}</div>
-                <div className="text-brand-ice font-tech text-sm">${m.weighted_usd.toLocaleString()}</div>
-                <div className="text-brand-muted font-tech text-xs">de ${m.unweighted_usd.toLocaleString()} total</div>
+                <div className="text-xs text-brand-muted font-manrope mb-1">{m.month}</div>
+                <div className="text-brand-ice font-manrope text-sm">${m.weighted_usd.toLocaleString()}</div>
+                <div className="text-brand-muted font-manrope text-xs">de ${m.unweighted_usd.toLocaleString()} total</div>
               </div>
             ))}
           </div>
@@ -707,19 +707,19 @@ export default function Metrics() {
 
       {/* Embudo de conversión */}
       {funnel && (
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth mb-4">
+        <div className="bg-brand-panel border border-brand-border rounded-xl p-5  mb-4">
           <div className="font-manrope font-medium mb-1 flex items-center gap-2"><Filter size={15} /> Embudo de conversión</div>
-          <div className="text-xs text-brand-muted font-tech mb-4">{funnel.total_deals} deals totales en este pipeline</div>
+          <div className="text-xs text-brand-muted font-manrope mb-4">{funnel.total_deals} deals totales en este pipeline</div>
           <div className="flex items-end gap-2 h-40">
             {funnel.funnel.map((s) => (
               <div key={s.stage_id} className="flex-1 flex flex-col items-center justify-end h-full">
-                <div className="text-xs text-brand-ice font-tech mb-1">{s.pct_of_total}%</div>
+                <div className="text-xs text-brand-ice font-manrope mb-1">{s.pct_of_total}%</div>
                 <div
                   className="w-full bg-gradient-to-t from-brand-violet to-brand-magenta rounded-t-md"
                   style={{ height: `${Math.max(s.pct_of_total, 3)}%` }}
                 />
                 <div className="text-xs text-brand-muted mt-2 text-center">{s.stage}</div>
-                <div className="text-xs text-brand-muted font-tech">{s.deals_reached}</div>
+                <div className="text-xs text-brand-muted font-manrope">{s.deals_reached}</div>
               </div>
             ))}
           </div>
@@ -728,7 +728,7 @@ export default function Metrics() {
 
       {/* Velocidad por etapa */}
       {velocity && (
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth mb-4">
+        <div className="bg-brand-panel border border-brand-border rounded-xl p-5  mb-4">
           <div className="font-manrope font-medium mb-4 flex items-center gap-2"><Gauge size={15} /> Velocidad por etapa (días promedio)</div>
           {velocity.velocity.map((v) => (
             <Bar key={v.stage_id} label={`${v.stage} (${v.sample_size} deals)`} value={v.avg_days} max={maxVelocity} suffix="d" />
@@ -737,7 +737,7 @@ export default function Metrics() {
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth">
+        <div className="bg-brand-panel border border-brand-border rounded-xl p-5 ">
           <div className="font-manrope font-medium mb-4 flex items-center gap-2"><Package2 size={15} /> Pipeline por etapa (valor)</div>
           {metrics.deals_by_stage.map((s) => (
             <Bar key={s.stage} label={s.stage} value={s.value} max={maxStageValue} prefix="$" />
@@ -747,7 +747,7 @@ export default function Metrics() {
           )}
         </div>
 
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth">
+        <div className="bg-brand-panel border border-brand-border rounded-xl p-5 ">
           <div className="font-manrope font-medium mb-4 flex items-center gap-2"><ListChecks size={15} /> Tareas por estado</div>
           {/* Se muestran los 4 estados posibles siempre, no solo los que ya tienen tareas —
               antes con pocos datos (ej. solo "pendiente" y "bloqueada") esta tarjeta quedaba
@@ -760,7 +760,7 @@ export default function Metrics() {
 
       {/* Avance de proyectos activos — ya lo calculaba el backend pero nunca se mostraba */}
       {metrics.project_progress.length > 0 && (
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth mb-4">
+        <div className="bg-brand-panel border border-brand-border rounded-xl p-5  mb-4">
           <div className="font-manrope font-medium mb-1 flex items-center gap-2"><Briefcase size={15} /> Avance de proyectos activos</div>
           <p className="text-xs text-brand-muted mb-4">{metrics.project_progress.length} proyectos activos, % de tareas completadas. Los más atrasados primero.</p>
           <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
@@ -770,7 +770,7 @@ export default function Metrics() {
                 <div key={p.project_id} onClick={() => navigate(`/projects/${p.project_id}`)} className="cursor-pointer group">
                   <div className="flex justify-between text-xs mb-1">
                     <span className="text-brand-muted truncate group-hover:text-brand-white transition">{p.name}</span>
-                    <span className="text-brand-ice font-tech flex-shrink-0 ml-2">{p.completed_tasks}/{p.total_tasks} · {p.progress_pct}%</span>
+                    <span className="text-brand-ice font-manrope flex-shrink-0 ml-2">{p.completed_tasks}/{p.total_tasks} · {p.progress_pct}%</span>
                   </div>
                   <div className="h-1.5 rounded-full bg-brand-bg overflow-hidden">
                     <div
@@ -786,7 +786,7 @@ export default function Metrics() {
 
       {/* Reuniones agendadas */}
       {meetings && (
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth mb-4">
+        <div className="bg-brand-panel border border-brand-border rounded-xl p-5  mb-4">
           <div className="flex items-center justify-between mb-1">
             <div className="font-manrope font-medium flex items-center gap-2"><Users size={15} /> Reuniones agendadas (últimas 8 semanas)</div>
             <div className="text-2xl font-headline font-semibold bg-gradient-to-r from-brand-violet to-brand-magenta bg-clip-text text-transparent">
@@ -796,7 +796,7 @@ export default function Metrics() {
           <p className="text-xs text-brand-muted mb-4">Cruza todas las marcas de Bit Prospect con fecha de reunión cargada.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <div className="text-xs text-brand-muted font-tech mb-2 uppercase">Por semana</div>
+              <div className="text-xs text-brand-muted font-manrope mb-2 uppercase">Por semana</div>
               {meetings.by_week.length > 0 ? (
                 <div className="flex items-end gap-1.5 h-24">
                   {meetings.by_week.map((w) => {
@@ -804,13 +804,13 @@ export default function Metrics() {
                     const d = new Date(`${w.week}T00:00:00`);
                     return (
                       <div key={w.week} className="flex-1 flex flex-col items-center justify-end h-full group">
-                        <div className="text-xs text-brand-ice font-tech mb-1 group-hover:scale-110 transition-transform">{w.count}</div>
+                        <div className="text-xs text-brand-ice font-manrope mb-1 group-hover:scale-110 transition-transform">{w.count}</div>
                         <div
                           className="w-full bg-gradient-to-t from-brand-violet to-brand-magenta rounded-t group-hover:opacity-80 transition"
                           style={{ height: `${Math.max((w.count / max) * 100, 4)}%` }}
                           title={`Semana del ${d.toLocaleDateString()}`}
                         />
-                        <div className="text-[9px] text-brand-muted font-tech mt-1">{d.toLocaleDateString('es', { day: 'numeric', month: 'short' })}</div>
+                        <div className="text-[9px] text-brand-muted font-manrope mt-1">{d.toLocaleDateString('es', { day: 'numeric', month: 'short' })}</div>
                       </div>
                     );
                   })}
@@ -820,7 +820,7 @@ export default function Metrics() {
               )}
             </div>
             <div>
-              <div className="text-xs text-brand-muted font-tech mb-2 uppercase">Por vendedor</div>
+              <div className="text-xs text-brand-muted font-manrope mb-2 uppercase">Por vendedor</div>
               {meetings.by_owner.length > 0 ? (
                 <div className="space-y-2">
                   {meetings.by_owner.map((o) => {
@@ -829,7 +829,7 @@ export default function Metrics() {
                       <div key={o.owner}>
                         <div className="flex justify-between text-xs mb-0.5">
                           <span className="text-brand-muted truncate">{o.owner}</span>
-                          <span className="text-brand-ice font-tech flex-shrink-0 ml-2">{o.count}</span>
+                          <span className="text-brand-ice font-manrope flex-shrink-0 ml-2">{o.count}</span>
                         </div>
                         <div className="h-1.5 rounded-full bg-brand-bg overflow-hidden">
                           <div className="h-full bg-gradient-to-r from-brand-violet to-brand-magenta rounded-full" style={{ width: `${(o.count / max) * 100}%` }} />
@@ -848,9 +848,9 @@ export default function Metrics() {
 
       {/* Producto que más se vende — ingresos reales (tratos ganados), por país e industria */}
       {productMetrics && (
-        <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth mb-4">
+        <div className="bg-brand-panel border border-brand-border rounded-xl p-5  mb-4">
           <div className="font-manrope font-medium mb-1 flex items-center gap-2"><Trophy size={15} className="text-yellow-400" /> Producto que más se vende</div>
-          <div className="text-xs text-brand-muted font-tech mb-4">Ingresos en USD de tratos ganados con productos asociados</div>
+          <div className="text-xs text-brand-muted font-manrope mb-4">Ingresos en USD de tratos ganados con productos asociados</div>
 
           {productMetrics.products.length === 0 ? (
             <div className="text-brand-muted text-sm">Todavía no hay tratos ganados con productos agregados en su detalle.</div>
@@ -864,7 +864,7 @@ export default function Metrics() {
                     <div className="font-headline text-lg font-semibold truncate">{productMetrics.top.name}</div>
                   </div>
                   <div className="text-right">
-                    <div className="text-brand-ice font-tech text-lg">${productMetrics.top.revenue_usd.toLocaleString()}</div>
+                    <div className="text-brand-ice font-manrope text-lg">${productMetrics.top.revenue_usd.toLocaleString()}</div>
                     <div className="text-brand-muted text-xs">{productMetrics.top.quantity} unidades</div>
                   </div>
                 </div>
@@ -892,8 +892,8 @@ export default function Metrics() {
                             {i === 0 && <span className="text-yellow-400 text-xs">🏆</span>}
                             {p.name}
                           </td>
-                          <td className="py-2.5 text-brand-muted font-tech">{p.quantity}</td>
-                          <td className="py-2.5 text-brand-ice font-tech">${p.revenue_usd.toLocaleString()}</td>
+                          <td className="py-2.5 text-brand-muted font-manrope">{p.quantity}</td>
+                          <td className="py-2.5 text-brand-ice font-manrope">${p.revenue_usd.toLocaleString()}</td>
                           <td className="py-2.5 text-brand-muted text-xs text-right">{isOpen ? '▲' : '▼'} país / industria</td>
                         </tr>
                         {isOpen && (
@@ -908,7 +908,7 @@ export default function Metrics() {
                                     {p.by_country.map((c) => (
                                       <div key={c.name} className="flex justify-between text-xs">
                                         <span className="text-brand-muted">{c.name}</span>
-                                        <span className="text-brand-white font-tech">${c.revenue_usd.toLocaleString()} · {c.quantity}u</span>
+                                        <span className="text-brand-white font-manrope">${c.revenue_usd.toLocaleString()} · {c.quantity}u</span>
                                       </div>
                                     ))}
                                   </div>
@@ -921,7 +921,7 @@ export default function Metrics() {
                                     {p.by_industry.map((c) => (
                                       <div key={c.name} className="flex justify-between text-xs">
                                         <span className="text-brand-muted">{c.name}</span>
-                                        <span className="text-brand-white font-tech">${c.revenue_usd.toLocaleString()} · {c.quantity}u</span>
+                                        <span className="text-brand-white font-manrope">${c.revenue_usd.toLocaleString()} · {c.quantity}u</span>
                                       </div>
                                     ))}
                                   </div>
@@ -941,7 +941,7 @@ export default function Metrics() {
       )}
 
       {/* Historial / actividad reciente */}
-      <div className="bg-brand-panel border border-brand-border rounded-xl p-5 panel-depth">
+      <div className="bg-brand-panel border border-brand-border rounded-xl p-5 ">
         <div className="font-manrope font-medium mb-4 flex items-center gap-2"><Activity size={15} /> Actividad reciente</div>
         <div className="space-y-2 max-h-96 overflow-y-auto">
           {feed.map((f) => (
@@ -955,7 +955,7 @@ export default function Metrics() {
                   <span className="text-brand-ice">{ENTITY_LABELS[f.entity_type] || f.entity_type}{f.entity_label ? ` "${f.entity_label}"` : ''}</span>
                 </div>
               )}
-              <div className="text-brand-muted font-tech text-xs whitespace-nowrap ml-3">
+              <div className="text-brand-muted font-manrope text-xs whitespace-nowrap ml-3">
                 {new Date(f.created_at).toLocaleString()}
               </div>
             </div>

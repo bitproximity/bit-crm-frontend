@@ -409,7 +409,7 @@ export default function Deals() {
                 key={stage.id}
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={(e) => onDrop(stage.id, e.dataTransfer.getData('dealId'))}
-                className="w-64 md:w-72 flex-shrink-0"
+                className="w-64 md:w-72 flex-shrink-0 rounded-2xl bg-white/[0.02] border border-brand-border p-2.5"
               >
                 <div
                   draggable
@@ -426,7 +426,7 @@ export default function Deals() {
                 </div>
                 <div className="flex items-center gap-1.5 text-xs text-brand-muted mb-3 px-1">
                   <DollarSign size={12} />
-                  <span className="font-tech">${Math.round(stageTotal(stage.id)).toLocaleString('es-CO')} USD</span>
+                  <span className="font-manrope">${Math.round(stageTotal(stage.id)).toLocaleString('es-CO')} USD</span>
                   <span>· {stageDeals.length} tratos</span>
                 </div>
 
@@ -440,23 +440,23 @@ export default function Deals() {
                         draggable
                         onDragStart={(e) => e.dataTransfer.setData('dealId', deal.id)}
                         onClick={() => navigate(`/deals/${deal.id}`)}
-                        className="relative card-elevated rounded-xl p-3.5 cursor-pointer group overflow-hidden stagger-item"
+                        className="relative card-elevated rounded-xl p-3.5 cursor-pointer group overflow-hidden stagger-item hover:border-white/20"
                         style={{ animationDelay: `${Math.min(i, 20) * 20}ms` }}
                       >
                         {deal.probability >= 70 && (
-                          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-violet to-brand-magenta" />
+                          <div className="absolute top-0 left-0 right-0 h-0.5 bg-brand-violet" />
                         )}
                         <div className="text-sm font-manrope font-medium mb-0.5">{deal.title}</div>
                         {cardFields.contact && cName && <div className="text-xs text-brand-muted mb-0.5">{cName}</div>}
                         {cardFields.company && deal.companies?.name && <div className="text-xs text-brand-muted mb-2">{deal.companies.name}</div>}
                         {cardFields.value && Number(deal.value) > 0 && (
-                          <div className="text-sm text-brand-ice font-tech font-medium mb-2">
+                          <div className="text-sm text-brand-white font-headline font-semibold mb-2">
                             <Money value={deal.value} currency={deal.currency} stack />
                           </div>
                         )}
                         <div className="flex items-center justify-between mt-2">
                           {cardFields.avatar && (
-                            <div className="w-6 h-6 rounded-full bg-brand-bg border border-brand-border flex items-center justify-center text-[10px] text-brand-muted font-tech">
+                            <div className="w-6 h-6 rounded-full bg-brand-bg border border-brand-border flex items-center justify-center text-[10px] text-brand-muted font-manrope">
                               {cName ? initials(cName) : <User size={12} />}
                             </div>
                           )}
@@ -467,7 +467,7 @@ export default function Deals() {
                                 onClick={(e) => { e.stopPropagation(); navigate(`/deals/${deal.id}?tab=respuestas`); }}
                                 title={`Respondió «${deal.form_response.form || 'un formulario'}» el ${new Date(deal.form_response.last_at).toLocaleDateString('es', { day: 'numeric', month: 'short' })}${deal.form_response.count > 1 ? ` (${deal.form_response.count} veces)` : ''} — clic para ver sus respuestas`}
                                 aria-label="Ver respuestas del formulario"
-                                className="flex items-center gap-1 text-[10px] font-tech text-brand-ice bg-brand-violet/15 border border-brand-violet/35 rounded-full px-1.5 py-0.5 hover:bg-brand-violet/30"
+                                className="flex items-center gap-1 text-[10px] font-manrope text-brand-ice bg-brand-violet/15 border border-brand-violet/35 rounded-full px-1.5 py-0.5 hover:bg-brand-violet/30"
                               >
                                 <ClipboardCheck size={11} /> Respondió
                               </button>
@@ -479,7 +479,7 @@ export default function Deals() {
                                   type="button"
                                   onClick={(e) => { e.stopPropagation(); setScheduleFor(deal); }}
                                   title="Sin próxima actividad — clic para agendar una"
-                                  className="flex items-center gap-1 text-[10px] font-tech text-red-300 bg-red-500/10 border border-red-500/30 rounded-full px-1.5 py-0.5 hover:bg-red-500/25"
+                                  className="flex items-center gap-1 text-[10px] font-manrope text-red-300 bg-red-500/10 border border-red-500/30 rounded-full px-1.5 py-0.5 hover:bg-red-500/25"
                                 >
                                   <CalendarX size={11} /> Agendar
                                 </button>
@@ -489,13 +489,13 @@ export default function Deals() {
                                   type="button"
                                   onClick={(e) => { e.stopPropagation(); setScheduleFor(deal); }}
                                   title={`Actividad vencida: ${deal.next_activity.title || ''} — clic para agendar la siguiente`}
-                                  className="flex items-center gap-1 text-[10px] font-tech text-red-300 hover:text-red-100"
+                                  className="flex items-center gap-1 text-[10px] font-manrope text-red-300 hover:text-red-100"
                                 >
                                   <CalendarClock size={12} /> {new Date(deal.next_activity.due_date).toLocaleDateString('es', { day: 'numeric', month: 'short' })}
                                 </button>
                               );
                               if (st === 'ok') return (
-                                <span title={deal.next_activity.title || 'Próxima actividad'} className="flex items-center gap-1 text-[10px] font-tech text-brand-muted">
+                                <span title={deal.next_activity.title || 'Próxima actividad'} className="flex items-center gap-1 text-[10px] font-manrope text-brand-muted">
                                   <CalendarClock size={12} /> {new Date(deal.next_activity.due_date).toLocaleDateString('es', { day: 'numeric', month: 'short' })}
                                 </span>
                               );
@@ -508,7 +508,7 @@ export default function Deals() {
                     );
                   })}
                   {stageDeals.length === 0 && (
-                    <div className="text-brand-muted text-xs text-center py-6 border border-dashed border-brand-border rounded-xl">
+                    <div className="text-brand-muted text-xs text-center py-6 border border-dashed border-brand-border/70 rounded-xl">
                       Sin tratos
                     </div>
                   )}
@@ -554,14 +554,14 @@ export default function Deals() {
                   <td className="px-4 py-3 text-brand-muted">{contactName(deal) || '—'}</td>
                   <td className="px-4 py-3 text-brand-muted">{deal.companies?.name || '—'}</td>
                   <td className="px-4 py-3">
-                    <span className="px-2 py-0.5 rounded-full text-xs font-tech bg-brand-violet/15 text-brand-ice">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-manrope bg-brand-violet/15 text-brand-ice">
                       {deal.pipeline_stages?.name}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-brand-ice font-tech">
+                  <td className="px-4 py-3 text-brand-ice font-manrope">
                     {Number(deal.value) > 0 ? <Money value={deal.value} currency={deal.currency} stack /> : '—'}
                   </td>
-                  <td className="px-4 py-3 text-brand-muted font-tech">{deal.probability}%</td>
+                  <td className="px-4 py-3 text-brand-muted font-manrope">{deal.probability}%</td>
                 </tr>
               ))}
               {filteredDeals.length === 0 && (
@@ -625,9 +625,9 @@ export default function Deals() {
                     >
                       <td className="px-4 py-3">{deal.title}</td>
                       <td className="px-4 py-3 text-brand-muted text-xs">{deal.pipeline_stages?.name}</td>
-                      <td className="px-4 py-3 text-brand-ice font-tech"><Money value={deal.value} currency={deal.currency} stack /></td>
-                      <td className="px-4 py-3 text-brand-muted font-tech">{pct}%</td>
-                      <td className="px-4 py-3 text-brand-muted font-tech">${Math.round(running).toLocaleString('es-CO')} USD</td>
+                      <td className="px-4 py-3 text-brand-ice font-manrope"><Money value={deal.value} currency={deal.currency} stack /></td>
+                      <td className="px-4 py-3 text-brand-muted font-manrope">{pct}%</td>
+                      <td className="px-4 py-3 text-brand-muted font-manrope">${Math.round(running).toLocaleString('es-CO')} USD</td>
                     </tr>
                   ))}
                   {sorted.length === 0 && (
@@ -660,7 +660,7 @@ export default function Deals() {
               <button
                 key={f.key}
                 onClick={() => { setArchiveFilter(f.key); setFlatVisibleCount(100); }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-tech transition ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-manrope transition ${
                   archiveFilter === f.key
                     ? 'bg-gradient-to-r from-brand-violet to-brand-magenta text-white'
                     : 'text-brand-muted hover:text-brand-white hover:bg-brand-bg'
@@ -693,15 +693,15 @@ export default function Deals() {
                 >
                   <td className="px-4 py-3">{deal.title}</td>
                   <td className="px-4 py-3 text-brand-muted">{deal.companies?.name || '—'}</td>
-                  <td className="px-4 py-3 text-brand-ice font-tech">
+                  <td className="px-4 py-3 text-brand-ice font-manrope">
                     {Number(deal.value) > 0 ? <Money value={deal.value} currency={deal.currency} stack /> : '—'}
                   </td>
                   <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 rounded-full text-xs font-tech ${deal.status === 'ganado' ? 'bg-green-500/15 text-green-300' : 'bg-red-500/15 text-red-300'}`}>
+                    <span className={`px-2 py-0.5 rounded-full text-xs font-manrope ${deal.status === 'ganado' ? 'bg-green-500/15 text-green-300' : 'bg-red-500/15 text-red-300'}`}>
                       {deal.status}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-brand-muted font-tech text-xs">
+                  <td className="px-4 py-3 text-brand-muted font-manrope text-xs">
                     {deal.closed_at ? new Date(deal.closed_at).toLocaleDateString() : '—'}
                   </td>
                 </tr>
