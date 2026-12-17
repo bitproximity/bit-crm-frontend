@@ -6,13 +6,14 @@ import { safeUrl } from '../lib/safeUrl';
 import Money from '../components/Money';
 import {
   ChevronLeft, MapPin, Users, DollarSign, Phone, Linkedin, FileText, Trash2, Plus, Pencil,
-  Briefcase, TrendingUp, Trophy, CalendarDays, Globe2, Factory, Building2,
+  Briefcase, TrendingUp, Trophy, CalendarDays, Globe2, Factory, Building2, History,
 } from 'lucide-react';
 import EnrichButtons from '../components/EnrichButtons';
 import { useConfirm } from '../components/ConfirmModal';
 import { INDUSTRY_OPTIONS, COUNTRY_OPTIONS } from '../components/B2bRecordModal';
 import ContactDetailPanel from '../components/ContactDetailPanel';
 import AddContactModal from '../components/AddContactModal';
+import EntityHistory from '../components/EntityHistory';
 import AddDealModal from '../components/AddDealModal';
 import { Drawer, Field, inputCls, selectCls, primaryBtn, ghostBtn } from '../components/Modal';
 import { CompanyAvatar } from './Companies';
@@ -243,6 +244,10 @@ export default function CompanyDetail() {
               ))}
               {deals.length === 0 && <Empty>Sin tratos todavía. Crea el primero con el botón +.</Empty>}
             </div>
+          </Card>
+
+          <Card icon={History} title="Historial">
+            <EntityHistory bare entityType="company" entityId={company.id} deals={deals} />
           </Card>
 
           <Card

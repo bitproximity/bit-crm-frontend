@@ -67,6 +67,8 @@ export default function HistoryEntry({ item, last }) {
           <span className="text-xs text-brand-muted ml-auto whitespace-nowrap" title={new Date(item.date).toLocaleString()}>{fmtDate(item.date)}</span>
         </div>
 
+        {!isChange && item.context && <div className="text-xs text-brand-muted mt-1">En el trato <span className="text-brand-ice">{item.context}</span></div>}
+
         {isChange ? (
           <div className="flex items-center gap-2 mt-2 text-xs flex-wrap">
             <span className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-brand-border text-brand-muted">{item.from}</span>

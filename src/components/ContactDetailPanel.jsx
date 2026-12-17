@@ -7,6 +7,7 @@ import { useConfirm } from './ConfirmModal';
 import { POSITION_OPTIONS, COUNTRY_OPTIONS, INDUSTRY_OPTIONS } from './B2bRecordModal';
 import { colorForName } from '../lib/avatar';
 import { useOutsideClick } from '../hooks/useOutsideClick';
+import EntityHistory from './EntityHistory';
 
 export default function ContactDetailPanel({ contactId, onClose, onDeleted, onSaved, startInEdit }) {
   const confirm = useConfirm();
@@ -534,6 +535,9 @@ export default function ContactDetailPanel({ contactId, onClose, onDeleted, onSa
                   </div>
                 )}
               </div>
+            </div>
+            <div className="p-6 border-t border-brand-border">
+              <EntityHistory entityType="contact" entityId={contactId} />
             </div>
           </>
         )}
