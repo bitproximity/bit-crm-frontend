@@ -1,4 +1,5 @@
 import { SkeletonPage } from '../components/Skeleton';
+import HistoryEntry from '../components/HistoryEntry';
 import { useAuth } from '../hooks/useAuth';
 import { canAccessPath } from '../lib/permissions';
 import { useEffect, useState, useRef } from 'react';
@@ -738,6 +739,8 @@ export default function DealDetail() {
       date: h.changed_at,
       actor: h.team_members?.full_name,
       label: `Etapa: ${stages.find((s) => s.id === h.from_stage_id)?.name || '—'} → ${stages.find((s) => s.id === h.to_stage_id)?.name || '—'}`,
+      from: stages.find((s) => s.id === h.from_stage_id)?.name || '—',
+      to: stages.find((s) => s.id === h.to_stage_id)?.name || '—',
     })),
     ...activities.map((a) => ({
       kind: a.type === 'nota' ? 'nota' : 'actividad',
@@ -1653,37 +1656,33 @@ export default function DealDetail() {
           {/* Historial */}
           <div className="pt-4 border-t border-brand-border">
             <div className="font-manrope font-medium text-sm mb-3">Historial</div>
-            <div className="flex gap-1 mb-3">
+            <div className="flex gap-1 mb-4 p-1 bg-brand-bg border border-brand-border rounded-xl w-fit max-w-full overflow-x-auto" role="tablist">
               {[
                 { key: 'todo', label: 'Todo' },
                 { key: 'nota', label: 'Notas' },
                 { key: 'actividad', label: 'Actividades' },
                 { key: 'cambio', label: 'Registro de cambios' },
-              ].map((f) => (
-                <button
-                  key={f.key}
-                  onClick={() => setHistoryFilter(f.key)}
-                  className={`px-2.5 py-1 rounded-full text-xs transition ${historyFilter === f.key ? 'bg-brand-violet/20 text-brand-ice' : 'text-brand-muted hover:text-brand-white'}`}
-                >
-                  {f.label}
-                </button>
-              ))}
+              ].map((f) => {
+                const count = f.key === 'todo' ? timeline.length : timeline.filter((t) => t.kind === f.key).length;
+                return (
+                  <button
+                    key={f.key}
+                    role="tab"
+                    aria-selected={historyFilter === f.key}
+                    onClick={() => setHistoryFilter(f.key)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap ${historyFilter === f.key ? 'bg-white/[0.08] text-brand-white' : 'text-brand-muted hover:text-brand-white'}`}
+                  >
+                    {f.label}{count > 0 && <span className="ml-1.5 text-brand-muted">{count}</span>}
+                  </button>
+                );
+              })}
             </div>
-            <div className="space-y-3">
+            <ul>
               {filteredTimeline.map((item, i) => (
-                <div key={i} className="flex gap-3 text-sm">
-                  <div className="w-1.5 h-1.5 rounded-full bg-brand-violet mt-1.5 flex-shrink-0" />
-                  <div className="flex-1">
-                    <div>
-                      {item.actor && <span className="text-brand-white">{item.actor}</span>}{' '}
-                      <span className="text-brand-muted">{item.label}</span>
-                    </div>
-                    <div className="text-xs text-brand-muted font-manrope">{new Date(item.date).toLocaleString()}</div>
-                  </div>
-                </div>
+                <HistoryEntry key={i} item={item} last={i === filteredTimeline.length - 1} />
               ))}
-              {filteredTimeline.length === 0 && <div className="text-brand-muted text-xs">Sin actividad todavía.</div>}
-            </div>
+            </ul>
+            {filteredTimeline.length === 0 && <div className="text-brand-muted text-sm py-6 text-center border border-dashed border-brand-border rounded-xl">Sin actividad todavía.</div>}
           </div>
         </div>
       </div>
