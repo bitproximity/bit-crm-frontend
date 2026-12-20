@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body { background: #080712; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2542; border-radius: 8px; border: 2px solid #080712; }
+::-webkit-scrollbar-thumb:hover { background: #8500FF; }
+
+@layer components {
+  .card { @apply bg-brand-panel border border-brand-border rounded-xl; }
+  .input { @apply w-full bg-brand-bg border border-brand-border rounded-lg px-3 py-2 text-sm text-brand-white placeholder:text-brand-muted/70 outline-none focus:border-brand-violet transition-colors; }
+  .label { @apply block text-[11px] font-mono uppercase tracking-wider text-brand-muted mb-1.5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap; }
+  .btn-primary { @apply btn bg-brand-gradient text-white hover:opacity-90; }
+  .btn-secondary { @apply btn bg-brand-panel2 border border-brand-border text-brand-white hover:border-brand-violet; }
+  .btn-ghost { @apply btn text-brand-muted hover:text-brand-white hover:bg-brand-panel2; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border border-brand-border bg-brand-bg px-2.5 py-0.5 text-xs text-brand-muted; }
+  .tab { @apply whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-medium text-brand-muted hover:text-brand-white transition-colors; }
+  .tab-active { @apply bg-brand-panel2 text-brand-white border border-brand-border; }
+}
+
+@media (max-width: 720px) {
+  input, textarea, select { font-size: 16px !important; }
+}
+
+.fade-in { animation: fade .18s ease-out; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
