@@ -6,7 +6,7 @@ import NotificationBell from './NotificationBell';
 import {
   LayoutDashboard, GitBranch, CheckSquare, Users, Building2,
   FolderKanban, Package, BarChart3, Settings as SettingsIcon, LogOut, Clock3, UserCircle,
-  Boxes, FileText, Receipt, CircleDollarSign, Handshake, Menu, X, Search, List, Copy, ClipboardList, Zap, PauseCircle,
+  Boxes, FileText, Receipt, CircleDollarSign, Handshake, Menu, X, List, Copy, ClipboardList, Zap, PauseCircle,
 } from 'lucide-react';
 
 const nav = [
@@ -16,7 +16,7 @@ const nav = [
   { to: '/activities', label: 'Actividades', icon: Clock3 },
   { to: '/tasks', label: 'Tareas', icon: CheckSquare },
   { to: '/contacts', label: 'Contactos', icon: Users },
-  { to: '/prospecting', label: 'Prospección', icon: Search },
+  // «Prospección» (/prospecting) oculta del menú el 21/12/2026: se usa prospeccion.bitproximity.com. La ruta sigue activa.
   { to: '/lists', label: 'Listas', icon: List },
   { to: '/companies', label: 'Empresas', icon: Building2 },
   { to: '/duplicates', label: 'Duplicados', icon: Copy },
@@ -33,7 +33,7 @@ const nav = [
 
 const NAV_GROUPS = [
   { title: '', paths: ['/', '/deals', '/stale-deals', '/activities', '/tasks'] },
-  { title: 'Clientes', paths: ['/contacts', '/companies', '/lists', '/prospecting', '/duplicates'] },
+  { title: 'Clientes', paths: ['/contacts', '/companies', '/lists', '/duplicates'] },
   { title: 'Operación', paths: ['/lead-forms', '/automations', '/projects', '/spaces', '/documents', '/products'] },
   { title: 'Negocio', paths: ['/invoicing', '/b2b-meetings', '/metrics'] },
 ];
