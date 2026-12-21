@@ -150,6 +150,7 @@ export default function SearchPage() {
           {!srcOk && <span className="text-xs text-amber-300 flex items-center gap-1.5"><AlertCircle className="w-3.5 h-3.5" />
             {source === 'places' ? 'Falta GOOGLE_PLACES_API_KEY en Railway.' : source === 'lusha' && !config.canSpend ? 'Lusha gasta créditos: solo admin.' : `Falta la clave de ${source} en Railway.`}</span>}
           {source === 'lusha' && srcOk && <span className="text-xs text-brand-muted">Cada resultado de Lusha consume créditos.</span>}
+          {source === 'places' && srcOk && config.placesUsage && <span className="text-xs text-brand-muted">Cupo gratis del mes: {config.placesUsage.used}/{config.placesUsage.cap} búsquedas (se reinicia el día 1)</span>}
         </div>
       </form>
 
