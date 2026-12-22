@@ -26,7 +26,7 @@ export default function Stats() {
     <div className="space-y-5 fade-in">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-sora text-2xl font-semibold">Métricas</h1>
+          <h1 className="font-sora text-[26px] leading-tight font-semibold">Métricas</h1>
           <p className="text-sm text-brand-muted mt-1">Embudo del motor y actividad del equipo.{brand ? '' : ' Los toques por canal son de todas las marcas.'}</p>
         </div>
         <div className="flex gap-1">{[7, 30, 90].map((d) => <button key={d} className={`tab ${days === d ? 'tab-active' : ''}`} onClick={() => setDays(d)}>{d} días</button>)}</div>

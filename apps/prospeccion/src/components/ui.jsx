@@ -137,3 +137,55 @@ export function relDay(d) {
   if (days === -1) return 'ayer';
   return days > 0 ? `en ${days} días` : `hace ${-days} días`;
 }
+
+export function Kpi({ label, value, hint, icon: I, accent = '#8500FF', onClick, active }) {
+  const Tag = onClick ? 'button' : 'div';
+  return (
+    <Tag onClick={onClick} className={`card p-4 text-left transition-colors ${onClick ? 'hover:border-brand-muted/50' : ''} ${active ? '!border-brand-violet' : ''}`}>
+      <div className="flex items-center justify-between">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-brand-muted">{label}</span>
+        {I && <span className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: `${accent}1f` }}><I className="w-3.5 h-3.5" style={{ color: accent }} /></span>}
+      </div>
+      <div className="font-sora text-[28px] leading-none font-semibold mt-3">{value}</div>
+      {hint && <div className="text-xs text-brand-muted mt-2">{hint}</div>}
+    </Tag>
+  );
+}
+
+export function Tabs({ tabs, value, onChange, className = '' }) {
+  return (
+    <div className={`flex gap-1 border-b border-brand-border ${className}`}>
+      {tabs.map((t) => (
+        <button key={t.id} onClick={() => onChange(t.id)} className={`relative px-3 py-2.5 text-sm font-medium transition-colors flex items-center gap-1.5 ${value === t.id ? 'text-brand-white' : 'text-brand-muted hover:text-brand-white'}`}>
+          {t.icon && <t.icon className="w-4 h-4" />}{t.label}
+          {t.count != null && <span className="text-[10px] font-mono px-1.5 rounded bg-brand-panel2 border border-brand-border">{t.count}</span>}
+          {value === t.id && <span className="absolute left-2 right-2 -bottom-px h-0.5 rounded-full bg-brand-gradient" />}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function Segmented({ options, value, onChange }) {
+  return (
+    <div className="inline-flex p-0.5 rounded-lg bg-brand-bg border border-brand-border">
+      {options.map((o) => (
+        <button key={o.id} onClick={() => onChange(o.id)} className={`px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-colors ${value === o.id ? 'bg-brand-panel2 text-brand-white' : 'text-brand-muted hover:text-brand-white'}`}>
+          {o.icon && <o.icon className="w-3.5 h-3.5" />}{o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function PageHeader({ title, subtitle, actions }) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
+      <div>
+        <h1 className="font-sora text-[26px] leading-tight font-semibold">{title}</h1>
+        {subtitle && <p className="text-sm text-brand-muted mt-1">{subtitle}</p>}
+      </div>
+      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+    </div>
+  );
+}

@@ -9,9 +9,9 @@ const COUNTRY_EN = { Panamá: 'Panama', Colombia: 'Colombia', Ecuador: 'Ecuador'
 const SIZES = [['1,10', '1-10'], ['11,50', '11-50'], ['51,200', '51-200'], ['201,500', '201-500'], ['501,1000', '501-1k'], ['1001,5000', '1k-5k'], ['5001,10000', '5k+']];
 
 const SOURCES = [
-  { id: 'places', label: 'Google Maps', icon: MapPin, color: '#EA4335', hint: 'Negocios por tipo y ciudad, con teléfono y web. Ideal para WhatsApp y llamada.' },
   { id: 'apollo', label: 'Apollo · LinkedIn', icon: Search, color: '#F5B400', hint: 'Decisores por cargo, país e industria, con su LinkedIn. Buscar no gasta créditos; revelar email sí.' },
   { id: 'lusha', label: 'Lusha · LinkedIn', icon: Search, color: '#7B61FF', hint: 'Decisores por departamento y empresa. Cada resultado gasta créditos de Lusha.' },
+  { id: 'places', label: 'Google Maps', icon: MapPin, color: '#EA4335', hint: 'Negocios por tipo y ciudad, con teléfono y web. Ideal para WhatsApp y llamada.' },
 ];
 
 function ChipInput({ value, onChange, suggestions, placeholder }) {
@@ -35,7 +35,8 @@ export default function SearchPage() {
   const { config, brand: globalBrand, brandById, toast, handleError, openLead } = useEngine();
   const brandId = globalBrand || config.brands[0].id;
   const brand = brandById[brandId];
-  const [source, setSource] = useState('places');
+  const [source, setSource] = useState(() => (localStorage.getItem('motor:source') || 'apollo'));
+  useEffect(() => { localStorage.setItem('motor:source', source); }, [source]);
   const [f, setF] = useState({});
   const [results, setResults] = useState(null);
   const [selected, setSelected] = useState(new Set());
@@ -93,7 +94,7 @@ export default function SearchPage() {
     <div className="space-y-5 fade-in">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-sora text-2xl font-semibold">Buscar prospectos</h1>
+          <h1 className="font-sora text-[26px] leading-tight font-semibold">Buscar prospectos</h1>
           <p className="text-sm text-brand-muted mt-1 flex items-center gap-2">Para <BrandDot brand={brand} /> <b className="text-brand-white">{brand.name}</b> · cambia la marca arriba</p>
         </div>
       </div>
@@ -107,7 +108,7 @@ export default function SearchPage() {
             <button key={s.id} onClick={() => { setSource(s.id); setResults(null); }} className={`card p-4 text-left transition-colors ${source === s.id ? '!border-brand-violet bg-brand-panel2' : 'hover:border-brand-muted/40'}`}>
               <div className="flex items-center gap-2 font-semibold text-sm">
                 <s.icon className="w-4 h-4" style={{ color: s.color }} />{s.label}
-                {!configured && <span className="ml-auto chip !text-amber-300 !border-amber-500/40">sin configurar</span>}
+                {!configured && <span className="ml-auto chip !text-amber-300 !border-amber-500/40">{s.id === 'places' ? 'pausado' : 'sin configurar'}</span>}
                 {configured && locked && <span className="ml-auto chip"><Lock className="w-3 h-3" />solo admin</span>}
               </div>
               <p className="text-xs text-brand-muted mt-1.5 leading-relaxed">{s.hint}</p>
@@ -148,7 +149,7 @@ export default function SearchPage() {
         <div className="flex items-center gap-3 mt-5">
           <button className="btn-primary" disabled={loading || !srcOk}>{loading ? <Spinner /> : <Search className="w-4 h-4" />}Buscar</button>
           {!srcOk && <span className="text-xs text-amber-300 flex items-center gap-1.5"><AlertCircle className="w-3.5 h-3.5" />
-            {source === 'places' ? 'Falta GOOGLE_PLACES_API_KEY en Railway.' : source === 'lusha' && !config.canSpend ? 'Lusha gasta créditos: solo admin.' : `Falta la clave de ${source} en Railway.`}</span>}
+            {source === 'places' ? 'Google Maps está pausado: requiere activar la facturación de Google.' : source === 'lusha' && !config.canSpend ? 'Lusha gasta créditos: solo admin.' : `Falta la clave de ${source} en Railway.`}</span>}
           {source === 'lusha' && srcOk && <span className="text-xs text-brand-muted">Cada resultado de Lusha consume créditos.</span>}
           {source === 'places' && srcOk && config.placesUsage && <span className="text-xs text-brand-muted">Cupo gratis del mes: {config.placesUsage.used}/{config.placesUsage.cap} búsquedas (se reinicia el día 1)</span>}
         </div>

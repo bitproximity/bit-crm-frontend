@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Mail, Phone, Linkedin, Globe, MapPin, Star, Eye, Users, Database, Clock, Trash2, Save, ExternalLink, Plus } from 'lucide-react';
+import { Mail, Phone, Linkedin, Globe, MapPin, Star, Eye, Users, Database, Clock, Trash2, Save, ExternalLink, Plus, Send } from 'lucide-react';
 import { useEngine } from '../App';
 import { api, CRM_URL } from '../lib/api';
 import Composer from './Composer';
-import { Drawer, Spinner, Avatar, StatusBadge, Score, SourceBadge, ChannelIcon, BrandDot, STATUS_META, CHANNEL_META, leadName, fmtDate, relDay } from './ui';
+import { Drawer, Spinner, Avatar, Tabs, StatusBadge, Score, SourceBadge, ChannelIcon, BrandDot, STATUS_META, CHANNEL_META, leadName, fmtDate, relDay } from './ui';
 
 export default function LeadDrawer({ leadId, onClose }) {
   const { config, brandById, toast, handleError, refresh } = useEngine();
@@ -13,6 +13,7 @@ export default function LeadDrawer({ leadId, onClose }) {
   const [dms, setDms] = useState(null);
   const [crmOpts, setCrmOpts] = useState({ pipelineId: '', stageId: '' });
   const [dirty, setDirty] = useState(false);
+  const [tab, setTab] = useState('msg');
 
   const load = useCallback(async () => {
     if (!leadId) return;
@@ -23,7 +24,7 @@ export default function LeadDrawer({ leadId, onClose }) {
       setDirty(false);
     } catch (e) { handleError(e); onClose(); }
   }, [leadId, handleError, onClose]);
-  useEffect(() => { setData(null); setDms(null); if (leadId) load(); }, [leadId, load]);
+  useEffect(() => { setData(null); setDms(null); setTab('msg'); if (leadId) load(); }, [leadId, load]);
 
   const lead = data?.lead;
   const brand = lead ? brandById[lead.brand] : null;
@@ -87,9 +88,19 @@ export default function LeadDrawer({ leadId, onClose }) {
             </div>
           </div>
 
+          <Tabs value={tab} onChange={setTab} tabs={[
+            { id: 'msg', label: 'Mensaje', icon: Send },
+            { id: 'data', label: 'Datos', icon: Users },
+            { id: 'history', label: 'Historial', icon: Clock, count: data.touches.length },
+            { id: 'crm', label: 'CRM', icon: Database },
+          ]} />
+
+          {tab === 'msg' && (<>
           {/* Composer */}
           <Composer lead={lead} defaultChannel={cad[Math.min(lead.step, cad.length - 1)]?.channel === 'email' && !lead.email ? (lead.phone ? 'whatsapp' : 'linkedin') : cad[Math.min(lead.step, cad.length - 1)]?.channel} onDone={() => { load(); refresh?.(); }} />
+          </>)}
 
+          {tab === 'data' && (<>
           {/* Datos de contacto */}
           <div className="card p-4">
             <div className="flex items-center justify-between mb-3">
@@ -142,7 +153,29 @@ export default function LeadDrawer({ leadId, onClose }) {
               ))}
             </div>
           )}
+          </>)}
 
+          {tab === 'history' && (
+          <div className="card p-4">
+            <h3 className="font-sora font-semibold mb-3">Historial</h3>
+            {data.touches.length === 0 ? <p className="text-sm text-brand-muted">Sin toques todavía.</p> : (
+              <ol className="space-y-3">
+                {data.touches.map((t) => (
+                  <li key={t.id} className="flex gap-3">
+                    <span className="mt-0.5"><ChannelIcon channel={t.channel} /></span>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-xs text-brand-muted">{fmtDate(t.created_at)} · {CHANNEL_META[t.channel]?.label}{t.step != null && t.kind === 'sent' ? ` · paso ${t.step + 1}` : ''}{t.meta?.from ? ` · desde ${t.meta.from}` : ''}</div>
+                      {t.subject && <div className="text-sm font-semibold mt-0.5">{t.subject}</div>}
+                      {t.body && <div className="text-sm text-brand-white/85 whitespace-pre-wrap mt-0.5 line-clamp-4">{t.body}</div>}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+          )}
+
+          {tab === 'crm' && (<>
           {/* CRM */}
           <div className="card p-4">
             <h3 className="font-sora font-semibold">Pasar a Bit CRM</h3>
@@ -161,32 +194,13 @@ export default function LeadDrawer({ leadId, onClose }) {
               </div>
             )}
           </div>
-
-          {/* Historial */}
-          <div className="card p-4">
-            <h3 className="font-sora font-semibold mb-3">Historial</h3>
-            {data.touches.length === 0 ? <p className="text-sm text-brand-muted">Sin toques todavía.</p> : (
-              <ol className="space-y-3">
-                {data.touches.map((t) => (
-                  <li key={t.id} className="flex gap-3">
-                    <span className="mt-0.5"><ChannelIcon channel={t.channel} /></span>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-xs text-brand-muted">{fmtDate(t.created_at)} · {CHANNEL_META[t.channel]?.label}{t.step != null && t.kind === 'sent' ? ` · paso ${t.step + 1}` : ''}{t.meta?.from ? ` · desde ${t.meta.from}` : ''}</div>
-                      {t.subject && <div className="text-sm font-semibold mt-0.5">{t.subject}</div>}
-                      {t.body && <div className="text-sm text-brand-white/85 whitespace-pre-wrap mt-0.5 line-clamp-4">{t.body}</div>}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </div>
-
           <div className="flex justify-end">
             <button className="btn-ghost text-red-400" onClick={async () => {
               if (!window.confirm('¿Eliminar este lead del motor? (No toca el CRM)')) return;
               try { await api.deleteLead(lead.id); toast('Lead eliminado'); refresh?.(); onClose(); } catch (e) { handleError(e); }
             }}><Trash2 className="w-4 h-4" />Eliminar del motor</button>
           </div>
+          </>)}
         </div>
       )}
     </Drawer>

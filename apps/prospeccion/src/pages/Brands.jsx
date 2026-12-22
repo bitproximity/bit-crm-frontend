@@ -34,7 +34,7 @@ export default function Brands() {
   return (
     <div className="space-y-5 fade-in">
       <div>
-        <h1 className="font-sora text-2xl font-semibold">Marcas y ajustes</h1>
+        <h1 className="font-sora text-[26px] leading-tight font-semibold">Marcas y ajustes</h1>
         <p className="text-sm text-brand-muted mt-1">Lo que la IA sabe de cada marca, la cadencia de toques y a qué embudo del CRM van los leads.</p>
       </div>
 

@@ -21,7 +21,7 @@ export default function Today() {
     <div className="space-y-5 fade-in">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-sora text-2xl font-semibold">Hoy</h1>
+          <h1 className="font-sora text-[26px] leading-tight font-semibold">Hoy</h1>
           <p className="text-sm text-brand-muted mt-1">Toques que tocan hoy según la cadencia de cada marca, ordenados por encaje.</p>
         </div>
         <label className="flex items-center gap-2 text-sm text-brand-muted cursor-pointer select-none">
