@@ -6,13 +6,13 @@ vi.mock('../src/lib/api', () => ({ api: { post: vi.fn() }, clearApiCache: vi.fn(
 import { api } from '../src/lib/api';
 import AssistantWidget from '../src/components/assistant/AssistantWidget';
 
-describe('Asistente Bit', () => {
+describe('Bit', () => {
   afterEach(() => cleanup());
   it('solo lo ven admin, operaciones y outbound', () => {
     const { container, rerender } = render(<AssistantWidget role="wifi_partner" name="Socio" />);
     expect(container.firstChild).toBeNull();
     rerender(<AssistantWidget role="outbound" name="Marta Ruiz" />);
-    expect(screen.getByLabelText('Abrir asistente Bit')).toBeTruthy();
+    expect(screen.getByLabelText('Abrir Bit')).toBeTruthy();
   });
 
   it('el chat pide confirmación antes de ejecutar y luego confirma', async () => {
@@ -23,8 +23,8 @@ describe('Asistente Bit', () => {
       throw new Error('ruta inesperada');
     });
     render(<AssistantWidget role="admin" name="Mario Ramos" />);
-    fireEvent.click(screen.getByLabelText('Abrir asistente Bit'));
-    expect(screen.getByText('Hola, Mario')).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Abrir Bit'));
+    expect(screen.getByText('Hola, Mario, soy Bit')).toBeTruthy();
     fireEvent.change(screen.getByPlaceholderText(/Escribe tu pregunta/), { target: { value: 'crea una tarea' } });
     fireEvent.click(screen.getByLabelText('Enviar'));
     await waitFor(() => expect(screen.getByText('Dejé la tarea lista.')).toBeTruthy());
@@ -39,7 +39,7 @@ describe('Asistente Bit', () => {
     sessionStorage.clear(); api.post.mockReset();
     api.post.mockResolvedValue({ reply: 'Listo', pending: [{ token: 't2', tool: 'bitcrm_create_deal', label: 'Crear un trato', args: { title: 'Nuevo' } }] });
     render(<AssistantWidget role="operaciones" name="Ana" />);
-    fireEvent.click(screen.getByLabelText('Abrir asistente Bit'));
+    fireEvent.click(screen.getByLabelText('Abrir Bit'));
     fireEvent.click(screen.getByText('¿Qué tareas tengo pendientes o vencidas?'));
     await waitFor(() => expect(screen.getByText('Descartar')).toBeTruthy());
     fireEvent.click(screen.getByText('Descartar'));

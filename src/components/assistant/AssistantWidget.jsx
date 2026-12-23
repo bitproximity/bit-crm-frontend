@@ -108,25 +108,25 @@ export default function AssistantWidget({ role, name }) {
   return (
     <>
       {open && (
-        <section aria-label="Asistente Bit" className="fixed z-[60] bottom-24 right-4 md:right-6 w-[400px] max-w-[calc(100vw-2rem)] h-[620px] max-h-[calc(100vh-8rem)] flex flex-col rounded-2xl border border-brand-border bg-brand-panel shadow-2xl shadow-black/50 overflow-hidden">
+        <section aria-label="Bit" className="fixed z-[60] bottom-28 right-4 md:right-6 w-[420px] max-w-[calc(100vw-2rem)] h-[620px] max-h-[calc(100vh-9rem)] flex flex-col rounded-2xl border border-brand-border bg-brand-panel shadow-2xl shadow-black/50 overflow-hidden">
           <header className="flex items-center gap-3 px-4 py-3 border-b border-brand-border flex-shrink-0">
-            <BitDrop size={32} />
+            <BitDrop size={36} animated />
             <div className="min-w-0 flex-1">
-              <div className="font-headline text-sm">Asistente Bit</div>
-              <div className="text-xs text-brand-muted truncate">Consulta datos y prepara acciones en el CRM</div>
+              <div className="font-headline text-sm">Bit</div>
+              <div className="text-xs text-brand-muted truncate">Tu asistente en el CRM</div>
             </div>
             {msgs.length > 0 && (
               <button onClick={() => setMsgs([])} title="Nueva conversación" aria-label="Nueva conversación" className="text-brand-muted hover:text-brand-white p-1.5 rounded-lg hover:bg-white/5"><Trash2 size={15} /></button>
             )}
-            <button onClick={() => setOpen(false)} title="Cerrar" aria-label="Cerrar asistente" className="text-brand-muted hover:text-brand-white p-1.5 rounded-lg hover:bg-white/5"><X size={17} /></button>
+            <button onClick={() => setOpen(false)} title="Cerrar" aria-label="Cerrar Bit" className="text-brand-muted hover:text-brand-white p-1.5 rounded-lg hover:bg-white/5"><X size={17} /></button>
           </header>
 
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
             {msgs.length === 0 && (
               <div className="pt-2">
-                <div className="flex justify-center mb-3"><BitDrop size={52} /></div>
-                <p className="text-center font-headline text-base mb-1">Hola{name ? `, ${name.split(' ')[0]}` : ''}</p>
-                <p className="text-center text-sm text-brand-muted mb-5">Pregúntame por tus tratos, tareas y métricas, o pídeme que deje algo listo. Antes de cambiar algo, te pido confirmación.</p>
+                <div className="flex justify-center mb-3"><BitDrop size={72} animated /></div>
+                <p className="text-center font-headline text-base mb-1">Hola{name ? `, ${name.split(' ')[0]}` : ''}, soy Bit</p>
+                <p className="text-center text-sm text-brand-muted mb-5">Pregúntame por tus tratos, tareas y métricas, o pídeme que deje algo listo. Antes de cambiar algo en el CRM, te pido confirmación.</p>
                 <div className="space-y-2">
                   {suggestionsFor(role).map((s) => (
                     <button key={s} onClick={() => send(s)} className="w-full text-left text-sm px-3.5 py-2.5 rounded-xl border border-brand-border hover:border-brand-violet/60 hover:bg-white/[0.03] transition-colors">{s}</button>
@@ -139,7 +139,7 @@ export default function AssistantWidget({ role, name }) {
                 <div key={i} className="flex justify-end"><div className="max-w-[85%] rounded-2xl rounded-br-md px-3.5 py-2 text-sm font-manrope bg-gradient-to-r from-brand-violet to-brand-magenta text-white whitespace-pre-wrap break-words">{m.content}</div></div>
               ) : (
                 <div key={i} className="flex gap-2.5">
-                  <div className="flex-shrink-0 mt-0.5"><BitDrop size={22} /></div>
+                  <div className="flex-shrink-0 mt-0.5"><BitDrop size={24} /></div>
                   <div className="min-w-0 flex-1">
                     {m.content && (m.error ? <p className="text-sm text-red-300">{m.content}</p> : <MiniMarkdown text={m.content} />)}
                     {(m.pending || []).map((p) => (
@@ -151,7 +151,7 @@ export default function AssistantWidget({ role, name }) {
             ))}
             {busy && (
               <div className="flex gap-2.5 items-center" aria-live="polite">
-                <BitDrop size={22} />
+                <BitDrop size={26} animated thinking />
                 <span className="flex gap-1" aria-label="Pensando"><i className="w-1.5 h-1.5 rounded-full bg-brand-muted animate-bounce" /><i className="w-1.5 h-1.5 rounded-full bg-brand-muted animate-bounce [animation-delay:120ms]" /><i className="w-1.5 h-1.5 rounded-full bg-brand-muted animate-bounce [animation-delay:240ms]" /></span>
               </div>
             )}
@@ -171,10 +171,10 @@ export default function AssistantWidget({ role, name }) {
       )}
 
       <button
-        onClick={() => setOpen((o) => !o)} aria-label={open ? 'Cerrar asistente' : 'Abrir asistente Bit'} title="Asistente Bit"
-        className="fixed z-[60] bottom-5 right-4 md:right-6 w-14 h-14 rounded-full bg-brand-panel border border-brand-violet/50 shadow-lg shadow-brand-violet/30 flex items-center justify-center hover:scale-105 transition-transform"
+        onClick={() => setOpen((o) => !o)} aria-label={open ? 'Cerrar Bit' : 'Abrir Bit'} title="Bit"
+        className={`bit-fab fixed z-[60] bottom-5 right-4 md:right-6 w-[76px] h-[76px] rounded-full bg-brand-panel border border-brand-violet/50 shadow-lg shadow-brand-violet/30 flex items-center justify-center ${open ? '' : 'bit-fab-idle'}`}
       >
-        {open ? <X size={22} /> : <BitDrop size={34} />}
+        {open ? <X size={26} /> : <BitDrop size={52} animated />}
       </button>
     </>
   );
