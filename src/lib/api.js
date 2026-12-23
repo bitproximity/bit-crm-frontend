@@ -18,7 +18,7 @@ const REMEMBER = [
   [/^\/api\/tags\/with-contact-counts$/, 30000],
   [/^\/api\/products\?active=true$/, 60000],
 ];
-const READ_ONLY_POSTS = new Set(['/api/prospecting/search', '/api/prospeccion-tool/search']);
+const READ_ONLY_POSTS = new Set(['/api/prospecting/search', '/api/prospeccion-tool/search', '/api/assistant/chat']);
 const remembered = new Map(); // path -> { value, expiresAt }
 const inflight = new Map(); // path -> Promise (resultado sin copiar)
 

@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation, Navigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { canAccessPath, firstAllowedPath, isAdmin } from '../lib/permissions';
 import NotificationBell from './NotificationBell';
+import AssistantWidget from './assistant/AssistantWidget';
 import {
   LayoutDashboard, GitBranch, CheckSquare, Users, Building2,
   FolderKanban, Package, BarChart3, Settings as SettingsIcon, LogOut, Clock3, UserCircle,
@@ -180,6 +181,7 @@ export default function Layout() {
           </div>
         </main>
       </div>
+      <AssistantWidget role={role} name={profile?.full_name} />
     </div>
   );
 }
