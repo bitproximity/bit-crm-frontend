@@ -172,9 +172,10 @@ export default function AssistantWidget({ role, name }) {
 
       <button
         onClick={() => setOpen((o) => !o)} aria-label={open ? 'Cerrar Bit' : 'Abrir Bit'} title="Bit"
-        className={`bit-fab fixed z-[60] bottom-5 right-4 md:right-6 w-[76px] h-[76px] rounded-full bg-brand-panel border border-brand-violet/50 shadow-lg shadow-brand-violet/30 flex items-center justify-center ${open ? '' : 'bit-fab-idle'}`}
+        style={{ borderRadius: '9999px', background: open ? undefined : 'transparent', border: open ? undefined : 'none', boxShadow: open ? undefined : 'none' }}
+        className={`bit-fab fixed z-[60] bottom-5 right-4 md:right-6 w-[76px] h-[76px] flex items-center justify-center ${open ? 'bg-brand-panel border border-brand-border' : 'bit-fab-idle'}`}
       >
-        {open ? <X size={26} /> : <BitDrop size={52} animated />}
+        {open ? <X size={26} /> : <BitDrop size={66} animated glow />}
       </button>
     </>
   );

@@ -434,7 +434,7 @@ nav a:not([aria-current="page"]):hover { transform: translateX(2px); }
 @keyframes bit-blink { 0%,90%,100% { transform: scaleY(1) } 94% { transform: scaleY(0.1) } }
 @keyframes bit-look { 0%,38%,100% { transform: translateX(0) } 44%,60% { transform: translateX(2.2px) } 68%,84% { transform: translateX(-2.2px) } }
 @keyframes bit-think-bounce { 0%,100% { transform: translateY(0) scale(1,1) } 50% { transform: translateY(-3px) scale(0.96,1.05) } }
-@keyframes bit-ring { 0% { box-shadow: 0 0 0 0 rgba(224,0,255,0.45) } 70%,100% { box-shadow: 0 0 0 18px rgba(224,0,255,0) } }
+@keyframes bit-ring { 0% { box-shadow: 0 0 0 0 rgba(224,0,255,0.35) } 70%,100% { box-shadow: 0 0 0 20px rgba(224,0,255,0) } }
 @keyframes bit-wiggle { 0%,100% { transform: rotate(0) scale(1.1) } 25% { transform: rotate(-9deg) scale(1.1) } 75% { transform: rotate(9deg) scale(1.1) } }
 .bit-alive { animation: bit-bob 3.4s ease-in-out infinite; }
 .bit-think { animation: bit-think-bounce 0.7s ease-in-out infinite; }
@@ -444,6 +444,7 @@ nav a:not([aria-current="page"]):hover { transform: translateX(2px); }
 .bit-fab { transition: transform .2s ease; }
 .bit-fab-idle { animation: bit-ring 3.6s ease-out infinite; }
 .bit-fab:hover { animation: bit-wiggle .6s ease-in-out; }
+.bit-fab-idle { background: transparent !important; }
 @media (prefers-reduced-motion: reduce) {
   .bit-alive, .bit-think, .bit-eyes, .bit-eye, .bit-fab-idle, .bit-fab:hover { animation: none !important; }
 }

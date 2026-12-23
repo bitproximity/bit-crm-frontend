@@ -1,9 +1,9 @@
 // Mascota del asistente: gota con ojos, en los colores de Bit (degradado violeta → magenta).
 let uid = 0;
-export default function BitDrop({ size = 28, bare = false, animated = false, thinking = false, className = '' }) {
+export default function BitDrop({ size = 28, bare = false, animated = false, thinking = false, glow = false, className = '' }) {
   const id = `bd${(uid += 1)}`;
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" className={`${animated ? (thinking ? 'bit-think' : 'bit-alive') : ''} ${className}`} aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 48 48" style={glow ? { filter: 'drop-shadow(0 6px 12px rgba(133,0,255,0.55))' } : undefined} className={`${animated ? (thinking ? 'bit-think' : 'bit-alive') : ''} ${className}`} aria-hidden="true">
       {!bare && (
         <defs>
           <linearGradient id={id} x1="6" y1="6" x2="44" y2="42" gradientUnits="userSpaceOnUse">
