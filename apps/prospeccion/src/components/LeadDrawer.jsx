@@ -59,7 +59,7 @@ export default function LeadDrawer({ leadId, onClose }) {
                 <span className="chip"><BrandDot brand={brand} />{brand?.name}</span>
                 <SourceBadge source={lead.source} />
                 <Score value={lead.score} />
-                {lead.crm_deal_id && <a className="chip !text-brand-white hover:!border-brand-violet" href={`${CRM_URL}/deals/${lead.crm_deal_id}`} target="_blank" rel="noreferrer"><Database className="w-3 h-3 text-brand-violet" />trato en CRM</a>}
+                {lead.crm_deal_id && <a className="chip !text-brand-white hover:!border-brand-violet" href={`${CRM_URL}/deals/${lead.crm_deal_id}`} target="_blank" rel="noreferrer"><Database className="w-3 h-3 text-brand-violet" />{data.crmDeal ? `CRM: ${data.crmDeal.status === 'abierto' ? data.crmDeal.stage || 'abierto' : data.crmDeal.status}` : 'trato en CRM'}</a>}
               </div>
             </div>
           </div>
@@ -109,7 +109,8 @@ export default function LeadDrawer({ leadId, onClose }) {
               <h3 className="font-sora font-semibold">Datos</h3>
               <div className="flex gap-2">
                 {isPerson && config.canSpend && (!lead.email || !lead.phone) && <>
-                  <button className="btn-secondary !py-1.5 text-xs" disabled={!!busy || !config.sources.apollo} onClick={() => act('reveal', () => api.reveal(lead.id, 'apollo'), (r) => (r.found.email || r.found.phone ? 'Datos revelados con Apollo' : 'Apollo no tenía email/teléfono'))}>{busy === 'reveal' ? <Spinner /> : <Eye className="w-3.5 h-3.5" />}Revelar (Apollo)</button>
+                  <button className="btn-secondary !py-1.5 text-xs" title="1 crédito de Apollo si encuentra el email" disabled={!!busy || !config.sources.apollo} onClick={() => act('reveal', () => api.reveal(lead.id, 'apollo'), (r) => (r.found.email || r.found.phone ? 'Datos revelados con Apollo' : 'Apollo no tenía email'))}>{busy === 'reveal' ? <Spinner /> : <Eye className="w-3.5 h-3.5" />}Apollo: email</button>
+                  {!lead.phone && <button className="btn-secondary !py-1.5 text-xs" title="Email (1 crédito) + móvil (8 créditos si lo encuentra). El teléfono llega en unos minutos." disabled={!!busy || !config.sources.apollo} onClick={() => act('revealp', () => api.reveal(lead.id, 'apollo', true), (r) => (r.found.phonePending ? `${r.found.email ? 'Email revelado. ' : ''}El teléfono llega en unos minutos (Apollo lo busca aparte).` : 'Datos revelados con Apollo'))}>{busy === 'revealp' ? <Spinner /> : <Phone className="w-3.5 h-3.5" />}+ teléfono</button>}
                   <button className="btn-secondary !py-1.5 text-xs" disabled={!!busy || !config.sources.lusha} onClick={() => act('reveal2', () => api.reveal(lead.id, 'lusha'), (r) => (r.found.email || r.found.phone ? 'Datos revelados con Lusha' : 'Lusha no tenía email/teléfono'))}>{busy === 'reveal2' ? <Spinner /> : <Eye className="w-3.5 h-3.5" />}Lusha</button>
                 </>}
               </div>
@@ -183,7 +184,13 @@ export default function LeadDrawer({ leadId, onClose }) {
             <h3 className="font-sora font-semibold">Pasar a Bit CRM</h3>
             <p className="text-xs text-brand-muted mt-0.5 mb-3">Crea (o reutiliza) empresa, contacto y un trato. Los toques siguientes quedan como actividad en el CRM.</p>
             {lead.crm_deal_id ? (
-              <a className="btn-secondary" href={`${CRM_URL}/deals/${lead.crm_deal_id}`} target="_blank" rel="noreferrer"><ExternalLink className="w-4 h-4" />Ver trato en el CRM</a>
+              <div className="flex flex-wrap items-center gap-3">
+                {data.crmDeal && <div className="text-sm">
+                  <div><span className="text-brand-muted">Embudo:</span> <b>{data.crmDeal.pipeline || '—'}</b> · <span className="text-brand-muted">Etapa:</span> <b>{data.crmDeal.stage || '—'}</b></div>
+                  <div className="text-xs text-brand-muted mt-0.5">Estado del trato: <b className={data.crmDeal.status === 'ganado' ? 'text-emerald-300' : data.crmDeal.status === 'perdido' ? 'text-red-400' : 'text-brand-white'}>{data.crmDeal.status}</b>{data.crmDeal.value ? ` · ${Number(data.crmDeal.value).toLocaleString('es')} ${data.crmDeal.currency || 'USD'}` : ''} · se sincroniza solo con el motor</div>
+                </div>}
+                <a className="btn-secondary ml-auto" href={`${CRM_URL}/deals/${lead.crm_deal_id}`} target="_blank" rel="noreferrer"><ExternalLink className="w-4 h-4" />Ver trato en el CRM</a>
+              </div>
             ) : (
               <div className="grid sm:grid-cols-3 gap-3">
                 <select className="input" value={crmOpts.pipelineId} onChange={(e) => setCrmOpts({ pipelineId: e.target.value, stageId: config.pipelines.find((p) => p.id === e.target.value)?.stages?.[0]?.id || '' })}>

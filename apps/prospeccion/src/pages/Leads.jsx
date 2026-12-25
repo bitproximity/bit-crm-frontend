@@ -62,18 +62,19 @@ export default function Leads() {
     const lu = pick.length - ap;
     const lp = config.lushaUsage;
     const msg = [`Revelar email/teléfono de ${pick.length} lead${pick.length === 1 ? '' : 's'}:`,
-      ap ? `• ${ap} con Apollo (~1 crédito por email revelado)` : null,
+      ap ? `• ${ap} con Apollo (~1 crédito por email revelado${config.apolloUsage ? ` · este mes vas en ~${config.apolloUsage.credits}` : ''})` : null,
       lu ? `• ${lu} con Lusha (${lp?.email ? `${lp.email.credits} crédito(s) por email` : 'según tarifa'}${lp?.phone ? `, ${lp.phone.credits} por teléfono` : ''}${lp?.remaining != null ? ` · saldo ${lp.remaining}` : ''})` : null,
       'Solo se cobra lo que se encuentra. ¿Continuar?'].filter(Boolean).join('\n');
     if (!window.confirm(msg)) return;
+    const withPhone = ap > 0 && window.confirm(`¿Pedir también el teléfono móvil a Apollo para los ${ap} de Apollo?\nCuesta 8 créditos por teléfono encontrado y llega en unos minutos.\n(Aceptar = sí · Cancelar = solo email)`);
     setBusy(true);
     try {
-      let emails = 0; let phones = 0; let failed = 0;
+      let emails = 0; let phones = 0; let failed = 0; let pending = 0;
       for (let i = 0; i < pick.length; i += 25) {
-        const r = await api.revealBulk(pick.slice(i, i + 25).map((l) => l.id));
-        emails += r.summary.emails; phones += r.summary.phones; failed += r.summary.failed;
+        const r = await api.revealBulk(pick.slice(i, i + 25).map((l) => l.id), undefined, withPhone);
+        emails += r.summary.emails; phones += r.summary.phones; failed += r.summary.failed; pending += r.summary.phonesPending || 0;
       }
-      toast(`Revelados: ${emails} emails · ${phones} teléfonos${failed ? ` · ${failed} sin datos` : ''}`);
+      toast(`Revelados: ${emails} emails · ${phones} teléfonos${pending ? ` · ${pending} teléfonos en camino` : ''}${failed ? ` · ${failed} sin datos` : ''}`);
       setReload((x) => x + 1);
     } catch (e) { handleError(e); } finally { setBusy(false); }
   };

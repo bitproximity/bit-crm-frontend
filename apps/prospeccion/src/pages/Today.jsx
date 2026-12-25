@@ -12,7 +12,7 @@ export default function Today() {
     setChecking(true);
     try {
       const r = await api.checkReplies();
-      if (r.replies || r.bounces) { toast(`${r.replies} respuesta${r.replies === 1 ? '' : 's'} nueva${r.replies === 1 ? '' : 's'}${r.bounces ? ` · ${r.bounces} rebote${r.bounces === 1 ? '' : 's'}` : ''}`); setReload((x) => x + 1); }
+      if (r.replies || r.bounces) { toast(`${r.replies} respuesta${r.replies === 1 ? '' : 's'} nueva${r.replies === 1 ? '' : 's'}${r.toCrm ? ` · ${r.toCrm} pasada${r.toCrm === 1 ? '' : 's'} al CRM` : ''}${r.bounces ? ` · ${r.bounces} rebote${r.bounces === 1 ? '' : 's'}` : ''}`); setReload((x) => x + 1); }
       else if (!silent) toast(`Sin respuestas nuevas (${r.checked} hilos revisados)`);
     } catch (e) { if (!silent) handleError(e); } finally { setChecking(false); }
   };

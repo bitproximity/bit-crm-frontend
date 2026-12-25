@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { MapPin, Search, Globe, Phone, Linkedin, Star, Plus, CheckSquare, Square, AlertCircle, Database, Lock, Bookmark, BookmarkPlus, X, Coins, EyeOff, Mail } from 'lucide-react';
 import { useEngine } from '../App';
 import { api } from '../lib/api';
-import { Spinner, Score, Empty, BrandDot } from '../components/ui';
+import { Spinner, Score, Empty, BrandDot, Segmented } from '../components/ui';
 
 const COUNTRIES = ['Panamá', 'Colombia', 'Ecuador', 'México', 'República Dominicana', 'Perú', 'Paraguay', 'Argentina', 'Guatemala', 'Costa Rica', 'El Salvador', 'Chile', 'Estados Unidos'];
 const COUNTRY_EN = { Panamá: 'Panama', Colombia: 'Colombia', Ecuador: 'Ecuador', México: 'Mexico', 'República Dominicana': 'Dominican Republic', Perú: 'Peru', Paraguay: 'Paraguay', Argentina: 'Argentina', Guatemala: 'Guatemala', 'Costa Rica': 'Costa Rica', 'El Salvador': 'El Salvador', Chile: 'Chile', 'Estados Unidos': 'United States' };
@@ -44,8 +44,9 @@ export default function SearchPage() {
   const [adding, setAdding] = useState(false);
   const [page, setPage] = useState(1);
   const [meta, setMeta] = useState({});
-  const [onlyNew, setOnlyNew] = useState(() => localStorage.getItem('motor:onlyNew') !== 'false');
-  useEffect(() => { localStorage.setItem('motor:onlyNew', String(onlyNew)); }, [onlyNew]);
+  // Qué ocultar: nada · personas repetidas (ya contacto del CRM o en el motor) · también empresas que ya están en el CRM
+  const [hideMode, setHideMode] = useState(() => localStorage.getItem('motor:hideMode') || 'companies');
+  useEffect(() => { localStorage.setItem('motor:hideMode', hideMode); }, [hideMode]);
   const [saved, setSaved] = useState([]);
   const [saving, setSaving] = useState(null); // nombre en edición
   const [activeSaved, setActiveSaved] = useState(null);
@@ -117,14 +118,17 @@ export default function SearchPage() {
       if (r.lushaUsage) setLusha(r.lushaUsage);
       if (source === 'lusha' && r.creditsCharged != null) toast(`Lusha cobró ${r.creditsCharged} crédito${r.creditsCharged === 1 ? '' : 's'}${r.lushaUsage?.remaining != null ? ` · quedan ${r.lushaUsage.remaining.toLocaleString('es')}` : ''}`);
       if (activeSaved && !append) {
-        const fresh = r.candidates.filter((c) => !c.in_engine && !c.crm_company_id).length;
+        const fresh = r.candidates.filter((c) => !c.in_engine && !c.crm_company_id && !c.crm_contact_id).length;
         api.savedRan(activeSaved, { total: r.total, new: fresh }).then((x) => setSaved((l) => l.map((it) => (it.id === x.item.id ? x.item : it)))).catch(() => {});
       }
     } catch (e) { handleError(e); } finally { setLoading(false); }
   };
 
-  const known = useMemo(() => (results || []).filter((c) => c.in_engine || c.crm_company_id).length, [results]);
-  const visible = useMemo(() => (results || []).filter((c) => !onlyNew || (!c.in_engine && !c.crm_company_id)), [results, onlyNew]);
+  const isDupPerson = (c) => !!(c.in_engine || c.crm_contact_id);
+  const isKnown = (c) => isDupPerson(c) || !!c.crm_company_id;
+  const known = useMemo(() => (results || []).filter(isKnown).length, [results]); // eslint-disable-line react-hooks/exhaustive-deps
+  const dupPeople = useMemo(() => (results || []).filter(isDupPerson).length, [results]); // eslint-disable-line react-hooks/exhaustive-deps
+  const visible = useMemo(() => (results || []).filter((c) => (hideMode === 'all' ? true : hideMode === 'people' ? !isDupPerson(c) : !isKnown(c))), [results, hideMode]); // eslint-disable-line react-hooks/exhaustive-deps
   const selectable = useMemo(() => visible.filter((c) => !c.in_engine), [visible]);
   const toggle = (k) => setSelected((s) => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; });
   const allOn = selectable.length > 0 && selectable.every((c) => selected.has(c.source_key));
@@ -233,6 +237,11 @@ export default function SearchPage() {
           <button className="btn-primary" disabled={loading || !srcOk}>{loading ? <Spinner /> : <Search className="w-4 h-4" />}Buscar</button>
           {!srcOk && <span className="text-xs text-amber-300 flex items-center gap-1.5"><AlertCircle className="w-3.5 h-3.5" />
             {source === 'places' ? 'Google Maps está pausado: requiere activar la facturación de Google.' : source === 'lusha' && !config.canSpend ? 'Lusha gasta créditos: solo admin.' : `Falta la clave de ${source} en Railway.`}</span>}
+          {source === 'apollo' && srcOk && config.apolloUsage && (
+            <span className="text-xs text-brand-muted flex items-center gap-1.5"><Coins className="w-3.5 h-3.5 text-amber-300" />
+              Buscar es gratis · este mes revelaste <b className="text-brand-white">{config.apolloUsage.emails}</b> emails y <b className="text-brand-white">{config.apolloUsage.phones}</b> teléfonos (~{config.apolloUsage.credits} créditos)
+            </span>
+          )}
           {source === 'lusha' && srcOk && (
             <span className="text-xs text-brand-muted flex items-center gap-1.5"><Coins className="w-3.5 h-3.5 text-amber-300" />
               Esta búsqueda gasta hasta <b className="text-brand-white">{Math.ceil((Number(f.lushaSize) || 10) * (lusha?.perResult || 1))}</b> créditos
@@ -262,17 +271,20 @@ export default function SearchPage() {
             </button>
             <span className="text-sm text-brand-muted">{visible.length} de {results.length} cargados{meta.total ? ` · ${meta.total.toLocaleString('es')} en total` : ''}</span>
             {known > 0 && (
-              <label className="flex items-center gap-2 text-sm cursor-pointer select-none chip !py-1">
-                <input type="checkbox" checked={onlyNew} onChange={(e) => setOnlyNew(e.target.checked)} className="accent-[#8500FF]" />
-                <EyeOff className="w-3.5 h-3.5" />Solo nuevos <span className="text-brand-muted">({known} ya en CRM o motor)</span>
-              </label>
+              <span className="flex items-center gap-2 text-xs text-brand-muted"><EyeOff className="w-3.5 h-3.5" />
+                <Segmented value={hideMode} onChange={setHideMode} options={[
+                  { id: 'companies', label: `Solo empresas nuevas` },
+                  { id: 'people', label: `Ocultar personas repetidas (${dupPeople})` },
+                  { id: 'all', label: `Ver todo (${known} conocidos)` },
+                ]} />
+              </span>
             )}
             {meta.hidden > 0 && <span className="text-xs text-brand-muted">{meta.hidden} ocultos por cargo excluido</span>}
             <div className="ml-auto flex gap-2">
               <button className="btn-primary" disabled={!selected.size || adding} onClick={add}>{adding ? <Spinner /> : <Plus className="w-4 h-4" />}Agregar {selected.size || ''} al motor</button>
             </div>
           </div>
-          {visible.length === 0 && <div className="px-4 py-8 text-center text-sm text-brand-muted">Todos los de esta página ya están en el CRM o en el motor. Carga más o desmarca «Solo nuevos».</div>}
+          {visible.length === 0 && <div className="px-4 py-8 text-center text-sm text-brand-muted">Todos los de esta página ya son conocidos. Carga más o elige «Ver todo».</div>}
           <div className="divide-y divide-brand-border">
             {visible.map((c) => (
               <div key={c.source_key} className={`flex items-start gap-3 px-4 py-3 ${c.in_engine ? 'opacity-60' : 'hover:bg-brand-panel2/60'}`}>
@@ -285,7 +297,9 @@ export default function SearchPage() {
                     {c.title && <span className="text-sm text-brand-muted">· {c.title}</span>}
                     {c.in_engine && <span className="chip !text-emerald-300 !border-emerald-500/40">ya en el motor</span>}
                     {!c.in_engine && c.company_in_engine?.length > 0 && <span className="chip" title={c.company_in_engine.map((x) => `${brandById[x.brand]?.name}: ${x.status}`).join(' · ')}>empresa en {c.company_in_engine.length} marca(s)</span>}
-                    {c.crm_company_id && <span className="chip" title="La empresa ya existe en Bit CRM"><Database className="w-3 h-3 text-brand-violet" />empresa en el CRM</span>}
+                    {c.crm_contact_id
+                      ? <span className="chip !text-amber-300 !border-amber-500/40" title="Esta persona ya es contacto en Bit CRM"><Database className="w-3 h-3" />contacto en el CRM</span>
+                      : c.crm_company_id && <span className="chip" title="La empresa ya existe en Bit CRM; la persona es nueva"><Database className="w-3 h-3 text-brand-violet" />empresa en el CRM</span>}
                   </div>
                   <div className="text-sm text-brand-muted mt-0.5 flex flex-wrap gap-x-4 gap-y-1">
                     {c.first_name && c.company_name && <span>{c.company_name}</span>}
