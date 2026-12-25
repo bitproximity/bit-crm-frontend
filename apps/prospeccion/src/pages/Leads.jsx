@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Users, Search, Plus, Download, Database, X, Table2, Columns3, CheckSquare, Square, Trash2, Mail, Phone, Linkedin } from 'lucide-react';
+import { Users, Search, Plus, Download, Database, X, Table2, Columns3, CheckSquare, Square, Trash2, Mail, Phone, Linkedin, Eye, Send } from 'lucide-react';
+import BulkSend from '../components/BulkSend';
 import { useEngine } from '../App';
 import { api } from '../lib/api';
 import { Spinner, Empty, Avatar, StatusBadge, Score, SourceBadge, BrandDot, STATUS_META, leadName, relDay, PageHeader, Segmented } from '../components/ui';
@@ -8,7 +9,8 @@ function csvCell(v) { const s = v == null ? '' : String(v); return /[",\n;]/.tes
 const BOARD = ['nuevo', 'en_secuencia', 'respondio', 'reunion', 'ganado', 'descartado'];
 
 export default function Leads() {
-  const { brand, brandById, handleError, openLead, toast } = useEngine();
+  const { brand, brandById, handleError, openLead, toast, config } = useEngine();
+  const [bulkSend, setBulkSend] = useState(null);
   const [view, setView] = useState(() => localStorage.getItem('motor:leadsView') || 'table');
   const [status, setStatus] = useState('');
   const [source, setSource] = useState('');
@@ -49,6 +51,30 @@ export default function Leads() {
       for (let i = 0; i < ids.length; i += 8) await Promise.all(ids.slice(i, i + 8).map(fn));
       toast(okMsg(ids.length));
       setReload((r) => r + 1);
+    } catch (e) { handleError(e); } finally { setBusy(false); }
+  };
+
+  // Revelar email/teléfono en lote (gasta créditos: se confirma antes con el costo estimado)
+  const revealSelected = async () => {
+    const pick = leads.filter((l) => selected.has(l.id) && l.first_name && (!l.email || !l.phone));
+    if (!pick.length) { toast('Los seleccionados ya tienen datos o son negocios (no personas).', 'error'); return; }
+    const ap = pick.filter((l) => l.source !== 'lusha').length;
+    const lu = pick.length - ap;
+    const lp = config.lushaUsage;
+    const msg = [`Revelar email/teléfono de ${pick.length} lead${pick.length === 1 ? '' : 's'}:`,
+      ap ? `• ${ap} con Apollo (~1 crédito por email revelado)` : null,
+      lu ? `• ${lu} con Lusha (${lp?.email ? `${lp.email.credits} crédito(s) por email` : 'según tarifa'}${lp?.phone ? `, ${lp.phone.credits} por teléfono` : ''}${lp?.remaining != null ? ` · saldo ${lp.remaining}` : ''})` : null,
+      'Solo se cobra lo que se encuentra. ¿Continuar?'].filter(Boolean).join('\n');
+    if (!window.confirm(msg)) return;
+    setBusy(true);
+    try {
+      let emails = 0; let phones = 0; let failed = 0;
+      for (let i = 0; i < pick.length; i += 25) {
+        const r = await api.revealBulk(pick.slice(i, i + 25).map((l) => l.id));
+        emails += r.summary.emails; phones += r.summary.phones; failed += r.summary.failed;
+      }
+      toast(`Revelados: ${emails} emails · ${phones} teléfonos${failed ? ` · ${failed} sin datos` : ''}`);
+      setReload((x) => x + 1);
     } catch (e) { handleError(e); } finally { setBusy(false); }
   };
 
@@ -94,6 +120,8 @@ export default function Leads() {
             <option value="">Cambiar estado…</option>
             {Object.entries(STATUS_META).map(([k, m]) => <option key={k} value={k}>{m.label}</option>)}
           </select>
+          <button className="btn-primary !py-1.5" disabled={busy} onClick={() => setBulkSend(leads.filter((l) => selected.has(l.id)))}><Send className="w-4 h-4" />Enviar email ({leads.filter((l) => selected.has(l.id) && l.email).length})</button>
+          {config.canSpend && <button className="btn-secondary !py-1.5" disabled={busy} onClick={() => revealSelected()}><Eye className="w-4 h-4" />Revelar datos</button>}
           <button className="btn-secondary !py-1.5" disabled={busy} onClick={() => exportCsv(leads.filter((l) => selected.has(l.id)))}><Download className="w-4 h-4" />Exportar</button>
           <button className="btn-ghost !py-1.5 text-red-400" disabled={busy} onClick={() => window.confirm(`¿Eliminar ${selected.size} leads del motor? (No toca el CRM)`) && bulk((id) => api.deleteLead(id), (n) => `${n} leads eliminados`)}><Trash2 className="w-4 h-4" />Eliminar</button>
           {busy && <Spinner className="w-4 h-4 text-brand-violet" />}
@@ -176,6 +204,7 @@ export default function Leads() {
           </table>
         </div>
       )}
+      {bulkSend && <BulkSend leads={bulkSend} onClose={() => setBulkSend(null)} onDone={() => setReload((r) => r + 1)} />}
       {showAdd && <AddManual onClose={() => setShowAdd(false)} onSaved={() => { setShowAdd(false); setReload((r) => r + 1); }} />}
     </div>
   );

@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { MapPin, Search, Globe, Phone, Linkedin, Star, Plus, CheckSquare, Square, AlertCircle, Database, Lock } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { MapPin, Search, Globe, Phone, Linkedin, Star, Plus, CheckSquare, Square, AlertCircle, Database, Lock, Bookmark, BookmarkPlus, X, Coins, EyeOff, Mail } from 'lucide-react';
 import { useEngine } from '../App';
 import { api } from '../lib/api';
 import { Spinner, Score, Empty, BrandDot } from '../components/ui';
@@ -32,7 +32,7 @@ function ChipInput({ value, onChange, suggestions, placeholder }) {
 }
 
 export default function SearchPage() {
-  const { config, brand: globalBrand, brandById, toast, handleError, openLead } = useEngine();
+  const { config, brand: globalBrand, setBrand, brandById, toast, handleError, openLead } = useEngine();
   const brandId = globalBrand || config.brands[0].id;
   const brand = brandById[brandId];
   const [source, setSource] = useState(() => (localStorage.getItem('motor:source') || 'apollo'));
@@ -44,18 +44,61 @@ export default function SearchPage() {
   const [adding, setAdding] = useState(false);
   const [page, setPage] = useState(1);
   const [meta, setMeta] = useState({});
+  const [onlyNew, setOnlyNew] = useState(() => localStorage.getItem('motor:onlyNew') !== 'false');
+  useEffect(() => { localStorage.setItem('motor:onlyNew', String(onlyNew)); }, [onlyNew]);
+  const [saved, setSaved] = useState([]);
+  const [saving, setSaving] = useState(null); // nombre en edición
+  const [activeSaved, setActiveSaved] = useState(null);
+  const [lusha, setLusha] = useState(config.lushaUsage || null);
+  const pending = useRef(null);
+  const [autoRun, setAutoRun] = useState(0);
+  useEffect(() => { api.savedSearches().then((r) => setSaved(r.items)).catch(() => {}); }, []);
 
   // Filtros por defecto según la marca
+  const defaults = () => ({
+    query: brand.placesQueries?.[0] || '', city: '', country: 'Panamá', minRating: '', minReviews: '',
+    titles: (brand.titles || []).slice(0, 2).join(', '), keywords: '', domains: '', sizes: [],
+    departments: (brand.departments || []).slice(0, 1).join(', '), companies: '',
+    exactTitles: false, excludeTitles: '', lushaSize: 10,
+  });
   useEffect(() => {
-    setF({
-      query: brand.placesQueries?.[0] || '', city: '', country: 'Panamá', minRating: '', minReviews: '',
-      titles: (brand.titles || []).slice(0, 2).join(', '), keywords: '', domains: '', sizes: [],
-      departments: (brand.departments || []).slice(0, 1).join(', '), companies: '',
-    });
+    const p = pending.current;
+    if (p && p.brand === brandId) {
+      pending.current = null;
+      setF({ ...defaults(), ...(p.filters || {}) });
+      setSource(p.source);
+      setActiveSaved(p.id);
+      setAutoRun((n) => n + 1);
+    } else {
+      setF(defaults());
+      setActiveSaved(null);
+    }
     setResults(null); setSelected(new Set());
   }, [brandId]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const set = (k) => (v) => setF((p) => ({ ...p, [k]: typeof v === 'object' && v?.target ? v.target.value : v }));
+  const applySaved = (it) => {
+    if (it.brand !== brandId) { pending.current = it; setBrand(it.brand); return; }
+    setF({ ...defaults(), ...(it.filters || {}) });
+    setSource(it.source);
+    setActiveSaved(it.id);
+    setAutoRun((n) => n + 1);
+  };
+  useEffect(() => { if (autoRun) run(1); }, [autoRun]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const saveCurrent = async () => {
+    const name = String(saving || '').trim();
+    if (!name) return;
+    try {
+      const r = await api.saveSearch({ name, brand: brandId, source, filters: f });
+      setSaved((l) => [r.item, ...l]); setActiveSaved(r.item.id); setSaving(null);
+      toast('Búsqueda guardada');
+    } catch (e) { handleError(e); }
+  };
+  const removeSaved = async (it) => {
+    try { await api.deleteSaved(it.id); setSaved((l) => l.filter((x) => x.id !== it.id)); if (activeSaved === it.id) setActiveSaved(null); } catch (e) { handleError(e); }
+  };
+
+  const set = (k) => (v) => { setActiveSaved(null); setF((p) => ({ ...p, [k]: typeof v === 'object' && v?.target ? v.target.value : v })); };
   const srcOk = source === 'places' ? config.sources.places : source === 'apollo' ? config.sources.apollo : config.sources.lusha && config.canSpend;
 
   const run = async (nextPage = 1, append = false) => {
@@ -64,17 +107,25 @@ export default function SearchPage() {
       const filters = source === 'places'
         ? { query: f.query, city: f.city, country: f.country, minRating: f.minRating, minReviews: f.minReviews, pageToken: append ? meta.nextPageToken : undefined }
         : source === 'apollo'
-          ? { titles: f.titles, country: COUNTRY_EN[f.country] || f.country, keywords: f.keywords, domains: f.domains, sizes: f.sizes }
-          : { departments: f.departments, country: COUNTRY_EN[f.country] || f.country, companies: f.companies, domains: f.domains, sizes: f.sizes };
+          ? { titles: f.titles, country: COUNTRY_EN[f.country] || f.country, keywords: f.keywords, domains: f.domains, sizes: f.sizes, exactTitles: f.exactTitles, excludeTitles: f.excludeTitles }
+          : { departments: f.departments, country: COUNTRY_EN[f.country] || f.country, companies: f.companies, domains: f.domains, sizes: f.sizes, excludeTitles: f.excludeTitles, size: f.lushaSize };
       const r = await api.search({ source, brand: brandId, filters, page: nextPage });
       setResults((prev) => (append && prev ? [...prev, ...r.candidates] : r.candidates));
-      setMeta({ total: r.total, hasMore: r.hasMore, nextPageToken: r.nextPageToken });
+      setMeta((m) => ({ total: r.total, hasMore: r.hasMore, nextPageToken: r.nextPageToken, hidden: (append ? m.hidden || 0 : 0) + (r.hidden || 0) }));
       setPage(nextPage);
       if (!append) setSelected(new Set());
+      if (r.lushaUsage) setLusha(r.lushaUsage);
+      if (source === 'lusha' && r.creditsCharged != null) toast(`Lusha cobró ${r.creditsCharged} crédito${r.creditsCharged === 1 ? '' : 's'}${r.lushaUsage?.remaining != null ? ` · quedan ${r.lushaUsage.remaining.toLocaleString('es')}` : ''}`);
+      if (activeSaved && !append) {
+        const fresh = r.candidates.filter((c) => !c.in_engine && !c.crm_company_id).length;
+        api.savedRan(activeSaved, { total: r.total, new: fresh }).then((x) => setSaved((l) => l.map((it) => (it.id === x.item.id ? x.item : it)))).catch(() => {});
+      }
     } catch (e) { handleError(e); } finally { setLoading(false); }
   };
 
-  const selectable = useMemo(() => (results || []).filter((c) => !c.in_engine), [results]);
+  const known = useMemo(() => (results || []).filter((c) => c.in_engine || c.crm_company_id).length, [results]);
+  const visible = useMemo(() => (results || []).filter((c) => !onlyNew || (!c.in_engine && !c.crm_company_id)), [results, onlyNew]);
+  const selectable = useMemo(() => visible.filter((c) => !c.in_engine), [visible]);
   const toggle = (k) => setSelected((s) => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; });
   const allOn = selectable.length > 0 && selectable.every((c) => selected.has(c.source_key));
 
@@ -99,13 +150,29 @@ export default function SearchPage() {
         </div>
       </div>
 
+      {/* Búsquedas guardadas */}
+      {saved.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-brand-muted flex items-center gap-1.5"><Bookmark className="w-3.5 h-3.5" />Guardadas</span>
+          {saved.map((it) => (
+            <span key={it.id} className={`chip !pr-1 hover:border-brand-violet ${activeSaved === it.id ? '!border-brand-violet !text-brand-white bg-brand-violet/15' : ''}`}>
+              <button onClick={() => applySaved(it)} className="flex items-center gap-1.5" title={`${brandById[it.brand]?.name} · ${it.source}${it.last_run_at ? ` · última: ${new Date(it.last_run_at).toLocaleDateString('es')}` : ''}`}>
+                <BrandDot brand={brandById[it.brand]} size={6} />{it.name}
+                {it.last_new != null && <span className="font-mono text-[10px] px-1 rounded bg-emerald-500/15 text-emerald-300">{it.last_new} nuevos</span>}
+              </button>
+              <button onClick={() => removeSaved(it)} className="p-0.5 text-brand-muted hover:text-red-400" aria-label="Borrar búsqueda"><X className="w-3 h-3" /></button>
+            </span>
+          ))}
+        </div>
+      )}
+
       {/* Fuentes */}
       <div className="grid sm:grid-cols-3 gap-3">
         {SOURCES.map((s) => {
           const configured = s.id === 'places' ? config.sources.places : s.id === 'apollo' ? config.sources.apollo : config.sources.lusha;
           const locked = s.id === 'lusha' && !config.canSpend;
           return (
-            <button key={s.id} onClick={() => { setSource(s.id); setResults(null); }} className={`card p-4 text-left transition-colors ${source === s.id ? '!border-brand-violet bg-brand-panel2' : 'hover:border-brand-muted/40'}`}>
+            <button key={s.id} onClick={() => { setSource(s.id); setResults(null); setActiveSaved(null); }} className={`card p-4 text-left transition-colors ${source === s.id ? '!border-brand-violet bg-brand-panel2' : 'hover:border-brand-muted/40'}`}>
               <div className="flex items-center gap-2 font-semibold text-sm">
                 <s.icon className="w-4 h-4" style={{ color: s.color }} />{s.label}
                 {!configured && <span className="ml-auto chip !text-amber-300 !border-amber-500/40">{s.id === 'places' ? 'pausado' : 'sin configurar'}</span>}
@@ -144,32 +211,70 @@ export default function SearchPage() {
                 return <button type="button" key={v} onClick={() => set('sizes')(on ? f.sizes.filter((x) => x !== v) : [...(f.sizes || []), v])} className={`chip hover:border-brand-violet ${on ? '!border-brand-violet !text-brand-white bg-brand-violet/15' : ''}`}>{l}</button>;
               })}</div>
             </div>
+            <div className="md:col-span-5"><label className="label">Excluir cargos con</label><input className="input" value={f.excludeTitles || ''} onChange={set('excludeTitles')} placeholder="asistente, practicante, veterinari, aeroportuari" /></div>
+            <div className="md:col-span-7 flex flex-wrap items-end gap-4">
+              {source === 'apollo' && (
+                <label className="flex items-center gap-2 text-sm cursor-pointer select-none pb-2">
+                  <input type="checkbox" checked={!!f.exactTitles} onChange={(e) => set('exactTitles')(e.target.checked)} className="accent-[#8500FF]" />
+                  Solo el cargo exacto <span className="text-xs text-brand-muted">(sin cargos parecidos)</span>
+                </label>
+              )}
+              {source === 'lusha' && (
+                <div><label className="label">Resultados por búsqueda</label>
+                  <div className="flex gap-1.5">{[10, 25, 50].map((n) => (
+                    <button type="button" key={n} onClick={() => set('lushaSize')(n)} className={`chip hover:border-brand-violet ${Number(f.lushaSize) === n ? '!border-brand-violet !text-brand-white bg-brand-violet/15' : ''}`}>{n}</button>
+                  ))}</div>
+                </div>
+              )}
+            </div>
           </div>
         )}
         <div className="flex items-center gap-3 mt-5">
           <button className="btn-primary" disabled={loading || !srcOk}>{loading ? <Spinner /> : <Search className="w-4 h-4" />}Buscar</button>
           {!srcOk && <span className="text-xs text-amber-300 flex items-center gap-1.5"><AlertCircle className="w-3.5 h-3.5" />
             {source === 'places' ? 'Google Maps está pausado: requiere activar la facturación de Google.' : source === 'lusha' && !config.canSpend ? 'Lusha gasta créditos: solo admin.' : `Falta la clave de ${source} en Railway.`}</span>}
-          {source === 'lusha' && srcOk && <span className="text-xs text-brand-muted">Cada resultado de Lusha consume créditos.</span>}
+          {source === 'lusha' && srcOk && (
+            <span className="text-xs text-brand-muted flex items-center gap-1.5"><Coins className="w-3.5 h-3.5 text-amber-300" />
+              Esta búsqueda gasta hasta <b className="text-brand-white">{Math.ceil((Number(f.lushaSize) || 10) * (lusha?.perResult || 1))}</b> créditos
+              {lusha?.remaining != null && <> · saldo <b className="text-brand-white">{lusha.remaining.toLocaleString('es')}</b>{lusha.total ? ` de ${lusha.total.toLocaleString('es')}` : ''}</>}
+            </span>
+          )}
+          <div className="ml-auto flex items-center gap-2">
+            {saving === null
+              ? <button type="button" className="btn-ghost" onClick={() => setSaving('')}><BookmarkPlus className="w-4 h-4" />Guardar búsqueda</button>
+              : <>
+                <input autoFocus className="input !w-60 !py-1.5" value={saving} onChange={(e) => setSaving(e.target.value)} placeholder="Restaurantes Panamá · Marketing" onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); saveCurrent(); } if (e.key === 'Escape') setSaving(null); }} />
+                <button type="button" className="btn-secondary !py-1.5" onClick={saveCurrent} disabled={!saving.trim()}>Guardar</button>
+                <button type="button" className="btn-ghost !px-2" onClick={() => setSaving(null)}><X className="w-4 h-4" /></button>
+              </>}
+          </div>
           {source === 'places' && srcOk && config.placesUsage && <span className="text-xs text-brand-muted">Cupo gratis del mes: {config.placesUsage.used}/{config.placesUsage.cap} búsquedas (se reinicia el día 1)</span>}
         </div>
       </form>
 
       {/* Resultados */}
-      {results && results.length === 0 && <Empty icon={Search} title="Sin resultados" text="Prueba con menos filtros, otra ciudad u otro cargo." />}
+      {results && results.length === 0 && <Empty icon={Search} title="Sin resultados" text={meta.hidden ? `Se ocultaron ${meta.hidden} por los cargos excluidos. Afloja la exclusión o cambia el cargo.` : 'Prueba con menos filtros, otra ciudad u otro cargo. Si marcaste «solo el cargo exacto», desmárcalo.'} />}
       {results && results.length > 0 && (
         <div className="card overflow-hidden">
           <div className="flex flex-wrap items-center gap-3 px-4 py-3 border-b border-brand-border">
             <button className="btn-ghost !px-2" onClick={() => setSelected(allOn ? new Set() : new Set(selectable.map((c) => c.source_key)))}>
               {allOn ? <CheckSquare className="w-4 h-4 text-brand-violet" /> : <Square className="w-4 h-4" />}Todos
             </button>
-            <span className="text-sm text-brand-muted">{results.length} resultados{meta.total ? ` de ${meta.total.toLocaleString('es')}` : ''}</span>
+            <span className="text-sm text-brand-muted">{visible.length} de {results.length} cargados{meta.total ? ` · ${meta.total.toLocaleString('es')} en total` : ''}</span>
+            {known > 0 && (
+              <label className="flex items-center gap-2 text-sm cursor-pointer select-none chip !py-1">
+                <input type="checkbox" checked={onlyNew} onChange={(e) => setOnlyNew(e.target.checked)} className="accent-[#8500FF]" />
+                <EyeOff className="w-3.5 h-3.5" />Solo nuevos <span className="text-brand-muted">({known} ya en CRM o motor)</span>
+              </label>
+            )}
+            {meta.hidden > 0 && <span className="text-xs text-brand-muted">{meta.hidden} ocultos por cargo excluido</span>}
             <div className="ml-auto flex gap-2">
               <button className="btn-primary" disabled={!selected.size || adding} onClick={add}>{adding ? <Spinner /> : <Plus className="w-4 h-4" />}Agregar {selected.size || ''} al motor</button>
             </div>
           </div>
+          {visible.length === 0 && <div className="px-4 py-8 text-center text-sm text-brand-muted">Todos los de esta página ya están en el CRM o en el motor. Carga más o desmarca «Solo nuevos».</div>}
           <div className="divide-y divide-brand-border">
-            {results.map((c) => (
+            {visible.map((c) => (
               <div key={c.source_key} className={`flex items-start gap-3 px-4 py-3 ${c.in_engine ? 'opacity-60' : 'hover:bg-brand-panel2/60'}`}>
                 <button disabled={!!c.in_engine} onClick={() => toggle(c.source_key)} className="mt-1">
                   {selected.has(c.source_key) ? <CheckSquare className="w-4 h-4 text-brand-violet" /> : <Square className="w-4 h-4 text-brand-muted" />}
@@ -180,7 +285,7 @@ export default function SearchPage() {
                     {c.title && <span className="text-sm text-brand-muted">· {c.title}</span>}
                     {c.in_engine && <span className="chip !text-emerald-300 !border-emerald-500/40">ya en el motor</span>}
                     {!c.in_engine && c.company_in_engine?.length > 0 && <span className="chip" title={c.company_in_engine.map((x) => `${brandById[x.brand]?.name}: ${x.status}`).join(' · ')}>empresa en {c.company_in_engine.length} marca(s)</span>}
-                    {c.crm_company_id && <span className="chip"><Database className="w-3 h-3 text-brand-violet" />en el CRM</span>}
+                    {c.crm_company_id && <span className="chip" title="La empresa ya existe en Bit CRM"><Database className="w-3 h-3 text-brand-violet" />empresa en el CRM</span>}
                   </div>
                   <div className="text-sm text-brand-muted mt-0.5 flex flex-wrap gap-x-4 gap-y-1">
                     {c.first_name && c.company_name && <span>{c.company_name}</span>}
@@ -189,6 +294,7 @@ export default function SearchPage() {
                   </div>
                   <div className="flex flex-wrap gap-3 mt-1.5 text-xs">
                     {c.phone && <span className="flex items-center gap-1 text-emerald-300"><Phone className="w-3 h-3" />{c.phone}</span>}
+                    {!c.email && c.has_email && <span className="flex items-center gap-1 text-brand-ice/80"><Mail className="w-3 h-3" />email disponible</span>}
                     {c.website && <a href={c.website} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-brand-ice hover:underline"><Globe className="w-3 h-3" />{c.company_domain || 'web'}</a>}
                     {c.linkedin_url && <a href={c.linkedin_url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-[#4c9be8] hover:underline"><Linkedin className="w-3 h-3" />LinkedIn</a>}
                     {c.rating != null && <span className="flex items-center gap-1 text-amber-300"><Star className="w-3 h-3" />{c.rating} ({c.reviews})</span>}
@@ -196,7 +302,8 @@ export default function SearchPage() {
                   </div>
                 </div>
                 <div className="flex flex-col items-end gap-2">
-                  <Score value={c.score} />
+                  <Score value={c.score} reasons={c.score_reasons} />
+                  {c.score_reasons?.[0] && <span className="text-[10px] text-brand-muted max-w-[140px] text-right leading-tight">{c.score_reasons.slice(0, 2).map((x) => x.replace(/ [+−-]\d+$/, '')).join(' · ')}</span>}
                   {c.in_engine?.id && <button className="text-xs text-brand-violet hover:underline" onClick={() => openLead(c.in_engine.id)}>abrir</button>}
                 </div>
               </div>

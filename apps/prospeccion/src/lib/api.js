@@ -47,4 +47,12 @@ export const api = {
   stats: (days = 30) => request(`/stats?days=${days}`),
   crmLists: () => request('/crm-lists'),
   importCrm: (brand, tagId) => request('/import-crm', { method: 'POST', body: { brand, tagId } }),
+  revealBulk: (ids, provider) => request('/leads/reveal-bulk', { method: 'POST', body: { ids, provider } }),
+  lushaUsage: () => request('/lusha-usage'),
+  previewBrands: (id, body) => request(`/leads/${id}/preview-brands`, { method: 'POST', body }),
+  checkReplies: () => request('/check-replies', { method: 'POST' }),
+  savedSearches: () => request('/saved-searches'),
+  saveSearch: (body) => request('/saved-searches', { method: 'POST', body }),
+  savedRan: (id, body) => request(`/saved-searches/${id}/ran`, { method: 'POST', body }),
+  deleteSaved: (id) => request(`/saved-searches/${id}`, { method: 'DELETE' }),
 };

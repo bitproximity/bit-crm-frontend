@@ -3,6 +3,7 @@ import { Mail, Phone, Linkedin, Globe, MapPin, Star, Eye, Users, Database, Clock
 import { useEngine } from '../App';
 import { api, CRM_URL } from '../lib/api';
 import Composer from './Composer';
+import BrandCompare from './BrandCompare';
 import { Drawer, Spinner, Avatar, Tabs, StatusBadge, Score, SourceBadge, ChannelIcon, BrandDot, STATUS_META, CHANNEL_META, leadName, fmtDate, relDay } from './ui';
 
 export default function LeadDrawer({ leadId, onClose }) {
@@ -98,6 +99,7 @@ export default function LeadDrawer({ leadId, onClose }) {
           {tab === 'msg' && (<>
           {/* Composer */}
           <Composer lead={lead} defaultChannel={cad[Math.min(lead.step, cad.length - 1)]?.channel === 'email' && !lead.email ? (lead.phone ? 'whatsapp' : 'linkedin') : cad[Math.min(lead.step, cad.length - 1)]?.channel} onDone={() => { load(); refresh?.(); }} />
+          <BrandCompare key={lead.id} lead={lead} />
           </>)}
 
           {tab === 'data' && (<>
@@ -161,10 +163,10 @@ export default function LeadDrawer({ leadId, onClose }) {
             {data.touches.length === 0 ? <p className="text-sm text-brand-muted">Sin toques todavía.</p> : (
               <ol className="space-y-3">
                 {data.touches.map((t) => (
-                  <li key={t.id} className="flex gap-3">
+                  <li key={t.id} className={`flex gap-3 ${t.kind === 'reply' ? 'rounded-lg border p-2.5 ' + (t.meta?.bounce ? 'border-red-500/40 bg-red-500/5' : 'border-amber-400/50 bg-amber-400/5') : ''}`}>
                     <span className="mt-0.5"><ChannelIcon channel={t.channel} /></span>
                     <div className="flex-1 min-w-0">
-                      <div className="text-xs text-brand-muted">{fmtDate(t.created_at)} · {CHANNEL_META[t.channel]?.label}{t.step != null && t.kind === 'sent' ? ` · paso ${t.step + 1}` : ''}{t.meta?.from ? ` · desde ${t.meta.from}` : ''}</div>
+                      <div className="text-xs text-brand-muted">{t.kind === 'reply' && <b className={t.meta?.bounce ? 'text-red-400' : 'text-amber-300'}>{t.meta?.bounce ? 'Rebote · ' : 'Respuesta · '}</b>}{fmtDate(t.meta?.at || t.created_at)} · {CHANNEL_META[t.channel]?.label}{t.step != null && t.kind === 'sent' ? ` · paso ${t.step + 1}` : ''}{t.meta?.from ? ` · ${t.kind === 'reply' ? 'de' : 'desde'} ${t.meta.from}` : ''}</div>
                       {t.subject && <div className="text-sm font-semibold mt-0.5">{t.subject}</div>}
                       {t.body && <div className="text-sm text-brand-white/85 whitespace-pre-wrap mt-0.5 line-clamp-4">{t.body}</div>}
                     </div>

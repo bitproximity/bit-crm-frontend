@@ -55,11 +55,11 @@ export function BrandDot({ brand, size = 8 }) {
   return <span className="inline-block rounded-full shrink-0" style={{ width: size, height: size, background: brand?.color || '#8500FF' }} />;
 }
 
-export function Score({ value }) {
+export function Score({ value, reasons }) {
   if (value == null) return null;
   const c = value >= 60 ? '#00D4A0' : value >= 35 ? '#F5B400' : '#8B87A3';
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-mono" title="Encaje con la marca (datos de contacto, cargo e industria)">
+    <span className="inline-flex items-center gap-1.5 text-xs font-mono" title={reasons?.length ? `Encaje ${value}/100\n• ${reasons.join('\n• ')}` : 'Encaje con la marca (cargo, seniority, industria y datos de contacto)'}>
       <span className="w-10 h-1.5 rounded-full bg-brand-border overflow-hidden"><span className="block h-full" style={{ width: `${value}%`, background: c }} /></span>
       <span style={{ color: c }}>{value}</span>
     </span>

@@ -1,18 +1,29 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Inbox, Search, Zap, Clock } from 'lucide-react';
+import { Inbox, Search, Zap, Clock, MailCheck } from 'lucide-react';
 import { useEngine } from '../App';
 import { api } from '../lib/api';
 import { Spinner, Empty, Avatar, ChannelIcon, CHANNEL_META, BrandDot, Score, leadName, relDay } from '../components/ui';
 
 export default function Today() {
-  const { brand, brandById, handleError, openLead, setView, config } = useEngine();
+  const { brand, brandById, handleError, openLead, setView, config, toast } = useEngine();
+  const [checking, setChecking] = useState(false);
+  const [reload, setReload] = useState(0);
+  const checkReplies = async (silent) => {
+    setChecking(true);
+    try {
+      const r = await api.checkReplies();
+      if (r.replies || r.bounces) { toast(`${r.replies} respuesta${r.replies === 1 ? '' : 's'} nueva${r.replies === 1 ? '' : 's'}${r.bounces ? ` · ${r.bounces} rebote${r.bounces === 1 ? '' : 's'}` : ''}`); setReload((x) => x + 1); }
+      else if (!silent) toast(`Sin respuestas nuevas (${r.checked} hilos revisados)`);
+    } catch (e) { if (!silent) handleError(e); } finally { setChecking(false); }
+  };
+  useEffect(() => { checkReplies(true); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [items, setItems] = useState(null);
   const [mine, setMine] = useState(false);
   const [channel, setChannel] = useState('');
 
   useEffect(() => {
     api.today({ brand, owner: mine ? 'me' : '' }).then((r) => setItems(r.items)).catch((e) => { handleError(e); setItems([]); });
-  }, [brand, mine, handleError]);
+  }, [brand, mine, handleError, reload]);
 
   const counts = useMemo(() => (items || []).reduce((a, i) => ({ ...a, [i.due_channel]: (a[i.due_channel] || 0) + 1 }), {}), [items]);
   const list = (items || []).filter((i) => !channel || i.due_channel === channel);
@@ -24,9 +35,12 @@ export default function Today() {
           <h1 className="font-sora text-[26px] leading-tight font-semibold">Hoy</h1>
           <p className="text-sm text-brand-muted mt-1">Toques que tocan hoy según la cadencia de cada marca, ordenados por encaje.</p>
         </div>
+        <div className="flex items-center gap-3">
+        <button className="btn-secondary" disabled={checking} onClick={() => checkReplies(false)} title="Busca en Gmail respuestas y rebotes de tus emails en frío (también corre solo cada 15 min)">{checking ? <Spinner /> : <MailCheck className="w-4 h-4" />}Revisar respuestas</button>
         <label className="flex items-center gap-2 text-sm text-brand-muted cursor-pointer select-none">
           <input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} className="accent-[#8500FF]" />Solo mis leads
         </label>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
